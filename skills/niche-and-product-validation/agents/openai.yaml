@@ -1,0 +1,6 @@
+interface:
+  display_name: "Niche and Product Validation"
+  short_description: "Check a product idea before building or adding it: free demand checks, competitor prices, margin math, honest sourcing options and one small capped test."
+  default_prompt: "Help me check if this product idea is worth selling. Look at demand and competitor prices, do the margin math with my numbers, and suggest one small test before I spend real money."
+policy:
+  allow_implicit_invocation: true

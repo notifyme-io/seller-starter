@@ -40,6 +40,8 @@ Agent can: check product data, list fixes, rewrite titles and descriptions as dr
 
 Goal: get the product into the hands of 20 to 50 small creators who already talk to the target buyer, with no obligation to post. The 20 to 50 range is a research suggestion (R2), not a platform figure. Expect only a minority to reply; track real numbers, do not promise a rate.
 
+This is the quick kit for the launch plan. For a repeatable program, affiliate commission, paid creators, usage rights to run creator content as ads, disclosure checks or "which creator worked?", hand to the `creator-collabs` skill. It continues the same `seller-starter/creators.md` tracker.
+
 ### 4a. Shortlist
 
 - Micro-creators (roughly 1k to 20k followers, judgment) whose recent posts match the product's use.
@@ -67,7 +69,9 @@ Goal: get the product into the hands of 20 to 50 small creators who already talk
 
 The advertiser must tell creators to disclose free products or payment, and must monitor that they do (FTC Endorsement Guides, 16 CFR 255.5, Example 7, https://www.law.cornell.edu/cfr/text/16/255.5, checked 2026-12). Include this line in the gift note and the follow-up:
 
-> "If you decide to post, please make it clear you got this for free from us, for example with the platform's paid-partnership or branded-content label and #gifted. Thank you!"
+> "If you decide to post, please make it clear you got this for free from us: turn on the platform's paid-partnership or branded-content label, and start the caption with 'Ad', for example 'Ad: I got this free from <Store>'. Thank you!"
+
+- "#gifted" on its own is not enough under the UK ASA and CMA guidance; "Ad" goes upfront. Full rules per country and platform: the `creator-collabs` skill (`references/disclosure-rules.md`).
 
 - TikTok requires the commercial content disclosure toggle with "Your brand" and "Branded content" options to be offered (https://developers.tiktok.com/doc/content-sharing-guidelines, checked 2026-12).
 - Instagram's "Paid partnership" label is mentioned in our research but its rules were not checked on Meta's page: verify before relying on this.
@@ -80,7 +84,7 @@ Keep a simple table in the plan or `seller-starter/creators.md`: handle, contact
 ## 5. Shop app
 
 - The Shop app is Shopify's shopping app. The Shop channel's "Sell directly on Shop" with direct checkout is one of the Shop Campaigns eligibility requirements (https://help.shopify.com/en/manual/online-sales-channels/shop/shop-campaigns/eligibility, checked 2026-12). Organic visibility inside Shop was not researched: verify before relying on this.
-- **Shop Campaigns** are not free but are pay-per-result: you pay per new customer acquired, with a daily budget and weekly rollover capped at 7x daily, and a minimum cost per customer set dynamically. Refunds do not reverse the charge (https://help.shopify.com/en/manual/online-sales-channels/shop/shop-campaigns/payment, checked 2026-12). Treat it as the first paid step, under the merchant's cap.
+- **Shop Campaigns** are not free but are pay-per-result: each order attributed to a campaign (from new customers, or customers who have not bought in 30 days) is charged on the Shopify bill, around the average cost per acquired customer the merchant sets, with a daily budget and weekly rollover capped at 7x daily, and a minimum cost per customer set dynamically. Refunds and cancellations do not reverse the charge (https://help.shopify.com/en/manual/online-sales-channels/shop/shop-campaigns/payment, checked 2026-12). Treat it as the first paid step, under the merchant's cap.
 - Accepting the Shop channel and its terms is done by the merchant in admin (R3: human-only).
 
 ## 6. AI and agentic shopping channels
@@ -92,7 +96,7 @@ Keep a simple table in the plan or `seller-starter/creators.md`: handle, contact
 
 ## 7. Organic social
 
-Covered in [social-playbook.md](social-playbook.md): a 30-day calendar from the catalog and stock, drafts only, the human publishes.
+Launch essentials in [social-playbook.md](social-playbook.md): setup, posting rules and what never to automate. The calendar, captions and publisher drafts are built by the `social-content-engine` skill; the human approves and publishes.
 
 ## Weekly check for the free track
 

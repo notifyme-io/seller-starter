@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
-import { root, indexPath, indexSchema, listSkills, readSkill, sha256 } from "./lib.mjs";
+import { root, skillsDir, canonicalSkill, indexPath, indexSchema, listSkills, readSkill, sha256 } from "./lib.mjs";
 
 const siteUrl = (process.env.SITE_URL || "https://notify-me.io/seller-starter").replace(/\/+$/, "");
 
@@ -30,17 +30,56 @@ const firstSentence = (text) => {
   return (match ? match[1] : text).trim();
 };
 
+const stageOf = new Map();
+const stages = [];
+{
+  const routerText = readFileSync(join(skillsDir, canonicalSkill, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
+  let inMap = false;
+  let stage = null;
+  for (const line of routerText.split("\n")) {
+    if (/^## /.test(line)) {
+      inMap = line.trim() === "## Skill map";
+      continue;
+    }
+    if (!inMap) continue;
+    const heading = /^\*\*(.+)\*\*\s*$/.exec(line);
+    if (heading) {
+      stage = heading[1].trim();
+      if (!stages.includes(stage)) stages.push(stage);
+      continue;
+    }
+    const row = /^\|\s*`([a-z0-9-]+)`\s*\|/.exec(line);
+    if (row && stage && !stageOf.has(row[1])) stageOf.set(row[1], stage);
+  }
+}
+
+const known = new Set(skills.map((s) => s.name));
+for (const name of stageOf.keys()) {
+  if (!known.has(name)) console.error(`Router skill map lists "${name}", but skills/${name}/SKILL.md was not found.`);
+}
+const unmapped = skills.filter((s) => !stageOf.has(s.name));
+for (const s of unmapped) console.error(`skills/${s.name} is not in the router skill map; listed under "Other".`);
+
+const order = [...stageOf.keys()];
+const skillLine = (s) => `- [${s.name}](${s.url}): ${firstSentence(s.description)}`;
+const stageSections = [];
+for (const stage of [...stages, ...(unmapped.length ? ["Other"] : [])]) {
+  const members = stage === "Other"
+    ? unmapped
+    : skills.filter((s) => stageOf.get(s.name) === stage).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  if (!members.length) continue;
+  stageSections.push(`## ${stage}`, "", ...members.map(skillLine), "");
+}
+const taskCount = skills.filter((s) => s.name !== canonicalSkill).length;
+
 const llms = [
   "# Seller Starter",
   "",
-  "> Open, instruction-only agent skills that help new Shopify merchants get their first sales: store audit, funnel diagnosis, offers, lifecycle emails, first-sales launch, redesign and a weekly review. Shopify's own free tools come first, and every write, spend, send or publish needs the merchant's explicit yes. Made by Partnerz, which also makes Notify Me.",
+  `> Open, instruction-only agent skills that take new Shopify merchants from choosing what to sell to steady sales: ${taskCount} task skills in six stages (start right, fix the store, get found, get first sales, keep customers, improve every week) plus a router. Shopify's own free tools come first, and every write, spend, send or publish needs the merchant's explicit yes. Seller Starter is free, MIT-licensed, and made by the Notify Me! team.`,
   "",
   "Start here: fetch the router skill and follow it alongside the merchant's connected Shopify tools. Shopify's own instructions (https://www.shopify.com/SKILL.md) take precedence.",
   "",
-  "## Skills",
-  "",
-  ...skills.map((s) => `- [${s.name}](${s.url}): ${firstSentence(s.description)}`),
-  "",
+  ...stageSections,
   "## Discovery",
   "",
   `- [Agent skills index](${siteUrl}/.well-known/agent-skills/index.json): machine-readable list with SHA-256 digests`,

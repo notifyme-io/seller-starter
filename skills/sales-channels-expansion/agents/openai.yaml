@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sales Channels Expansion"
+  short_description: "Pick the next Shopify sales channel (Shop, Google, Meta, TikTok Shop, Pinterest, marketplaces, POS pop-ups), check readiness and fees, and avoid overselling."
+  default_prompt: "Where else should I sell? Check if my store is ready for a new channel, compare the options and fees for my products, and help me connect one without overselling."
+policy:
+  allow_implicit_invocation: true

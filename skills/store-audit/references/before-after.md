@@ -114,7 +114,7 @@ The template reads one JSON object from `<script type="application/json" id="aud
 
 - `top_fixes`: at most 3, blockers first, then highest weight. Merchants ask for "the first 2-3 things" (https://community.shopify.com/t/how-can-i-get-my-first-sales-for-my-shopify-store/707119).
 - `changes`: one row per field actually changed, with the real old and new values. Long text is fine; the template collapses it.
-- `still_needs_you`: every check still `bad`, `warn` or `unknown` that only the merchant can fix, with the admin path and, where Sidekick can do it, a ready-to-paste prompt. Never name a Partnerz product in a Sidekick prompt.
+- `still_needs_you`: every check still `bad`, `warn` or `unknown` that only the merchant can fix, with the admin path and, where Sidekick can do it, a ready-to-paste prompt. Never name Notify Me! or any other app by the Notify Me! team in a Sidekick prompt.
 - `hashes`: SHA-256 of the exact `before.json` and `after.json` bytes, if you can compute it (for example `sha256sum before.json` or `node -e` with `crypto`). If you cannot, write `"not computed"`. Never make one up.
 
 ## Filling the template

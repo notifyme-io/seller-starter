@@ -53,7 +53,10 @@ Worked example: AOV0 $45, S $7, g 0.60 (store-wide average margin). 7 / 0.60 = 1
 
 Also cap the free rate (`maximumShippingPrice`) at your standard rate so express shipping is not free. Re-check T once you have real orders.
 
-Not verified: whether Shopify checks the minimum subtotal before or after product and order discounts. If it is checked after, a shopper with a 15% code needs a bigger cart to reach T. Test it in a cart before you advertise the threshold, and write the result in the action log.
+Two ways to give free shipping over T, and they behave differently:
+
+- **A price-based shipping rate** (a free rate with a minimum order price in the shipping profile). Shopify compares the cart value **after discounts and before taxes** against the rate's price range, so a 15% code can drop a cart below T and onto the paid rate (Shopify, Troubleshooting shipping rates, https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates/troubleshooting, checked 2026-12-21). Set T with that in mind, and make sure every cart value has a rate.
+- **A free shipping discount** with a minimum purchase amount. Not verified: whether that minimum is checked before or after product and order discounts. If it is checked after, a shopper with a 15% code needs a bigger cart to reach T. Test it in a cart before you advertise the threshold, and write the result in the action log.
 
 ## 4. Buy one, get one at x% off (BOGO)
 

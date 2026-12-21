@@ -1,0 +1,6 @@
+interface:
+  display_name: "Social Content Engine"
+  short_description: "Organic social for a new Shopify store: 1 or 2 platforms, pillars, a 4-week calendar from one shoot, honest captions, scheduling only after your yes."
+  default_prompt: "Help me plan my store's social media. Pick the right platforms, plan a month of posts from my products, and only schedule what I approve."
+policy:
+  allow_implicit_invocation: true

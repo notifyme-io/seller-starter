@@ -46,12 +46,18 @@ Work out which tools you have before promising anything. Full capability table: 
 
 Two checks before picking a path:
 
-1. **Canvas lock-in.** A theme edited in Canvas opens only in Canvas, its files cannot be downloaded, and app blocks cannot be added to it (Shopify Help, Canvas, checked 2026-12). Ask: "Have you already edited your theme in Canvas?" If yes, do not plan a CLI or connector file edit on that same theme; use surface E on it, or work on a different theme.
+1. **Canvas lock-in.** A theme edited in Canvas opens only in Canvas (not in the theme editor), its files cannot be downloaded, it no longer receives theme updates, and app blocks and app embeds cannot be added or changed in it (https://help.shopify.com/en/manual/online-store/themes/canvas/requirements, checked 2026-12-21). Ask: "Have you already edited your theme in Canvas?" If yes, do not plan a CLI or connector file edit on that same theme; use surface E on it, or work on a different theme.
 2. **Which theme.** List themes and say which one you will use. Default to the live theme on surfaces A and B (edits stay pending and invisible until published), and to an unpublished copy on surface C.
 
 ## Step 1: Intake (ask, at most 3 questions at a time)
 
-Start with the one question that matters most:
+First load what other Seller Starter skills already saved, so you do not ask again:
+
+- `seller-starter/profile.md`: what they sell, who buys it, price level.
+- `seller-starter/brand.md`, written by `brand-and-positioning`: the voice guide and its "Visual handoff" section (logo status, colors with hex values and roles, type direction, photo style, first-3-seconds feeling, never look like). These are the merchant's own approved brand decisions: treat them as class (a) in Step 2 and match them faithfully. Font candidates in that file are marked "verify": confirm each one in the theme's font picker before using it.
+- If there is no brand file and the merchant has no logo, colors or fonts yet, offer `brand-and-positioning` first. Do not block on it: if they want to go straight to the look, continue.
+
+Then start with the one question that matters most:
 
 > "Name 2-3 shops you like the look of (links or screenshots are perfect). For each one, tell me what you like about it: the colors, the fonts, the photos, the layout, or just the feeling."
 
@@ -59,7 +65,7 @@ Then, only if not already answered, in a second round:
 
 - "Is there a shop or style you would never want to look like?"
 - "What should a visitor feel in the first 3 seconds on your store?" (offer 3 options tailored to what they sell, for example for candles: calm and grounded / warm and cozy / luxurious)
-- "Do you already have a logo, brand colors or fonts you want to keep?"
+- "Do you already have a logo, brand colors or fonts you want to keep?" (skip if the brand file answers it)
 
 Also note from the store or the merchant: what they sell, who buys it, price level, and the real product photos they have. If the merchant says "my store looks cheap" and names no shops, run a quick diagnosis first (inconsistent fonts, low-contrast text, mismatched photo styles, too many colors, cramped spacing, a generic homepage formula) and offer to continue with references or without them. Without references, skip to Step 5 and let Shopify's method explore directions.
 
@@ -71,7 +77,7 @@ Put each reference into one class and tell the merchant how it will be used.
 
 | Class | Examples | How it may be used |
 |---|---|---|
-| (a) Merchant's own asset | Their logo, brand guide, old site, a mockup they commissioned and own, photos they took | May be matched faithfully. |
+| (a) Merchant's own asset | Their logo, brand guide, the approved `seller-starter/brand.md` visual handoff, old site, a mockup they commissioned and own, photos they took | May be matched faithfully. |
 | (b) Third-party site or screenshot | "allbirds.com", a screenshot of another shop | Direction only. Extract design language, apply distance rules. Never cloned. |
 | (c) Named style or mood | "like Aesop", "Everlane meets Glossier", "90s zine", "Scandinavian calm" | Direction only, interpreted freely. |
 
@@ -213,6 +219,14 @@ Then summarize in 1-2 plain sentences and ask the publish question in the exact 
 Append to the action log: references and their class, what was taken and not taken from each, the approved DESIGN.md version, settings changed (old and new values), theme id and name, commit description, screenshots taken, publish decision, rollback path (the previous live theme in Online Store > Themes, or the old values in the log).
 
 Suggest the next step: re-run the `store-audit` skill so the before and after audit shows the redesign did not break trust signals, speed or accessibility. Never claim a redesign increases sales or conversion.
+
+Other handoffs, when they come up:
+
+- Photos that do not fit the new look, or the imagery style in DESIGN.md needs real shots: `product-photos` (it reads the DESIGN.md imagery section).
+- Product page copy in the new voice: `product-page-optimizer`.
+- The store got slower after the redesign, or new sections and apps add weight: `store-speed-check`.
+- No clear brand yet (who it is for, voice, colors, logo): `brand-and-positioning`.
+- Visitors still do not buy after the redesign: `sales-funnel-doctor`.
 
 ## References
 

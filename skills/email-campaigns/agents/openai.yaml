@@ -1,0 +1,6 @@
+interface:
+  display_name: "Email Campaigns"
+  short_description: "Plan, write and check newsletter, launch, restock and holiday emails for a Shopify store from real store facts, with nothing sent without your yes and the audience size."
+  default_prompt: "Help me plan my store's email campaigns for the next few weeks. Suggest a newsletter rhythm, build a calendar around my real launches, restocks and holidays, write the first campaign from my real products, pick who it goes to and how many people that is, and keep it as a draft until I say yes."
+policy:
+  allow_implicit_invocation: true

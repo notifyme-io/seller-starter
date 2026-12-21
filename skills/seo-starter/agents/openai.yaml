@@ -1,0 +1,6 @@
+interface:
+  display_name: "SEO Starter"
+  short_description: "Shopify SEO basics for a new store: keyword map, SEO titles and descriptions, clean URLs with redirects, Search Console and sitemap, internal links, a small blog plan and structured data checks. No ranking promises."
+  default_prompt: "Help me get my Shopify store found on Google. Check that search engines can see it, then show me the SEO fixes and what to set up first, and ask before changing anything."
+policy:
+  allow_implicit_invocation: true

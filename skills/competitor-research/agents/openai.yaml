@@ -1,0 +1,6 @@
+interface:
+  display_name: "Competitor Research"
+  short_description: "Compare 3 to 7 real competitors of a Shopify store on offers, prices, shipping, returns, reviews and ads, then turn real gaps into a positioning and offer plan, without copying."
+  default_prompt: "Research my competitors. Agree a list of 3 to 7 real competitors with me, compare their offers, prices, shipping, returns, reviews and ads with a source and date for every fact, put my store in the same table, then show me the real gaps and one positioning angle and one offer to test. Do not copy any of their text, images or ads."
+policy:
+  allow_implicit_invocation: true

@@ -43,6 +43,7 @@ Used by TR1, TR2, TR3, PY2, PY3, PY4, SH1, SH2, LG6, SE3, AG3. Notes:
 - `myshopifyDomain` is for your own reasoning only. Never print it in a report or chat on surface A (it acts like a password for an unsaved store). Use `name` as the store label.
 - `paymentSettings` does not prove a payment provider is active. PY3 needs the merchant to confirm.
 - `customerAccountsV2.loginRequiredAtCheckout` true means shoppers must log in to check out: also used by sales-funnel-doctor.
+- Shipping system (SH1, AG3): add `features { marketDrivenShipping }` next to `features { storefront }`. It needs API version 2026-07 or later and was not part of the 2026-12-20 validation run (`shipping-setup` ran it on a preview store on 2026-12-21, where it returned true). If it is rejected, remove it, run the rest, and mark the shipping system unknown. When it is true, the store uses shipping options by market and `countriesInShippingZones` may not match what checkout offers: hand off to `shipping-setup`.
 
 ## Q2. Active products, paged (validated 2026-12-20)
 
@@ -229,7 +230,10 @@ mutation FixProduct($product: ProductUpdateInput!) {
 }
 ```
 
-`ProductUpdateInput` takes `id` plus only the fields you change: `category`, `descriptionHtml`, `productType`, `vendor`, `tags`, `seo { title description }`, `metafields`, `status`. Note: `tags` replaces the whole list.
+`ProductUpdateInput` takes `id` plus only the fields you change: `category`, `descriptionHtml`, `productType`, `vendor`, `tags`, `seo { title description }`, `metafields`, `status`. Traps:
+- `tags` replaces the whole list.
+- `seo` replaces both fields: sending `seo: { title }` alone cleared an existing meta description (found by `product-page-optimizer`, 2026-12-21). Always send both `title` and `description`, using the current value for the one you are not changing.
+- Description rewrites (PD2, PD3) belong to `product-page-optimizer`; the audit writes `descriptionHtml` only when that skill is not in use and the merchant approved the exact text.
 
 **Image alt text** (IM3), with the MediaImage id from Q2:
 
@@ -244,7 +248,7 @@ mutation FixAlt($files: [FileUpdateInput!]!) {
 
 Variables: `{"files": [{"id": "gid://shopify/MediaImage/...", "alt": "..."}]}`.
 
-**Variants** (PD6 barcodes the merchant supplied, PD11 compare-at, PD1 price):
+**Variants** (PD6 barcodes the merchant supplied):
 
 ```graphql
 mutation FixVariants($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
@@ -255,10 +259,12 @@ mutation FixVariants($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
 }
 ```
 
-Barcodes are written as `barcodes: [{type: GTIN, value: "..."}]` (`BarcodeInput`). Price and compare-at changes need a yes per G8.
+Barcodes are written as `barcodes: [{type: GTIN, value: "..."}]` (`BarcodeInput`). Price and compare-at changes (PD1, PD11) go to `pricing-strategy`, which uses the same mutation with a yes per item (G8).
 
 **Policies** (LG1 to LG4, B and C only): `shopPolicyUpdate(shopPolicy: {type, body})`. Per-item yes, "not legal advice". On A it may be scope-blocked like the read.
 
-**Pages, menus, option renames, collections:** look the mutation up with `graphql_schema` (A) or the docs (C) right before use; this file does not pin them.
+**Option renames** (PD7): `productOptionUpdate(productId, option: {id, name}, optionValuesToUpdate: [{id, name}])`, with `variantStrategy` left unset so no variants are created or deleted. It needs the option and value ids, so read `options { id name optionValues { id name } }` first (Q2 reads only names). Validated by `product-page-optimizer` on 2026-12-21 (its `references/queries.md`, W2).
+
+**Pages, menus, collections:** look the mutation up with `graphql_schema` (A) or the docs (C) right before use; this file does not pin them.
 
 **Theme edits** (TR5, TR6, PY4, SE4 to SE10, CV1): A only, through `theme_bash` then `theme_commit` after before/after screenshots and a yes. A preview store commit changes its live theme at once and has no undo.

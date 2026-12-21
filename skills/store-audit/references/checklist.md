@@ -27,6 +27,43 @@ Run blockers first, so a store that cannot take an order hears that before anyth
 4. Channels: Merchant Center (MC) and agent readiness (AG).
 5. Conversion, speed, accessibility and tracking (CV, SP, AX, TK).
 
+## Go deeper: which skill owns each fix
+
+The audit finds and lists. It may apply the small batch fixes marked `auto (A)` after a yes (alt text, SEO fields, category, vendor, option names, menu links, theme toggles). Anything bigger goes to the skill that owns it, in the report's "Next steps" and in Step 7 of SKILL.md:
+
+| Check | Hand off to |
+|---|---|
+| TR1, TR3 | merchant (domain and email are money or account steps) |
+| TR2 | `customer-support-setup` (contact page, email, help channels) |
+| TR4 | `reviews-and-social-proof` |
+| TR5 | `reviews-and-social-proof` (fake reviews or social proof); `offers-and-discounts` (fake timers or deadlines) |
+| TR6, TR7 | `store-redesign` |
+| TR8 | `product-page-optimizer` (own words); `product-photos` (own photos) |
+| TR9 | `shipping-setup` |
+| TR10 | `brand-and-positioning` (the story); the audit may create the page after a yes |
+| TR11 | `policies-and-compliance` (claims review); `product-page-optimizer` (rewrite the copy) |
+| LG1 to LG6 | `policies-and-compliance` |
+| PY1 to PY3 | merchant (plan and payments are human steps); `sales-funnel-doctor` for a checkout walk-through |
+| PY4 | `store-redesign` (theme setting) |
+| SH1 | `shipping-setup`; `international-selling` for new target countries |
+| SH2 | merchant; `international-selling` for duties and cross-border tax settings |
+| PD1, PD11 | `pricing-strategy` |
+| PD2, PD3, PD4, PD5, PD7 | `product-page-optimizer` (per product); the audit may batch PD4, PD5 and PD7 after a yes |
+| PD6 | `google-shopping-feed` |
+| PD8 | `store-redesign` (theme) |
+| PD9, PD10 | `inventory-and-preorders` |
+| PD12 | the audit (menu fix after a yes) |
+| IM1 to IM3 | `product-photos`; the audit may batch IM3 alt text after a yes |
+| SE1, SE2 | `product-page-optimizer` (per product) or `seo-starter` (store-wide) |
+| SE3 to SE10 | `seo-starter` |
+| AG1 to AG7 | `ai-shopping-visibility` |
+| MC1 to MC3 | `google-shopping-feed` |
+| CV1 | `sales-funnel-doctor` (where shoppers drop off); `store-redesign` (theme settings) |
+| CV2 | `lifecycle-flows` (signup and automated emails); `email-campaigns` (sends) |
+| SP1, SP2 | `store-speed-check` |
+| AX1 | `store-redesign`; `store-speed-check` for the PageSpeed runs |
+| TK1 | `tracking-and-analytics` |
+
 ## Blockers (any open blocker caps the grade at D and shows "Blocked")
 
 | ID | Blocker |
@@ -107,7 +144,7 @@ Strangers decide in seconds whether a new store is real. Public "why no sales" t
 - Detect: A/B/C `Q2` `descriptionHtml`; D: product HTML. Look for: identical paragraphs across products; supplier phrases ("100% brand new and high quality", "Package included:", "Note: due to the light and screen difference", machine-translated size charts); images or links hosted on supplier domains (for example `alicdn.com`); filler with no product facts. H: ask whether photos are their own or the supplier's. Also look at each photo: flag one that shows a different product from the title (for example a wood-wick jar on a cotton-wick candle page), and make sure alt text describes what the photo really shows, never what the product is supposed to look like.
 - Pass: ok = descriptions written for this store with concrete facts, at least some own photos. warn = some products with supplier text. bad = most products.
 - Severity: high (5).
-- Fix: draft rewrites only from facts the merchant confirms (material, size, what is in the box, care), one product at a time, each shown as a diff. The merchant can edit or reject any AI text. Real photos are the merchant's job. "Too polished can read as fake just as easily as too rough" (https://www.reddit.com/r/ecommerce/comments/1vo1wv0/): keep the tone plain.
+- Fix: hand the rewrites to `product-page-optimizer`, which writes only from facts the merchant confirms (material, size, what is in the box, care), one product at a time, each shown as a diff. The merchant can edit or reject any AI text. Real photos are the merchant's job; `product-photos` plans the shot list. "Too polished can read as fake just as easily as too rough" (https://www.reddit.com/r/ecommerce/comments/1vo1wv0/): keep the tone plain.
 - Source: new, R10 JTBD 2; G7.
 
 ### TR9. Where orders ship from is stated
@@ -175,7 +212,7 @@ Strangers decide in seconds whether a new store is real. Public "why no sales" t
 - Detect: A/B/C `Q6` footer menu items whose `url` contains `/policies/`; D: footer links on the home page.
 - Pass: ok = refund, privacy, terms and shipping all linked. warn = some linked. bad = none linked.
 - Severity: high (5).
-- Fix: auto (A) add menu items after a yes (look up `menuUpdate` with `graphql_schema` first); otherwise Online Store > Navigation > Footer menu, or a Sidekick prompt.
+- Fix: auto (A) add menu items after a yes (look up `menuUpdate` with `graphql_schema` first); otherwise Content > Menus > Footer menu, or a Sidekick prompt.
 - Source: R3 #9.
 
 ### LG6. Marketing consent at checkout decided
@@ -224,11 +261,11 @@ Strangers decide in seconds whether a new store is real. Public "why no sales" t
 
 ### SH1. Ships to the countries the store sells to (blocker)
 - Why: if no shipping zone covers a shopper's country, checkout stops at the shipping step.
-- Detect: A/B/C `Q1` `shipsToCountries`, `countriesInShippingZones { countryCodes includeRestOfWorld }`. D: H.
-- Pass: ok = at least one zone with rates, covering every country the merchant markets to. warn = zones exist but miss a target country. bad = ships nowhere.
+- Detect: A/B/C `Q1` `shipsToCountries`, `countriesInShippingZones { countryCodes includeRestOfWorld }`, and `features { marketDrivenShipping }` (see Q1 notes). If `marketDrivenShipping` is true, the store uses shipping options by market: the zones and rates in shipping profiles are ignored at checkout, so the zone list may not show what checkout really offers. Then do not grade from zones: mark `unknown`, ask the merchant what Markets > the market > Shipping shows, or hand off to `shipping-setup`, which reads market shipping options. D: H.
+- Pass: ok = at least one zone (or market shipping option) with rates, covering every country the merchant markets to. warn = rates exist but miss a target country. bad = ships nowhere.
 - Severity: blocker (8).
-- Fix: merchant sets rates, Settings > Shipping and delivery.
-- Source: R3 #12.
+- Fix: `shipping-setup` (rates, zones or market shipping options; `international-selling` for new countries). The merchant approves every rate.
+- Source: R3 #12; `shipping-setup` (shipping options by market, run on a preview store 2026-12-21).
 
 ### SH2. Taxes reviewed
 - Why: tax registration is the merchant's legal duty; wrong settings surprise shoppers at checkout.
@@ -247,7 +284,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `Q2` `variants.price` equal to 0 on active products. D: `/products.json` variant prices.
 - Pass: ok = none. bad = any (list them).
 - Severity: blocker (8).
-- Fix: draft, the merchant sets each price (price changes need a yes, G8). Free samples belong in a discount, not a 0 price.
+- Fix: `pricing-strategy` works out each price with the merchant (price changes need a yes, G8). Free samples belong in a discount (`offers-and-discounts`), not a 0 price.
 - Source: R3 #14.
 
 ### PD2. Description length
@@ -311,8 +348,8 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `Q2`. A product counts as sold out only when `tracksInventory` is true AND every variant has `availableForSale` false. Do not rely on the search filter `inventory_total:<=0` alone: it also returns products that do not track stock and are still buyable (verified 2026-12-20). D: `/products/<handle>.js` `available` false.
 - Pass: ok = none, or each sold-out product offers a restock path (back-in-stock signup or a clear restock date). warn = some with no path. bad = most of the catalog.
 - Severity: high (5).
-- Fix: options for the merchant, per product: set to draft until restocked; add a back-in-stock signup; or take preorders only if there is a real ship date (that changes `inventoryPolicy`, needs a yes and a clear date on the page). Exclude these products from ads (first-sales-launch).
-  - Only if these products still get visits: "Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me." Notify Me is one back-in-stock and preorder app; any other back-in-stock app from the Shopify App Store, or setting the product to draft, works too.
+- Fix: list the products and hand off to `inventory-and-preorders`, which decides per product with the merchant: keep the page with a back-in-stock signup, take honest preorders with a real ship date, or retire it. Do not change `inventoryPolicy` or status from the audit. Pause ads on these products (`paid-ads-builder`).
+  - If you name an app here, follow the app rules and disclosure in `inventory-and-preorders` Step 6. Never put an app name in a Sidekick prompt.
 - Source: R3 #25.
 
 ### PD10. Sold-out variants offer back-in-stock or preorder
@@ -320,7 +357,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: D or T: on a sold-out variant, look for a signup form or button ("Notify me", "Email me when available", "Preorder"). na if nothing is sold out.
 - Pass: ok = every sold-out variant shows one. warn = some. bad = none.
 - Severity: medium (3).
-- Fix: merchant installs an app of their choice (same disclosure and neutral alternative as PD9). Never put an app name in a Sidekick prompt.
+- Fix: hand off to `inventory-and-preorders` (same app rules as PD9). Installing any app is the merchant's choice and needs a yes.
 - Source: R3 #26.
 
 ### PD11. Honest compare-at ("was") prices
@@ -328,7 +365,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `Q2` `compareAtPrice` versus `price`. H: ask whether each "was" price was really charged (US: for a reasonably substantial, recent period; EU: the lowest price of the last 30 days, G8).
 - Pass: ok = empty, or above the price and confirmed real. bad = at or below the price, or not confirmed real.
 - Severity: high (5).
-- Fix: draft; clearing or changing a "was" price needs a yes (G8). Not legal advice.
+- Fix: list them and hand off to `pricing-strategy`; clearing or changing a "was" price needs a yes (G8). Not legal advice.
 - Source: R3 #27; G8.
 
 ### PD12. Menus link only to live products and pages
@@ -336,7 +373,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `Q6` menu items with a `resourceId`; check each product or page status (`Q2`, `Q5` `isPublished`). D: follow menu links, look for 404.
 - Pass: ok = none broken. bad = any.
 - Severity: medium (3).
-- Fix: auto (A) after a yes, or Online Store > Navigation.
+- Fix: auto (A) after a yes, or Content > Menus.
 - Source: R3 #28.
 
 ## IM. Images
@@ -346,7 +383,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `Q2` `mediaCount { count }`. The search filter `media_type:none` is not a valid field (it returns a search warning, verified 2026-12-20), so count per product.
 - Pass: ok = 100% have at least one image. bad = any without.
 - Severity: high (5).
-- Fix: merchant adds real photos. Sidekick can generate images, but say clearly that generated images must show the real product as it is (G7).
+- Fix: merchant adds real photos; `product-photos` writes the shot list and the image fix list. AI tools may change the setting of a photo, never the product itself (G7).
 - Source: R3 #15.
 
 ### IM2. Three or more images per product
@@ -354,7 +391,7 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 - Detect: `mediaCount.count`.
 - Pass: ok = 3 or more. warn = 1 or 2. (Threshold from R3: judgment, not a platform figure.)
 - Severity: medium (3).
-- Fix: merchant.
+- Fix: merchant shoots them; `product-photos` plans which shots each product needs.
 - Source: R3 #16.
 
 ### IM3. Image alt text
@@ -445,36 +482,38 @@ All PD checks read `Q2` (active products, paged). Report counts ("4 of 12 produc
 
 ## AG. Agent readiness (AI shopping channels)
 
-Shopify's own Agentic channel (Sales channels > Agentic) and its Catalog preview are the authority here; these checks only summarise. Some requirements below come from summaries R3 could not confirm on Shopify's own pages: verify before relying on this.
+Shopify's own Agentic channel (Sales channels > Agentic) and its Catalog preview are the authority here; these checks only summarise. For the full per-product listing checks and fixes, hand off to `ai-shopping-visibility` (its `references/listing-checks.md` has the fuller, sourced per-product detail).
 
 ### AG1. Basic catalog eligibility
-- Why: AI shopping channels list products only when the basics are present.
-- Detect: derived from IM1, PD1, LG1, LG2, LG3 plus a title on every active product.
-- Pass: ok = all met. bad = any missing (name which).
+- Why: Shopify Catalog, which feeds the AI shopping channels, lists products only when the basics are present.
+- Detect: derived from IM1, PD1, LG1, LG2, LG3 plus a title on every active product. Also PD4: Catalog leaves out products it classifies as Uncategorized, and some categories (for example alcohol, tobacco and vaping, weapons and ammunition, adult content; full list in `ai-shopping-visibility` AV4) are excluded entirely.
+- Pass: ok = all met. warn = products with no category (at risk of Uncategorized). bad = any basic missing (name which).
 - Severity: high (5).
-- Fix: fix the underlying checks.
-- Source: R3 #39; https://www.shopify.com/blog/agentic-shopping (checked 2026-12).
+- Fix: fix the underlying checks; `ai-shopping-visibility` for the rest. Excluded categories cannot be fixed with data: tell the merchant plainly.
+- Source: R3 #39; https://help.shopify.com/en/manual/shopify-catalog/requirements and https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts (both checked 2026-12).
 
 ### AG2. Sells direct to consumers
-- Detect: H (B2B-only stores do not qualify; verify before relying on this).
+- Detect: H. Catalog leaves out B2B-only products, and a B2B-only store gets an ineligibility message in Sales channels > Agentic.
 - Pass: ok = sells to consumers. na = B2B by choice.
 - Severity: low (1).
 - Fix: merchant.
-- Source: R3 #40.
+- Source: R3 #40; Catalog requirements page above (checked 2026-12).
 
-### AG3. Ships to the US (only if ChatGPT is a target)
-- Detect: `Q1` `shipsToCountries` contains `US`.
-- Pass: ok = US included. na = the merchant does not target ChatGPT or does not want to ship to the US.
+### AG3. Sells to the countries the AI channels need (only if those channels are a target)
+- Why: ChatGPT and Microsoft Copilot need the store to sell to US customers (the store itself can be based anywhere). Google AI Mode and Gemini are different: only their agentic checkout is limited, rolling out to shoppers in the US, Canada and Australia. Shoppers elsewhere can still discover the products through Google Merchant Center and are sent to the online store to pay.
+- Detect: `Q1` `shipsToCountries` contains `US` for ChatGPT and Copilot. For Google, check that the store sells to the countries it targets and that products reach Merchant Center (MC3); `US`, `CA` or `AU` matters only for agentic checkout in the chat. On a store with shipping options by market, see SH1.
+- Pass: ok = covers the channels the merchant wants. warn = Google is a target but the store sells to none of US, CA or AU (discovery still works; no agentic checkout). na = the merchant does not target those channels.
 - Severity: low (1).
-- Fix: merchant, Settings > Shipping and delivery.
-- Source: R3 #41 (verify before relying on this).
+- Fix: merchant; `shipping-setup` and `international-selling`.
+- Source: R3 #41; https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt and https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/google (both checked 2026-12).
 
-### AG4. Agentic channel set up
-- Detect: `Q4` publications (installed channels appear as publications; whether the Agentic channel shows up there is not verified). H: the merchant confirms in Sales channels > Agentic that the channel is added and its terms accepted.
-- Pass: ok = set up and terms accepted. warn = not set up.
+### AG4. Agentic channel status
+- Why: the Agentic channel is active by default for eligible stores; the merchant does not need to turn it on. It needs Catalog-eligible products and the Terms of service, Privacy policy and Return and refund policy filled in under Settings > Policies.
+- Detect: H: the merchant opens Sales channels > Agentic and reads the status message next to Shopify Catalog. Do not look for it in `Q4` publications: it is managed in Sales channels > Agentic, not in that list.
+- Pass: ok = active, no ineligibility message. warn = a message (quote it). unknown until the merchant looks.
 - Severity: medium (3).
-- Fix: merchant (accepting terms is a human step).
-- Source: R3 #42.
+- Fix: merchant fixes what the message names (accepting channel terms is a human step); `ai-shopping-visibility`.
+- Source: R3 #42; https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts (checked 2026-12-21).
 
 ### AG5. No products rejected or needing action on a channel
 - Detect: H: the merchant opens Sales channels > Google & YouTube and Sales channels > Agentic and reads the product status lists. Do not trust the search filter `product_publication_status:<app id>-rejected` or `-needs_action`: on the test store it was silently ignored and returned every product, even for a made-up app id (verified 2026-12-20).
@@ -492,11 +531,12 @@ Shopify's own Agentic channel (Sales channels > Agentic) and its Catalog preview
 - Source: R3 #44.
 
 ### AG7. llms.txt and agents.md
-- Detect: D: `/llms.txt`, `/agents.md`. Whether Shopify serves these for every store is unverified: verify before relying on this.
-- Pass: report-only. ok = present. na = not served; do not push an app for this.
+- Why: Shopify serves `/agents.md`, `/llms.txt` and `/llms-full.txt` for every store automatically, with the same content, and says no third-party app is needed.
+- Detect: D: fetch `/agents.md` and `/llms.txt` on the primary domain. T: `ls templates` for a custom `agents.md.liquid`, `llms.txt.liquid` or `llms-full.txt.liquid` that overrides the default. A: `na` (locked preview).
+- Pass: report-only. ok = served (default or an up-to-date custom template). warn = a custom template that is out of date.
 - Severity: low (1).
-- Fix: none required.
-- Source: R3 #45.
+- Fix: none required. Never recommend an app or a custom file for this; an advanced custom template is `ai-shopping-visibility`'s call.
+- Source: R3 #45; https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products and https://shopify.dev/docs/storefronts/themes/architecture/templates/agents-md-liquid (checked 2026-12, as cited in `ai-shopping-visibility`).
 
 ## MC. Google Merchant Center and AI-channel product data
 
@@ -513,14 +553,14 @@ Shopify's own Agentic channel (Sales channels > Agentic) and its Catalog preview
 - Detect: derived: PD5 vendor, PD6 barcodes, PD7 option names; H for condition (used or refurbished).
 - Pass: ok = met for the products they apply to. warn = partly.
 - Severity: medium (3).
-- Fix: fix the underlying checks.
+- Fix: fix the underlying checks; `google-shopping-feed` for brand, GTIN and `identifier_exists` rules.
 - Source: R3 #47; Google product data specification (link above).
 
 ### MC3. Google & YouTube channel connected
 - Detect: `Q4`: "Google & YouTube" appears in publications when installed; it was absent on the test store, where it was not installed. H: the merchant confirms Merchant Center is linked and product sync is on.
 - Pass: ok = installed and linked. warn = not installed.
 - Severity: medium (3).
-- Fix: merchant installs the free channel; account creation and verification with Google are human steps.
+- Fix: merchant installs the free channel; account creation and verification with Google are human steps. `google-shopping-feed` walks through setup and fixes disapprovals.
 - Source: R3 #48; https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements (checked 2026-12).
 
 ## CV. Conversion elements
@@ -529,14 +569,14 @@ Shopify's own Agentic channel (Sales channels > Agentic) and its Catalog preview
 - Detect: D or T: search, cart, quantity input, breadcrumbs or a clear back path, related products, colour swatches where colours exist.
 - Pass: ok = present. warn = two or more missing.
 - Severity: low (1).
-- Fix: auto (A) theme settings after a yes; Online Store > Themes > Customize.
+- Fix: auto (A) theme settings after a yes; Online Store > Themes > Customize. Bigger layout changes: `store-redesign`; where shoppers drop off: `sales-funnel-doctor`.
 - Source: R3 #52.
 
 ### CV2. Email signup and Shop follow
 - Detect: D or T: newsletter form (footer or popup), Shop "Follow" button.
 - Pass: ok = a signup form. warn = none.
 - Severity: low (1).
-- Fix: theme setting; flows via the `lifecycle-flows` skill. Consent rules: G6.
+- Fix: theme setting; signup and automated emails via `lifecycle-flows`, one-off sends via `email-campaigns`. Consent rules: G6.
 - Source: R3 #53.
 
 ## SP. Speed
@@ -547,14 +587,14 @@ PageSpeed Insights (PSI) runs only on public URLs, so on a locked preview store 
 - Detect: D: PSI mobile for home, one product and one collection page.
 - Pass: ok = median 60 or more. warn = 40 to 59. bad = under 40. 60 is the average bar Shopify sets for themes in its Theme Store, not a rule for stores (https://shopify.dev/docs/storefronts/themes/store/requirements, checked 2026-12); the 40 line is judgment, not a platform figure.
 - Severity: medium (3).
-- Fix: partial: compress large images, remove unused apps, lazy-load below-the-fold images (A theme edit after a yes).
+- Fix: hand off to `store-speed-check`, which finds the causes (images, apps, fonts, scripts) and proves the change with before/after runs. Theme edits only after a yes.
 - Source: R3 #54.
 
 ### SP2. Third-party scripts and app bloat
 - Detect: D: count external script hosts in the home page HTML; PSI "reduce unused JavaScript" and "third-party" audits. H: list of installed apps.
 - Pass: report-only with counts. warn = apps the merchant no longer uses still load scripts.
 - Severity: low (1).
-- Fix: merchant uninstalls unused apps (app changes need a yes).
+- Fix: merchant uninstalls unused apps (app changes need a yes); `store-speed-check` lists leftover app code.
 - Source: R3 #55.
 
 ## AX. Accessibility
@@ -563,7 +603,7 @@ PageSpeed Insights (PSI) runs only on public URLs, so on a locked preview store 
 - Detect: D: PSI accessibility score (median of the same 3 runs); T or D: inputs with labels, text contrast, tap targets.
 - Pass: ok = 90 or more. warn = 75 to 89. bad = under 75. 90 is a Theme Store bar for themes (same source as SP1); the 75 line is judgment, not a platform figure.
 - Severity: medium (3).
-- Fix: partial, theme edits (A after a yes) or `store-redesign`.
+- Fix: partial, theme edits (A after a yes) or `store-redesign`; `policies-and-compliance` covers the accessibility basics as a legal topic (not legal advice).
 - Source: R3 #56.
 
 ## TK. Tracking
@@ -573,7 +613,7 @@ PageSpeed Insights (PSI) runs only on public URLs, so on a locked preview store 
 - Detect: `Q4` publications and installed channels (Facebook & Instagram, Google & YouTube, TikTok); D: page source for pixel scripts. Do not use `webPixel` for this: it needs the `read_pixels` scope and only returns the calling app's own pixel (verified 2026-12-20). H: the merchant checks Settings > Customer events.
 - Pass: ok = at least Shopify Analytics plus one channel pixel where the merchant advertises. warn = advertising with no pixel. na = no ads planned.
 - Severity: medium (3).
-- Fix: merchant connects the channel apps; tracking checks in `first-sales-launch`.
+- Fix: merchant connects the channel apps; `tracking-and-analytics` runs the measurement check and a test order.
 - Source: R3 #57.
 
 ---
@@ -612,5 +652,9 @@ PageSpeed Insights (PSI) runs only on public URLs, so on a locked preview store 
 - Google product data specification: https://support.google.com/merchants/answer/7052112
 - Google & YouTube channel requirements: https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements
 - Shopify agentic shopping: https://www.shopify.com/blog/agentic-shopping
+- Shopify agentic storefronts: https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts (checked 2026-12-21), plus its `chatgpt`, `google` and `products` sub-pages
+- Shopify Catalog requirements: https://help.shopify.com/en/manual/shopify-catalog/requirements
+- agents.md template: https://shopify.dev/docs/storefronts/themes/architecture/templates/agents-md-liquid
+- Shipping options by market (`ShopFeatures.marketDrivenShipping`): https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures
 - Merchant threads: https://community.shopify.com/t/how-can-i-get-my-first-sales-for-my-shopify-store/707119 ; https://www.reddit.com/r/shopify/comments/1ticr2x/ ; https://www.reddit.com/r/ecommerce/comments/1x3blvs/ ; https://www.reddit.com/r/ecommerce/comments/1vo1wv0/
 - Live schema checks against a Shopify MCP preview store, 2026-12-20.

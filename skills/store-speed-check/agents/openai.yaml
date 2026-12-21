@@ -1,0 +1,6 @@
+interface:
+  display_name: "Store Speed Check"
+  short_description: "Find why a Shopify store is slow from real-visitor and PageSpeed data, fix the causes you approve, and compare honest before/after numbers."
+  default_prompt: "My store feels slow. Check real-visitor speed and PageSpeed, find what is slowing it down, rank the fixes, apply the ones I approve and show me the before and after numbers."
+policy:
+  allow_implicit_invocation: true

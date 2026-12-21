@@ -16,9 +16,15 @@ Why it is shaped this way: Shopify's own guide goes first, so Seller Starter nev
 Fetch https://notify-me.io/seller-starter/SKILL.md and use it with my connected Shopify tools to help me get my first sale.
 ```
 
+## 3. No store yet
+
+```text
+Fetch https://notify-me.io/seller-starter/SKILL.md and help me check whether my product idea is worth selling before I build a Shopify store.
+```
+
 ## Fallback link (if the domain is not live yet)
 
-Use this URL in place of `https://notify-me.io/seller-starter/SKILL.md` in either prompt:
+Use this URL in place of `https://notify-me.io/seller-starter/SKILL.md` in any of these prompts:
 
 ```text
 https://raw.githubusercontent.com/notifyme-io/seller-starter/main/skills/seller-starter/SKILL.md
@@ -26,4 +32,4 @@ https://raw.githubusercontent.com/notifyme-io/seller-starter/main/skills/seller-
 
 GitHub raw links work, but they are long and tied to a branch. The domain link is the one to share with merchants.
 
-Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me.
+Disclosure: Seller Starter is made by the Notify Me! team, the same team that makes the Notify Me! app.

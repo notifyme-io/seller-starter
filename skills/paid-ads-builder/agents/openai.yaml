@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paid Ads Builder"
+  short_description: "Meta, Google, TikTok and Shop Campaigns ads for a ready Shopify store: hard spend caps, paused launches, one-variable creative tests, calm reading of results and agreed kill rules."
+  default_prompt: "Help me run ads for my store. Check it is ready, pick one channel, set hard caps from my budget, create everything paused, and ask me before any launch or budget change with the amount stated."
+policy:
+  allow_implicit_invocation: true

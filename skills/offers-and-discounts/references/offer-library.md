@@ -445,7 +445,7 @@ Status: schema-checked only (both mutations).
 - **Use when:** you send restock alerts. People who asked to be told are already keen.
 - **Default:** no discount in the first alert. Optional: a small single-use thank-you code (Seller Starter default: 5% or less; a house rule, not a sourced number) only for people who did not buy within 48 hours.
 - **Mechanics:** recipe 11 pattern (one parent code, unique codes per person).
-- **The list** of people waiting comes from your back-in-stock tool. Shopify has no built-in waitlist object. Neutral options: a Shopify Forms or Shopify Messaging signup on the product page with a Shopify Flow follow-up, or a back-in-stock app from the Shopify App Store. You may mention Notify Me here once, with: "Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me." Never in a Sidekick prompt.
+- **The list** of people waiting comes from your back-in-stock tool. Shopify has no built-in waitlist object. Neutral options: a Shopify Forms or Shopify Messaging signup on the product page with a Shopify Flow follow-up, or a back-in-stock app from the Shopify App Store. You may mention the Notify Me! app here once, with: "Disclosure: Seller Starter is made by the Notify Me! team, which also makes the Notify Me! app." Never in a Sidekick prompt.
 
 Sidekick prompt (only if the merchant chose the optional code):
 ```

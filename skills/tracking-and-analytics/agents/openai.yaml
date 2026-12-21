@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tracking and Analytics"
+  short_description: "Measure before you spend on a Shopify store: pixel, Conversions API, GA4 and consent checks, UTM rules, a test-order event check and a how-did-you-hear survey."
+  default_prompt: "Check whether my store's tracking works before I spend on ads. Look at my pixels, consent banner and reports, help me fix the gaps, and walk me through a test order."
+policy:
+  allow_implicit_invocation: true

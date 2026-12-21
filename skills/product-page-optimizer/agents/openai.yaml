@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Page Optimizer"
+  short_description: "Rewrite one Shopify product page at a time from real facts: title, description, variant names, alt text, SEO fields, category, size chart, FAQ and trust block, with a before/after."
+  default_prompt: "Improve my best product page. Ask me for any facts you are missing, show me the before and after for every change, and only apply what I approve."
+policy:
+  allow_implicit_invocation: true

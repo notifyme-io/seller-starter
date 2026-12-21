@@ -1,0 +1,46 @@
+name: Skill gave wrong or risky advice
+description: A skill said or did something wrong, out of date or unsafe.
+title: "[advice] <skill name>: <short summary>"
+labels: ["advice"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Please do not paste passwords, API keys, tokens, customer data, order exports or your store's admin address.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      description: The skill name, for example store-audit or offers-and-discounts. Write "not sure" if you do not know.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Wrong or out-of-date fact
+        - Risky step (changed, spent, sent or published something without a clear yes)
+        - Invented number, review or claim
+        - Pushed a paid app when a free option existed
+        - Confusing or too technical
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What did you ask, and what did it say or do?
+      description: Copy the relevant part of the chat. Remove any personal or store details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have said or done?
+      description: If you have a source (Shopify Help Center, a law or platform page), add the link.
+  - type: input
+    id: client
+    attributes:
+      label: Which AI app or agent?
+      description: For example ChatGPT, Claude, Gemini, Claude Code, Codex, Cursor.

@@ -11,7 +11,9 @@ Rules for every node:
 
 Check ids (TR9, PY4 and so on) refer to the `store-audit` checklist (the store-audit skill's `references/checklist.md`).
 
-ShopifyQL field and dimension names below come from https://shopify.dev/docs/api/shopifyql/latest/schemas/sessions_and_behavior/sessions (checked 2026-12). Verify before relying on this: they were not run against a live store with traffic.
+ShopifyQL field and dimension names below come from https://shopify.dev/docs/api/shopifyql/latest/schemas/sessions_and_behavior/sessions (checked 2026-12-21). The bot dimension's value is lowercase `'human'`, as in the docs' own examples. They were not run against a live store with traffic: if a query errors, check the field on that page first.
+
+Owners: the skill named in each node proposes the fix and asks for the yes. Anything that touches ad spend goes through `paid-ads-builder` with the merchant's caps (G3).
 
 ---
 
@@ -47,14 +49,14 @@ Merchants describe the pattern as many visits of about 10 seconds and zero purch
 FROM sessions
   SHOW sessions
   GROUP BY human_or_bot_session WITH TOTALS
-  SINCE -30d UNTIL today
+  SINCE startOfDay(-30d) UNTIL endOfDay(-1d)
 ```
 
 **Likely causes:** cheap traffic sources, link-click ad objectives, scrapers.
 
-**Fix:** judge the funnel on human sessions only from now on; if one paid source sends most bot visits, recommend pausing or retargeting that source (the merchant does it, or the ads owner with a yes under G3).
+**Fix:** judge the funnel on human sessions only from now on; if one paid source sends most bot visits, recommend pausing or retargeting that source (the merchant does it, or `paid-ads-builder` with a yes under G3). If the numbers themselves look wrong (pixel firing twice, ad platform and Shopify far apart), check tracking first.
 
-**Owner:** merchant, or the skill that runs their ads.
+**Owner:** `paid-ads-builder` for the ad change; `tracking-and-analytics` if the tracking looks off.
 
 **Watch:** human sessions per source.
 
@@ -68,7 +70,7 @@ FROM sessions
 
 **Fix:** match the landing page to the promise (send the ad to the exact product shown in it), or pause the source that sends only short visits.
 
-**Owner:** merchant for ads; `store-audit` for speed (SP1, SP2).
+**Owner:** `paid-ads-builder` for the ad or its landing page link; `store-speed-check` for speed (`store-audit` SP1, SP2 flag it).
 
 **Watch:** out of every 100 visits from that source, how many add to cart.
 
@@ -82,7 +84,7 @@ FROM sessions
 
 **Fix:** narrow ad targeting to shipping countries, or add shipping to a country that keeps sending real shoppers (SH1; the merchant decides on rates).
 
-**Owner:** merchant (ads targeting and shipping rates); `store-audit` SH1 for the shipping check.
+**Owner:** `paid-ads-builder` for targeting; `shipping-setup` for zones and rates (`store-audit` SH1 flags it); `international-selling` if the merchant wants to open that market properly (duties, currency, language).
 
 **Watch:** sessions from shipping countries and their add-to-cart count.
 
@@ -96,7 +98,7 @@ FROM sessions
 
 **Fix:** move effort (not necessarily money) to the source that adds to cart. Any budget change needs the merchant's yes and caps (G3).
 
-**Owner:** merchant; `first-sales-launch` for channel choice.
+**Owner:** merchant; `first-sales-launch` for channel choice; `paid-ads-builder` for any budget change.
 
 **Watch:** carts per source.
 
@@ -104,13 +106,13 @@ FROM sessions
 
 **Signal:** most visits land on the home page or a blog post, and few reach a product page.
 
-**How to check:** `GROUP BY landing_page_path` (or the landing page type dimension), showing `sessions, sessions_with_cart_additions`.
+**How to check:** `GROUP BY landing_page_path` (or `landing_page_type`), showing `sessions, sessions_with_cart_additions`.
 
 **Likely causes:** ads and posts link to the home page; the home page does not lead to products (no featured products, unclear menu).
 
 **Fix:** link ads and posts straight to the product they show; put real products on the home page (`store-redesign` for layout).
 
-**Owner:** merchant for links; `store-redesign` for the home page.
+**Owner:** `paid-ads-builder` for ad links, the merchant for post links; `store-redesign` for the home page.
 
 **Watch:** out of every 100 visits, how many add to cart.
 
@@ -130,22 +132,20 @@ FROM sessions
 
 | | Cause | Check | One fix | Owner |
 |---|---|---|---|---|
-| 2a | Shopper cannot tell what it is, or does not trust it | PD2, PD3, IM1, IM2, TR8 | Real photos and a clear description from the merchant's facts | `store-audit` |
-| 2b | Delivery time, shipping cost or returns not visible | TR9, LG1, LG4 | Show delivery time and returns near the price | `store-audit` |
-| 2c | No proof that others bought it | TR4 | A reviews app (once real orders exist); never invented reviews (G7) | merchant |
-| 2d | Slow or broken on mobile | SP1, SP2, AX1 | Remove unused apps or heavy sections | `store-audit` |
-| 2e | Price looks wrong for what is shown | PD11, the merchant's own view | Look at price and first-order offer | `offers-and-discounts` |
-| 2f | Most visited product is sold out | PD9, PD10 | See 2f below | merchant |
+| 2a | Shopper cannot tell what it is, or does not trust it | PD2, PD3, IM1, IM2, TR8 | A clear description from the merchant's facts; real photos | `product-page-optimizer`; `product-photos` for photos |
+| 2b | Delivery time, shipping cost or returns not visible | TR9, LG1, LG4 | Show delivery time and returns near the price | `shipping-setup` (times and costs), `policies-and-compliance` (returns), `product-page-optimizer` (placing them on the page) |
+| 2c | No proof that others bought it | TR4 | Collect real reviews once real orders exist; never invented reviews (G7) | `reviews-and-social-proof` |
+| 2d | Slow or broken on mobile | SP1, SP2, AX1 | Remove unused apps or heavy sections | `store-speed-check` |
+| 2e | Price looks wrong for what is shown | PD11, the merchant's own view | Check the price against costs and rivals first, then any first-order offer | `pricing-strategy`, then `offers-and-discounts` |
+| 2f | Most visited product is sold out | PD9, PD10 | See 2f below | `inventory-and-preorders` |
 
 ### 2f. Sold out, still getting visits
 
 **Signal:** a top landing product is sold out (tracked inventory and every variant not available for sale; untracked products are still buyable, see the store-audit queries file).
 
-**Fix, neutral options first:** set it to draft until restocked; point its traffic to a similar product in stock; collect back-in-stock signups with any back-in-stock app from the Shopify App Store or a Shopify Flow automation; take preorders only with a real ship date.
+**Fix:** hand to `inventory-and-preorders`, which owns the options (restock, point traffic to a similar product, back-in-stock signups, preorders with a real ship date) and the disclosure rule. If you mention the Notify Me! app here, add: "Disclosure: Seller Starter is made by the Notify Me! team; the same team makes the Notify Me! app.", keep a neutral option next to it (Shopify Flow or another back-in-stock app), never put it in a Sidekick prompt, and drop it if the merchant says no.
 
-If you mention Notify Me, add: "Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me." Keep the neutral options next to it, never put it in a Sidekick prompt, and drop it if the merchant says no.
-
-**Owner:** merchant; `store-audit` PD9, PD10.
+**Owner:** `inventory-and-preorders`; `store-audit` PD9, PD10 flag it.
 
 **Watch (Node 2):** out of every 100 product page visits (or all visits), how many add to cart; split by device if mobile was the gap.
 
@@ -164,7 +164,8 @@ If you mention Notify Me, add: "Disclosure: Seller Starter is made by Partnerz, 
 **Likely causes:** shipping cost shown in the cart is a surprise; free-shipping threshold set too high for the catalog; the cart drawer hides the checkout button on mobile; a pop-up or upsell interrupts; a discount code field with no code to use sends shoppers off to search for one.
 
 **One fix (pick by what you confirmed):**
-- Shipping surprise or threshold: `offers-and-discounts` (free-shipping threshold or clearer shipping text).
+- Shipping cost surprise: `shipping-setup` (rates and clearer shipping text).
+- Free-shipping threshold set too high: `shipping-setup` for the rate, `offers-and-discounts` if it is run as an offer.
 - Missing express buttons or broken cart: `store-audit` PY4, CV1.
 - Pop-up or layout: `store-redesign`.
 
@@ -190,9 +191,9 @@ If you mention Notify Me, add: "Disclosure: Seller Starter is made by Partnerz, 
 
 | | Cause | One fix | Owner |
 |---|---|---|---|
-| 4a | Shipping cost or delivery time is a surprise at checkout | Show both on the product page and in the shipping policy; review rates | `store-audit` TR9, LG4; merchant for rates |
-| 4b | Taxes or duties added late | Review tax and duty settings | merchant (G5: taxes stay with the merchant), `store-audit` SH2 |
-| 4c | Shopper's country has no shipping rate | Add the zone or stop sending that traffic | merchant; Node 1c |
+| 4a | Shipping cost or delivery time is a surprise at checkout | Show both on the product page and in the shipping policy; review rates | `shipping-setup` (the merchant decides rates); `store-audit` TR9, LG4 flag it |
+| 4b | Taxes or duties added late | Review tax and duty settings | merchant (G5: taxes stay with the merchant); `international-selling` for duties on cross-border orders; `store-audit` SH2 flags it |
+| 4c | Shopper's country has no shipping rate | Add the zone or stop sending that traffic | `shipping-setup`; `paid-ads-builder` for targeting; Node 1c |
 | 4d | Account sign-in required | Make accounts optional at checkout | merchant in Settings |
 | 4e | No wallets, or only one payment method | Turn on the wallets the provider supports | merchant (G5: payments stay with the merchant) |
 | 4f | Payments fail | Check the provider's status and any fraud filter | merchant with the payment provider |
@@ -206,7 +207,7 @@ Pick the one you confirmed; if several are confirmed, pick the one that blocks t
 
 ## Other ShopifyQL data that can help
 
-Verify before relying on this: these schema names appear in Shopify's ShopifyQL docs or are linked from the sessions page, but were not run for this file.
+All five schema names are linked from the sessions schema page (checked 2026-12-21). Their fields were not checked for this file and none was run on a live store: open the schema page before writing a query against it.
 
 | Schema | Use it for |
 |---|---|
@@ -222,4 +223,5 @@ Verify before relying on this: these schema names appear in Shopify's ShopifyQL 
 - Short visits, zero purchases: https://www.reddit.com/r/ecommerce/comments/1y4mlu0/ (checked 2026-12)
 - "paid ads just amplify whatever is already happening": https://www.reddit.com/r/ecommerce/comments/1xu9q6h/ (checked 2026-12)
 - Bot traffic from paid social: https://www.reddit.com/r/ecommerce/comments/1p2km3l/ (checked 2026-12)
-- ShopifyQL sessions schema: https://shopify.dev/docs/api/shopifyql/latest/schemas/sessions_and_behavior/sessions (checked 2026-12)
+- ShopifyQL sessions schema: https://shopify.dev/docs/api/shopifyql/latest/schemas/sessions_and_behavior/sessions (checked 2026-12-21)
+- ShopifyQL `startOfDay` and `endOfDay` date ranges: https://shopify.dev/docs/api/shopifyql/latest/syntax/since-until-during (checked 2026-12-21)

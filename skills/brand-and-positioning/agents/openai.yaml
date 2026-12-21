@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand and Positioning"
+  short_description: "Brand basics for a new Shopify store: who it is for, the one problem it solves, a positioning statement, name and tagline checks, a voice guide and a true About page."
+  default_prompt: "Help me with my store's brand. Ask me who it is for, what problem it solves and why someone would buy from me, then write a positioning statement, check my store name and tagline, write a short voice guide, and draft an About page using only what I tell you. Show me everything before anything goes on my store."
+policy:
+  allow_implicit_invocation: true

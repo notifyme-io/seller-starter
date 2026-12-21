@@ -13,8 +13,8 @@ Each question below changes what Seller Starter recommends. They come from what 
 ## Batch 1 (always, at the start)
 
 **Q1. Where are you right now?**
-Not launched / launched with 0 sales / some sales. If launched: sessions, add to carts, reached checkout, and orders for the last 30 days (or permission to read them).
-Why it matters: it picks the starting skill and drives the funnel diagnosis.
+No store yet (still choosing what to sell) / not launched / launched with 0 sales / some sales. If launched: sessions, add to carts, reached checkout, and orders for the last 30 days (or permission to read them).
+Why it matters: it picks the starting skill and drives the funnel diagnosis. "No store yet" starts with `niche-and-product-validation`, and the store itself is created through Shopify's own guide (https://www.shopify.com/SKILL.md), not by Seller Starter.
 
 **Q2. What do you sell, and why would someone buy it from you instead of Amazon, AliExpress or Etsy?**
 Also: is it dropshipped, made by you, or your own brand?
@@ -79,7 +79,7 @@ Last updated: YYYY-MM-DD
 ## Store
 - Store name:
 - Connection surface: A preview / B hosted connector / C AI Toolkit / D read-only
-- Stage: not launched / launched, 0 sales / some sales
+- Stage: no store yet / not launched / launched, 0 sales / some sales
 - Last 30 days: sessions __, add to carts __, reached checkout __, orders __ (source: store data / merchant / estimate)
 
 ## Product
@@ -105,6 +105,9 @@ Last updated: YYYY-MM-DD
 
 ## Style (optional)
 - Shops I like (mood only):
+
+## Apps and tools
+- Apps or tools I said no to (do not suggest again):
 
 ## Decisions so far
 - YYYY-MM-DD: 

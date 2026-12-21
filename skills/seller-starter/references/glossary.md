@@ -14,6 +14,9 @@ Short definitions to use with merchants. When you use one of these words in a re
 - **ROAS (return on ad spend)**: sales from ads divided by ad cost. A ROAS of 3 means 3 in sales for every 1 spent. Sales, not profit.
 - **CAC (customer acquisition cost)**: all marketing cost divided by new customers.
 - **Margin**: profit per order as a share of the price.
+- **Landed cost**: what one unit really costs you once it is ready to sell: the product, plus freight, duties, import fees and packaging.
+- **Reorder point**: the stock level at which you order more, so new stock arrives before you sell out.
+- **Customer segment**: a group of customers that share something (for example "bought twice" or "signed up but never bought"), used to send them the right message.
 
 ## Shopify tools
 
@@ -32,6 +35,9 @@ Short definitions to use with merchants. When you use one of these words in a re
 - **Agentic storefront / Agentic channel**: the sales channel (Sales channels > Agentic) that lets AI shopping assistants show and sell your products.
 - **Merchant Center**: Google's account where your product feed lives for Google Shopping.
 - **Free listings**: products shown on Google Shopping and Search for free, from your Merchant Center feed.
+- **GTIN (Global Trade Item Number)**: the number under a product's barcode (UPC, EAN, JAN or ISBN). Enter it only if the maker assigned one; your own brand's products often have none, and Google says not to guess or make one up.
+- **Markets (Shopify Markets)**: Shopify's settings for selling to other countries or regions from one store (currency, language, prices and shipping per market).
+- **Store credit**: money you add to a customer's account that they can spend at checkout when signed in. Used for goodwill, loyalty or referral rewards, or refunds.
 
 ## Offers
 
@@ -40,12 +46,20 @@ Short definitions to use with merchants. When you use one of these words in a re
 - **BXGY (buy X get Y)**: "buy one, get one 50% off" type offers.
 - **Bundle**: products sold together, often for a lower total.
 - **Selling plan**: Shopify's setting for buying differently than "pay now, ship now", such as preorders, deposits or subscriptions.
+- **Preorder vs backorder**: a preorder sells an item before it is in stock at all (often a new product), with a stated ship date. A backorder keeps selling an item that has run out and ships it when the restock arrives. Both need an honest ship date on the page.
 - **Metafield**: an extra custom field on a product, order or customer (for example "material" or "care instructions").
 
 ## Tracking and ads
 
 - **Pixel**: a small piece of code that tells an ad platform what shoppers do on your store (view, add to cart, buy).
 - **CAPI (Conversions API)**: sends the same events from server to server, so ad platforms still see sales when browsers block the pixel.
+- **UTM tags**: labels added to the end of a link (`utm_source`, `utm_medium`, `utm_campaign`) so your analytics can tell which post, email or ad a visitor came from.
+- **Core Web Vitals**: Google's three page-experience measures: LCP (how fast the main content loads), INP (how fast the page reacts to a tap or click) and CLS (how much the layout jumps while loading).
+
+## Shipping abroad
+
+- **DDP (Delivered Duty Paid)**: you, the seller, pay import duties and taxes up front, so the customer pays nothing extra on delivery.
+- **DAP (Delivered at Place)**: you ship to the customer, but they pay any import duties and taxes when the parcel arrives. Say so clearly before they buy.
 
 ## Consent and law (not legal advice)
 
@@ -69,7 +83,7 @@ Short definitions to use with merchants. When you use one of these words in a re
 - Autopilot: https://help.shopify.com/en/manual/promoting-marketing/autopilot
 - Shop Campaigns (pay per sale): https://help.shopify.com/en/manual/online-sales-channels/shop/shop-campaigns/eligibility ; https://www.shopify.com/editions/fall2026
 - Flow: https://shopify.dev/docs/apps/build/flow
-- Messaging (email, SMS, WhatsApp abandonment): https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-email/pricing ; https://www.shopify.com/editions/winter2026 ; https://www.shopify.com/editions/fall2026
+- Messaging (email, SMS, WhatsApp abandonment): https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/pricing ; https://www.shopify.com/editions/winter2026 ; https://www.shopify.com/editions/fall2026
 - Canvas and DESIGN.md: https://www.shopify.com/editions/fall2026 ; https://help.shopify.com/en/manual/online-store/themes/canvas
 - Preview stores, MCP: https://shopify.dev/docs/api/shopify-mcp ; https://www.shopify.com/SKILL.md
 - Hosted connectors: https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools
@@ -80,3 +94,9 @@ Short definitions to use with merchants. When you use one of these words in a re
 - Compare-at price rules: https://www.law.cornell.edu/cfr/text/16/233.1
 - CAN-SPAM, TCPA, PECR, CASL: https://en.wikipedia.org/wiki/CAN-SPAM_Act_of_2003 ; https://www.law.cornell.edu/cfr/text/47/64.1200 ; https://www.legislation.gov.uk/uksi/2003/2426/regulation/22 ; https://laws-lois.justice.gc.ca/eng/acts/E-1.6/
 - 10DLC: https://www.twilio.com/docs/messaging/compliance/a2p-10dlc
+- GTIN: https://support.google.com/merchants/answer/6324461
+- Shopify Markets: https://help.shopify.com/en/manual/international
+- Store credit: https://help.shopify.com/en/manual/customers/store-credit
+- UTM tags: https://support.google.com/analytics/answer/10917952
+- Core Web Vitals: https://web.dev/articles/vitals
+- DDP and DAP (Incoterms 2020): https://iccwbo.org/business-solutions/incoterms-rules/

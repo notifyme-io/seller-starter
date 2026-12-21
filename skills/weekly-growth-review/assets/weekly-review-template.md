@@ -6,9 +6,12 @@ Made by Seller Starter (`weekly-growth-review`) on <date>. Read-only report; not
 
 **True profit this week: <amount>** (<estimated / complete>) vs <amount> last week.
 
-Next 3 actions:
+Do this now:
 
-1. <action> (owner: <agent after your yes / you / Sidekick>, about <time>) because <one line from the numbers>.
+1. <action> (owner: <agent after your yes / you / Sidekick / skill>, about <time>) because <one line from the numbers>.
+
+Queued after it:
+
 2. <action> (owner, time) because <reason>.
 3. <action> (owner, time) because <reason>.
 
@@ -16,7 +19,7 @@ Next 3 actions:
 
 | Line | This week | Last week | Source |
 |---|---|---|---|
-| Net revenue (after discounts and returns, incl. shipping charged) | | | Shopify orders |
+| Net revenue (after discounts and returns, without tax, incl. shipping charged) | | | <Analytics net sales / order API, tax removed> |
 | Product cost | | | unit costs (<n> items missing) |
 | Shipping paid | | | <merchant figure / estimate> |
 | Payment fees | | | <transaction fees / merchant rate> |
@@ -27,6 +30,8 @@ Next 3 actions:
 | After fixed costs | | | |
 
 Orders: <n> (friends and family, excluded from channel numbers: <n>). AOV: <n>. Profit per order: <n>. Refunds shown for information: <n>.
+
+Profit definition: net revenue without tax collected, minus product cost, shipping paid, payment fees, ad spend and other variable costs. Revenue source used: <Analytics net sales / order API>.
 
 Missing inputs: <list, or "none">.
 
@@ -52,7 +57,7 @@ Note: <"small numbers, changes may be noise" when applicable>.
 
 | Channel | Platform-reported purchases | Shopify orders matched | Gap | How matched |
 |---|---|---|---|---|
-| | | | | UTM / code / last visit source |
+| | | | | UTM link (tracking plan) / code / last visit source / order tag |
 | Unattributed | | | | |
 
 Decisions below use the Shopify-matched numbers.
@@ -75,10 +80,7 @@ Decisions below use the Shopify-matched numbers.
 |---|---|---|---|---|
 | | 0 | | | pause ad / remove from set / unschedule post |
 
-Demand capture options (only if sold-out items still get traffic):
-
-- Shopify-native: a Flow workflow on inventory changes with an email through Shopify Messaging or your email tool, or any back-in-stock app from the Shopify App Store.
-- Notify Me (back-in-stock and preorders), https://apps.shopify.com/preorder-back-in-stock. Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me.
+Sold-out items that still get traffic: <list, or "none">. Next step: `inventory-and-preorders` decides per product (restock, back-in-stock signup, honest preorder, or retire) and lists the options. <If the Notify Me! app is mentioned: "Disclosure: Seller Starter is made by the Notify Me! team; the same team makes the Notify Me! app.", next to a neutral option such as Shopify Flow with your email tool or another back-in-stock app.>
 
 ## 8. Stale sources and assumptions
 

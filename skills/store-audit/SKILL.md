@@ -1,6 +1,6 @@
 ---
 name: store-audit
-description: "Audit a Shopify store for launch readiness and trust, fix what is safe after the merchant says yes, and prove it with a before/after HTML report. Use when a merchant says \"audit my store\", \"check my store\", \"is my store ready to launch\", \"why does my store look fake or like a scam\", \"what should I fix first\", \"roast my store\", \"make my store look legit\", \"check my SEO\", \"is my store ready for Google Shopping or ChatGPT\" or \"score my store\". Runs 64 checks across trust, policies, payments, shipping, product data, images, SEO and structured data, Merchant Center and AI-channel eligibility, conversion, speed, accessibility and tracking. Names blockers first and the top 3 fixes, then applies approved fixes (product data, alt text, SEO fields, theme settings) on a preview store, one item at a time on a connected store, or as ready-to-paste Sidekick prompts. Never invents specs, reviews or claims. The score is a heuristic, not a Shopify metric."
+description: "Audit a Shopify store for launch readiness and trust, fix what is safe after the merchant says yes, and prove it with a before/after HTML report. Use when a merchant says \"audit my store\", \"check my store\", \"is my store ready to launch\", \"why does my store look fake or like a scam\", \"what should I fix first\", \"roast my store\", \"make my store look legit\", \"check my SEO\", \"is my store ready for Google Shopping or ChatGPT\" or \"score my store\". Runs 64 checks across trust, policies, payments, shipping, product data, images, SEO and structured data, Merchant Center and AI-channel eligibility, conversion, speed, accessibility and tracking. Names blockers first and the top 3 fixes, applies approved quick fixes (alt text, SEO fields, categories, menus, theme settings) on a preview store, one item at a time on a connected store, or as ready-to-paste Sidekick prompts, and hands bigger fixes to the skill that owns them. Never invents specs, reviews or claims. The score is a heuristic, not a Shopify metric."
 ---
 
 # Store Audit
@@ -43,7 +43,7 @@ Run all 64 checks in [references/checklist.md](references/checklist.md), in its 
 
 - Mark each check `ok`, `warn`, `bad`, `na` (does not apply, say why) or `unknown` (could not read, say what blocked it). Never guess a state.
 - Count, do not dump: "4 of 12 products have no images", then name the worst few.
-- Known traps (verified 2026-12-20): the variant `barcode` field is deprecated (use `barcodes`); the search filter `product_publication_status:...-rejected` is silently ignored; `inventory_total:<=0` also matches untracked products that are still buyable; `media_type` is not a valid search field. Details in queries.md.
+- Known traps (verified 2026-12-20): the variant `barcode` field is deprecated (use `barcodes`); the search filter `product_publication_status:...-rejected` is silently ignored; `inventory_total:<=0` also matches untracked products that are still buyable; `media_type` is not a valid search field; on a store with shipping options by market (`marketDrivenShipping` true), shipping zones do not show what checkout offers (SH1). Details in queries.md.
 - Save the result as a snapshot in the format in [references/before-after.md](references/before-after.md) (`seller-starter/before.json` when you can write files).
 
 Then take screenshots of the same 3 pages (home, one product, `/collections/all`) on desktop and mobile, and run PageSpeed 3 times per page if the store is public. See before-after.md, steps 2 and 3.
@@ -66,9 +66,9 @@ Sort each item into one route:
 
 | Route | Examples | How |
 |---|---|---|
-| Agent applies after a yes | Image alt text, SEO title and description, product type, category, vendor, option names, contact or about page from the merchant's answers, theme settings (A) | Batch yes with item opt-out; per-item yes for specs |
-| Draft for the merchant to approve item by item | Refund, privacy, terms and shipping policies; description rewrites that state specs; ship-from line; prices and "was" prices | Show each draft in full; "not legal advice" on policies |
-| Merchant only, in the admin | Domain, payments, taxes, removing the password, shipping rates, accepting channel terms, real photos, real barcodes, reviews app | Exact admin path (labels can move; search the admin if a path does not match) |
+| Agent applies after a yes | Image alt text, SEO title and description, product type, category, vendor, option names, menu links, contact or about page from the merchant's answers, theme settings (A) | Batch yes with item opt-out; per-item yes for specs |
+| Hand off to the skill that owns it | Description rewrites, size charts and product FAQs (`product-page-optimizer`); photos and shot lists (`product-photos`); prices and "was" prices (`pricing-strategy`); policies and claims review (`policies-and-compliance`); shipping rates and the ship-from line (`shipping-setup`); sold-out products (`inventory-and-preorders`); full map in [references/checklist.md](references/checklist.md), "Go deeper" | Name the skill and the check ids in the plan; that skill shows its own drafts and asks its own yes |
+| Merchant only, in the admin | Domain, payments, taxes, removing the password, accepting channel terms, real photos, real barcodes, installing a reviews app | Exact admin path (labels can move; search the admin if a path does not match) |
 | Sidekick prompt | Anything the surface cannot write (D), or that Sidekick does better | One ready-to-paste prompt in a code block, with what the merchant should see |
 
 Writing rules for any AI-drafted text:
@@ -76,7 +76,7 @@ Writing rules for any AI-drafted text:
 - Plain, specific words. No health, results or "best" claims (TR11, G7). No keyword stuffing in alt text.
 - Show the merchant they can edit any line or turn off AI-written text entirely.
 
-Sold-out products that still get visits (PD9, PD10): offer the neutral options first (set to draft until restocked; a back-in-stock signup from any app in the Shopify App Store; preorders only with a real ship date). If you mention Notify Me, include "Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me." and keep the neutral alternative next to it. Never put it in a Sidekick prompt. If the merchant says no, drop it.
+Sold-out products (PD9, PD10): list them and hand off to `inventory-and-preorders`, which decides per product and carries the app options and disclosure rules. Do not change stock settings or status from the audit.
 
 Ask for the yes. Log the proposal (G4) before anything is applied.
 
@@ -109,16 +109,24 @@ If you cannot write files, give the summary plus the "Still needs you" list in c
 
 ## Step 7: Hand off
 
-- Visitors but no sales: `sales-funnel-doctor` (finds which step loses shoppers).
-- No visitors yet, or "how do I get customers": `first-sales-launch` (it reuses this audit's blockers list).
-- Look and feel (TR7, design, layout): `store-redesign`.
-- First-order offer, free-shipping threshold: `offers-and-discounts`.
-- Welcome and abandoned-checkout emails: `lifecycle-flows`.
+Every check group has an owner skill for the deeper fix; the full map is the "Go deeper" table in [references/checklist.md](references/checklist.md). Put each open item's owner in the report's "Still needs you" list. The usual ones:
+
+- Product copy, size charts, product FAQs (TR8, PD2, PD3, SE1, SE2): `product-page-optimizer`.
+- Photos (IM1 to IM3, TR8 photos): `product-photos`.
+- Prices and "was" prices (PD1, PD11): `pricing-strategy`. Discounts and offers: `offers-and-discounts`.
+- Policies, claims and consent (LG, TR11): `policies-and-compliance`.
+- Shipping rates and ship-from (SH1, TR9): `shipping-setup`; new countries: `international-selling`.
+- Sold-out products (PD9, PD10): `inventory-and-preorders`.
+- Reviews (TR4, TR5): `reviews-and-social-proof`. Contact and support (TR2): `customer-support-setup`. About page and story (TR10): `brand-and-positioning`.
+- Look and feel (TR6, TR7, AX1): `store-redesign`. Speed (SP1, SP2): `store-speed-check`.
+- Search (SE3 to SE10): `seo-starter`. Google Shopping (MC, PD6): `google-shopping-feed`. AI shopping channels (AG): `ai-shopping-visibility`.
+- Measurement (TK1): `tracking-and-analytics`. Signup and email (CV2): `lifecycle-flows`, `email-campaigns`.
+- Visitors but no sales (CV1): `sales-funnel-doctor`. No visitors yet: `first-sales-launch` (it reuses this audit's blockers list).
 - Re-check monthly or after big changes: `weekly-growth-review`.
 
 ## References
 
-- [references/checklist.md](references/checklist.md): the 64 checks, how to detect each per surface, pass rules, severity, fix route and source.
+- [references/checklist.md](references/checklist.md): the 64 checks, how to detect each per surface, pass rules, severity, fix route, source, and which skill owns each deeper fix.
 - [references/queries.md](references/queries.md): GraphQL reads, theme greps, public fetch, PageSpeed, fix mutations and the schema traps found on 2026-12-20.
 - [references/before-after.md](references/before-after.md): run order, snapshot JSON, scoring formula, report data block, credibility rules.
 - [assets/report-template.html](assets/report-template.html): the offline before/after report (ships with sample data).

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pricing Strategy"
+  short_description: "Set Shopify prices from real costs: landed cost, fees, margin and break-even math, honest compare-at prices, shipping costs and when to raise prices."
+  default_prompt: "Help me price my products. Work out my real cost per order including fees and shipping, show my margin and break-even for each price, suggest honest price points and compare-at rules for my market, and change any price only after I say yes."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reviews and Social Proof"
+  short_description: "Get honest first reviews for a Shopify store: pick a review tool, send neutral requests to every buyer, show reviews fairly, answer bad ones, and stay inside fake-review rules."
+  default_prompt: "Help me get my first reviews. Check what my store has now, recommend the free option first, write a neutral review request that goes to every buyer, and draft a review policy. Nothing installed, sent or published without my yes."
+policy:
+  allow_implicit_invocation: true

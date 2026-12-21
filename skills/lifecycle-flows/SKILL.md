@@ -66,7 +66,7 @@ Read from the store where the surface allows (read-only, one query at a time):
 
 ## Step 2: pick the stack
 
-**Default for a new or $0-revenue store: Shopify Messaging + Shopify Flow.** Both are native. Shopify Messaging works on Basic, Grow, Advanced and Plus and charges per message sent ([Shopify Help](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-email/pricing), checked 2026-12). Research found the first 10,000 emails a month free and abandoned checkout emails not counted, but only from secondary sources, so verify on the pricing page before quoting it ([pricing](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-email/pricing), checked 2026-12, secondary). Flow is free on any paid plan ([shopify.dev](https://shopify.dev/docs/apps/build/flow), checked 2026-12).
+**Default for a new or $0-revenue store: Shopify Messaging + Shopify Flow.** Both are native. Shopify Messaging is installed by default and sends on Basic, Grow, Advanced and Plus. The first 10,000 emails a month are free (counted per recipient, automations included), then $1 per 1,000; Recover abandoned checkout emails are always free. SMS and WhatsApp are charged per message by country. On a free trial or the Pause and Build plan you can build and send tests to yourself, but not send to subscribers ([email pricing](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/pricing), [requirements](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/requirements), checked 2026-12). Flow is free on any paid plan ([shopify.dev](https://shopify.dev/docs/apps/build/flow), checked 2026-12).
 
 Recommend a different provider only when one of these is true:
 
@@ -91,7 +91,7 @@ Full specs for every flow: [references/flow-library.md](references/flow-library.
 | Some sales | All of the above plus post-purchase thank you, review request | Cross-sell, win-back and sunset once there are repeat buyers and a few months of history |
 
 Data checks before adding a flow (skip the flow if the data does not exist):
-- Birthday: only if the store really collects birthdays with consent (Shopify has no standard birthday field; it needs a form app or a metafield).
+- Birthday: only if the store really collects birthdays with consent. Shopify Messaging has a **Celebrate customer birthday** template that reads the birth date standard customer metafield, but that field is empty until a form (for example Shopify Forms with a custom field) fills it ([templates](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations/create), checked 2026-12).
 - Review request: only if the merchant has a way to collect reviews (a reviews app or a review link).
 - Back-in-stock: only if shoppers can sign up for alerts (an app or a provider feature). Flow alone knows when stock returns, not who asked.
 - Preorder updates: only if the store sells preorders.
@@ -101,7 +101,7 @@ Order of build: abandoned checkout and welcome first (highest intent, lowest eff
 
 ## Step 4: write the copy
 
-Start from the content in the companion skill's workflow catalog (see "Optional companion" below) or the outlines in [references/flow-library.md](references/flow-library.md), then ground every message in the store:
+Start from the outlines in [references/flow-library.md](references/flow-library.md), then ground every message in the store:
 
 - Use real product names, real prices, real images, and links to real product or collection pages. Pull them from Step 1.
 - Use the store's own voice (from the About page, product descriptions, or the merchant's answer).
@@ -128,20 +128,21 @@ Feature these products: [real product titles].
 Exit if the customer places an order. Leave the automation turned OFF so I can review it.
 ```
 
-Click-by-click (template names checked against Shopify Help 2026-12; button labels were not, so your admin may word them slightly differently):
-1. Shopify admin, open **Apps**, then **Shopify Messaging** (newer admins also reach it from **Growth**, older ones from **Marketing**).
-2. Open **Automations**, then **Create automation** (or **View templates**).
-3. Pick the matching template, for example **Recover abandoned checkout**, **Recover abandoned cart**, **Convert abandoned product browse**, or the welcome template for new subscribers.
-4. Open the email step, click **Edit email**, paste the approved subject, preview text and body, pick the real products, save.
-5. Open the wait step and set the approved delay.
-6. Check the audience condition still limits sends to customers subscribed to marketing.
-7. Click **Save**. Do not click **Turn on** yet.
-8. Send a test email to the merchant's own address, check it on phone and desktop.
-9. Only after the merchant says yes to this flow: **Turn on automation**.
+Click-by-click (template names and the **Edit email**, **Send test**, **Save without turning on** and **Turn on automation** buttons checked against [Shopify Help](https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations/create) 2026-12; menu wording may differ slightly in your admin):
+1. Use a computer, not the Shopify mobile app: in the mobile app, choosing a template and tapping **Turn on automation** creates it already switched on.
+2. Shopify admin, open **Apps**, then **Messaging** (some admins also reach it from **Marketing**).
+3. Open **Automations**, then **Create automation** (or **View templates**).
+4. Pick the matching template, for example **Recover abandoned checkout**, **Recover abandoned cart**, **Convert abandoned product browse**, or **Welcome new subscribers with a discount email** (remove the discount unless the merchant approved a real one).
+5. Open the email step, click **Edit email**, paste the approved subject, preview text and body, pick the real products, save.
+6. Open the wait step and set the approved delay.
+7. Check the audience: automations send only to subscribers by default. **Recover abandoned checkout** also lets the email "To" field be changed to all customers; leave it on subscribers unless the merchant has decided otherwise after checking the rules for their customers' countries (see [references/sms-and-consent.md](references/sms-and-consent.md)).
+8. Click **Save without turning on**.
+9. **Send test** to the merchant's own address, check it on phone and desktop.
+10. Only after the merchant says yes to this flow: **Turn on automation**. Turning it off later cancels customers who are waiting in it.
 
 ### Shopify Flow (UI only; Sidekick or click steps)
 
-Use Flow for internal jobs (tag VIP customers, alert the merchant about low stock or back-in-stock, tag customers for win-back) and for marketing emails through the Messaging action. Verified trigger names are listed in [references/flow-library.md](references/flow-library.md) ([Flow triggers](https://help.shopify.com/en/manual/shopify-flow/reference/triggers), checked 2026-12). There is no public API to create a workflow; see [references/flow-files.md](references/flow-files.md).
+Use Flow for internal jobs (tag VIP customers, alert the merchant about low stock or back-in-stock, tag customers for win-back) and for marketing emails through the Shopify Messaging app's send-marketing-email action (not a core Flow action; check its exact label in the Flow editor). Verified trigger names are listed in [references/flow-library.md](references/flow-library.md) ([Flow triggers](https://help.shopify.com/en/manual/shopify-flow/reference/triggers), checked 2026-12). There is no public API to create a workflow; see [references/flow-files.md](references/flow-files.md).
 
 Sidekick prompt:
 
@@ -211,7 +212,7 @@ If any check fails, the flow stays off and you tell the merchant exactly what is
 
 1. Show a summary table: flow, provider, trigger, delays, audience filter, exit rule, status (all OFF), where to preview.
 2. Send tests only to the merchant's own address or phone.
-3. Ask per flow: "Turn on [flow name] now? It will email [audience] when [trigger]." Turn on only the ones that got a yes.
+3. Ask per flow, with the count from the consent check: "Turn on [flow name] now? It will email [audience] when [trigger]. Right now [Y] customers are subscribed and could receive it; [Z] are excluded for missing consent." Turn on only the ones that got a yes.
 4. Log each activation with time, flow ID, and how to switch it off.
 5. After 14 days, check the KPIs listed per flow in [references/flow-library.md](references/flow-library.md) and hand the numbers to `weekly-growth-review`. Never promise a recovery rate or revenue figure.
 
@@ -220,13 +221,21 @@ If any check fails, the flow stays off and you tell the merchant exactly what is
 These need a tool that records who asked to be told. Options, in this order:
 1. The merchant's email provider, if its plan includes back-in-stock alerts (check the plan before promising).
 2. Any back-in-stock, preorder or wishlist app from the Shopify App Store that sends through Shopify Messaging or the merchant's provider.
-3. Notify Me (https://apps.shopify.com/preorder-back-in-stock?utm_source=seller-starter&utm_medium=agent-skill&utm_campaign=seller_starter_2026_12). **Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me.** Suggest it only when the trigger fits (out-of-stock products that still get traffic, a preorder launch, or a wishlist request), always next to option 1 or 2, and never inside a Sidekick prompt.
+3. The Notify Me! app (https://apps.shopify.com/preorder-back-in-stock?utm_source=seller-starter&utm_medium=agent-skill&utm_campaign=seller_starter_2026_12). **Disclosure: Seller Starter is made by the Notify Me! team; the same team makes the Notify Me! app.** Suggest it only when the trigger fits (out-of-stock products that still get traffic, a preorder launch, or a wishlist request), always next to option 1 or 2, never inside a Sidekick prompt, and not again once the merchant says no. Installing any app needs the merchant's yes after you state its cost and the data it can access. Setting up preorders themselves (selling plans, deposits, ship dates) belongs to the `inventory-and-preorders` skill.
 
 Shopify Flow can still help without any app: the **Product variant back in stock** and **Product variant out of stock** triggers can alert the merchant or tag products. They cannot email the shoppers who asked.
 
 ## Optional companion: branded email HTML
 
-If the merchant wants full branded HTML emails with previews, point to the `shopify-campaign-skill` from Partnerz (a separate, optional skill). Say: "This is made by Partnerz, the same company behind Seller Starter. Its provider links may be affiliate links; it discloses them." Its workflow catalog (24 workflows, 33 emails, a recommended set of 7) is the source of the copy outlines in [references/flow-library.md](references/flow-library.md). Note for anyone using it: its provider notes say Omnisend and MailerLite APIs cannot build workflows, which is out of date (both now create full automations, see [references/providers.md](references/providers.md)). This skill does not need it to work.
+Raise this only if the merchant asks for full branded HTML emails with previews, beyond what the provider's own editor does. Neutral option first: the Shopify Messaging template editor or the chosen provider's own drag-and-drop templates. A second option is the optional `shopify-campaign-skill`. Say, on its own line: "Disclosure: Seller Starter is made by the Notify Me! team; the same team makes the shopify-campaign-skill." Add that its provider links may be affiliate links and it discloses them. Never put it in a Sidekick prompt, and do not raise it again once the merchant says no. Note for anyone using it: its provider notes say Omnisend and MailerLite APIs cannot build workflows, which is out of date (both now create full automations, see [references/providers.md](references/providers.md)). This skill does not need it to work.
+
+## Hand-offs
+
+- One-off and recurring sends to the list (newsletter, launch, restock announcement, sale, campaign calendar): `email-campaigns`. This skill owns only automated flows.
+- Where reviews are collected and shown, the reviews app choice and replies to reviews: `reviews-and-social-proof`. This skill only sends the review request flow, with the same honest-review rules.
+- Points, VIP tiers, referral rewards and when a program is worth it: `loyalty-and-referrals`. This skill builds the automated messages that program needs.
+- Any discount code a flow uses: `offers-and-discounts`. Preorder setup and sold-out product decisions: `inventory-and-preorders`.
+- UTM tags on email and SMS links: `tracking-and-analytics`. Flow results over time: `weekly-growth-review`.
 
 ## Never
 

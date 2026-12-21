@@ -1,0 +1,35 @@
+name: Request a skill
+description: Ask for a new skill, or for an existing skill to cover a new job.
+title: "[skill request] <short summary>"
+labels: ["skill request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us the job a new store owner needs done. Please do not paste private store or customer details.
+  - type: textarea
+    id: job
+    attributes:
+      label: What do you need help with?
+      description: Describe it the way you would say it to your AI, for example "help me sell at a local market".
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What do the current skills or Shopify's free tools miss?
+      description: If you tried a skill or a Shopify tool already, say which one and where it fell short.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where is your store?
+      options:
+        - Not launched yet
+        - Launched, no sales yet
+        - Some sales
+        - I help other stores (agency or freelancer)
+  - type: textarea
+    id: sources
+    attributes:
+      label: Useful sources
+      description: Links to official docs or rules the skill should follow (optional).

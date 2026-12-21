@@ -1,0 +1,6 @@
+interface:
+  display_name: "International Selling"
+  short_description: "Decide if a Shopify store is ready to sell abroad, then set up one market at a time: currency, duties, shipping, languages, local payments and tax pointers."
+  default_prompt: "Should I start selling internationally? Check my numbers first, then help me set up my first market with Shopify's free tools, one approved step at a time."
+policy:
+  allow_implicit_invocation: true

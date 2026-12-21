@@ -36,6 +36,8 @@ More than one can be true (for example B plus E). Use the strongest surface for 
 | Ads (Meta, Microsoft, Snapchat, X, Shop Campaigns) | No | No | No | No | Yes (Autopilot) |
 | Payments, plan, taxes, domains, refunds, gift cards, staff | Blocked | Blocked | Never (G5) | No | Merchant only, in admin |
 
+**Other connections.** This table covers Shopify connections only. Some task skills can also use a third-party connection the merchant set up themselves, such as an ad platform's official MCP server or connector, an email provider's MCP server, or a social scheduler. Those follow the same gates (G1, G2, G3 and G6) and the task skill's own reference. Never ask for their passwords or keys in chat (G5).
+
 ## A. Preview store through Shopify MCP
 
 **Exact tools:** `create_store`, `find_mock_shops`, `graphql_query`, `graphql_mutation`, `graphql_schema`, `theme_bash`, `theme_commit`, `theme_publish`, `theme_screenshot`, `store_info`, `use_skill` (Shopify's skills: `start-business`, `admin-graphql`, `editing-themes`).
@@ -101,7 +103,7 @@ Connectors exist for ChatGPT, Claude, Gemini, Grok, Microsoft 365 Copilot, Muse 
 - **Campaign Autopilot** (Growth > Autopilot) recommends and runs marketing on Shopify Messaging email, Shop Campaigns, Meta Advantage+, Microsoft Performance Max, Snapchat, X Ads and SEO edits. The merchant approves or rejects each action, sets guardrails, and can pause any time. Not in its channel list: Google Ads, TikTok, organic social.
 - **Shopify Messaging** sends email, SMS and automated WhatsApp abandonment messages. **Shopify Flow** runs automations; neither has a public API to create automations, so build them through Sidekick, the Flow app, or (C) the AI Toolkit.
 
-**How to hand off:** give one ready-to-paste prompt in a code block, say exactly where to paste it ("open Sidekick in your Shopify admin"), say what the merchant should see, and ask them to tell you the result so you can log it (G4). Never put a Partnerz product in a Sidekick prompt.
+**How to hand off:** give one ready-to-paste prompt in a code block, say exactly where to paste it ("open Sidekick in your Shopify admin"), say what the merchant should see, and ask them to tell you the result so you can log it (G4). Never put a product made by the Notify Me! team (Seller Starter's maker) in a Sidekick prompt.
 
 ## Sources
 
@@ -118,7 +120,7 @@ Connectors exist for ChatGPT, Claude, Gemini, Grok, Microsoft 365 Copilot, Muse 
 - Sidekick: https://help.shopify.com/en/manual/shopify-admin/productivity-tools/sidekick
 - Autopilot: https://help.shopify.com/en/manual/promoting-marketing/autopilot
 - Shopify Editions Fall '26: https://www.shopify.com/editions/fall2026
-- Shopify Messaging pricing: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-email/pricing
+- Shopify Messaging pricing: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/pricing
 - Shopify Flow developer docs: https://shopify.dev/docs/apps/build/flow
 - PageSpeed Insights API: https://developers.google.com/speed/docs/insights/v5/get-started
 - Shopify API terms (no scraping, no product index): https://www.shopify.com/legal/api-terms

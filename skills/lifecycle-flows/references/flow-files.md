@@ -33,7 +33,7 @@ What Seller Starter does with `.flow` files:
 
 ## What Flow is good for in this skill
 
-- Marketing emails through Shopify Messaging's "send marketing email" action, built on the verified triggers listed in [flow-library.md](flow-library.md).
+- Marketing emails through Shopify Messaging's "send marketing email" action (an app action, not a core Flow action; exact label not verified, check it in the Flow editor), built on the verified triggers listed in [flow-library.md](flow-library.md).
 - Tags that drive segments and exit rules (`review-requested`, `cross-sell-sent`, `preorder`, `sunset-no-response`).
 - Internal alerts to the merchant (back in stock, out of stock, low inventory).
 - Plan note: Flow is available on any paid Shopify plan; some features differ by plan ([Flow developer docs](https://shopify.dev/docs/apps/build/flow), checked 2026-12).

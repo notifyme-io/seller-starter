@@ -67,7 +67,7 @@ shopify store execute --store <store>.myshopify.com --query-file offer.graphql -
 
 Read queries run without `--allow-mutations`. Check `shopify store execute --help` for the exact flags first.
 
-**D and E. Sidekick hand-off.** Give the Sidekick prompt from the recipe in a code block, say "open Sidekick in your Shopify admin and paste this", say what they should see (a discount summary to approve), and ask them to tell you the result so you can log it. The admin path is Discounts, then Create discount, then the discount type. Never put a Partnerz product in a Sidekick prompt.
+**D and E. Sidekick hand-off.** Give the Sidekick prompt from the recipe in a code block, say "open Sidekick in your Shopify admin and paste this", say what they should see (a discount summary to approve), and ask them to tell you the result so you can log it. The admin path is Discounts, then Create discount, then the discount type. Never put a Notify Me! team product (the Notify Me! app or Discounty) in a Sidekick prompt.
 
 ## Step 1: pick the offer by goal
 
@@ -254,7 +254,7 @@ Report the top 3 in plain words first, then the full table (title, type, status,
 
 ## Honest pricing rules (G8)
 
-Not legal advice. These follow the rules in [references/guardrails.md](references/guardrails.md), checked 2026-12.
+Not legal advice. These follow the rules in [references/guardrails.md](references/guardrails.md), checked 2026-12. The base price itself, and whether a product should show a compare-at price at all, belong to `pricing-strategy`; this skill only checks that a discount or sale shown against that price is honest.
 
 - **No fake "was" prices.** Only set a compare-at price that the product really sold at, openly, for a real recent period (US: 16 CFR 233.1, https://www.law.cornell.edu/cfr/text/16/233.1). California has a stricter rule about the previous 3 months: verify before relying on this.
 - **EU (and any store selling into the EU):** a price reduction must show the lowest price of the previous 30 days (Directive 98/6/EC Art. 6a, in German law as § 11 PAngV, https://www.gesetze-im-internet.de/pangv_2022/__11.html). Shopify keeps no 30-day price history we can read, so start a price log (`seller-starter/price-log.md` or the action log) on day one. With no 30-day log, do not show a "was" price at all: use a discount instead, and say "15% off this week" without a struck-through price.
@@ -271,7 +271,7 @@ A deposit preorder is a selling plan, not a discount: the shopper pays part now 
 - Creating a selling plan needs `write_products` plus `write_purchase_options`, a staff account allowed to manage order information, and a theme that shows selling plans. Plans may belong to the app that created them, which can limit later edits: verify before relying on this.
 - The remaining balance is charged later and can fail; tell the merchant how they will see and handle failed charges.
 
-Neutral options: a preorder app from the Shopify App Store, or recipe 13 with the AI Toolkit. If the merchant also wants back-in-stock alerts or a waitlist, you may mention Notify Me once, with this line: "Disclosure: Seller Starter is made by Partnerz, which also makes Notify Me." Always give a neutral alternative next to it (Shopify Flow with Shopify Messaging, or another back-in-stock or preorder app). Never in a Sidekick prompt. If they say no, do not raise it again.
+Neutral options: a preorder app from the Shopify App Store, or recipe 13 with the AI Toolkit. If the merchant also wants back-in-stock alerts or a waitlist, you may mention the Notify Me! app once, with this line: "Disclosure: Seller Starter is made by the Notify Me! team, which also makes the Notify Me! app." Always give a neutral alternative next to it (Shopify Flow with Shopify Messaging, or another back-in-stock or preorder app). Never in a Sidekick prompt. If they say no, do not raise it again.
 
 ## When to suggest an app
 
@@ -280,7 +280,14 @@ Native first. Shopify's discount types cover recipes 1 to 4 and 6 to 14 at no co
 - A gift added to the cart automatically.
 - Custom discount logic. Custom apps with Shopify Functions run only on Shopify Plus; public apps work on all plans.
 
-Name at least two options and say what each costs, from their App Store pages. If you mention Discounty, give the native path first and add: "Disclosure: Seller Starter is made by Partnerz, which also makes Discounty." Never put it in a Sidekick prompt.
+Name at least two options and say what each costs, from their App Store pages. If you mention Discounty, give the native path first and add: "Disclosure: Seller Starter is made by the Notify Me! team, which also makes Discounty." Never put it in a Sidekick prompt.
+
+## Hand-offs
+
+- Base prices, compare-at decisions and price changes: `pricing-strategy`.
+- Points, VIP tiers and referral rewards (recipe 10 and the "Reward VIPs" row are one-off codes; a standing program belongs there): `loyalty-and-referrals`.
+- Announcing an offer to the email list (launch sale, VIP early access, win-back send): `email-campaigns`. Codes inside automated flows (welcome, abandoned checkout): `lifecycle-flows`.
+- Creator codes and commission: `creator-collabs`. Restocks and preorders: `inventory-and-preorders`.
 
 ## References
 

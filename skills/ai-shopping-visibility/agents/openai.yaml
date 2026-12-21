@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Shopping Visibility"
+  short_description: "Get a Shopify store's products found by ChatGPT, Gemini, Copilot and other AI shopping assistants: check eligibility, fix listing data you approve, and track the Catalog search preview."
+  default_prompt: "Why don't my products show up in ChatGPT or other AI shopping assistants? Check what blocks them, fix what I approve, and tell me the one thing to do next."
+policy:
+  allow_implicit_invocation: true

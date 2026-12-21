@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Photos"
+  short_description: "Plan and fix a Shopify store's product photos: a phone shot list, channel image specs, alt text, and honest AI edits that never change the product."
+  default_prompt: "Check my product photos, tell me what to fix first, and give me a shot list I can do with my phone."
+policy:
+  allow_implicit_invocation: true

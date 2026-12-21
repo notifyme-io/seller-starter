@@ -14,6 +14,7 @@
 | Two percentage order discounts | Both worked out on the same subtotal (10% plus 20% is 30%) | [1] |
 | Changing type or method later | Not possible (for example code to automatic). Create a new discount | [1] |
 | $0 or 0% discounts | May not work; use at least 1% or $0.01 | [1] |
+| Custom discounts on draft orders | Ignore the combination settings (for example a 100% creator gift draft order). Check the draft order total by eye before the merchant completes it | [1] |
 | Specific customers, products and variants per code | At most 100 ("Item entitlements exceeded max number") | [3] |
 | Codes per store | 20,000,000 | [3] |
 | Discount times | Use the store's time zone set in admin | [3] |

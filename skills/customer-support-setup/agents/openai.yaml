@@ -1,0 +1,6 @@
+interface:
+  display_name: "Customer Support Setup"
+  short_description: "Set up a Shopify store's first support system: chat with Shopify Inbox, contact and FAQ pages from your real policies, order emails, saved replies, a returns flow and reply times you can keep."
+  default_prompt: "Set up customer support for my store. Check what I already have, build an FAQ from my real policies, write saved replies for the top questions, and plan returns and reply times I can keep. Keep everything as drafts until I approve."
+policy:
+  allow_implicit_invocation: true

@@ -85,7 +85,7 @@ Owner: **A** = agent, after your yes. **M** = merchant. **S** = Sidekick or Shop
 | # | Task | Owner | Status |
 |---|---|---|---|
 | 1 | Creative briefs for <products> | A | |
-| 2 | <Meta campaign created PAUSED via Meta Ads MCP / brief for merchant> | A/M | |
+| 2 | <Shop Campaigns or Autopilot settings for the merchant / Meta, Google or TikTok campaign handed to `paid-ads-builder` (built PAUSED, see `seller-starter/ads-plan.md`) / none yet> | A/M | |
 | 3 | Merchant reviews and switches on | M | |
 | 4 | Weekly review: kill/scale vs caps | A | |
 
@@ -93,25 +93,29 @@ Owner: **A** = agent, after your yes. **M** = merchant. **S** = Sidekick or Shop
 
 | # | Task | Owner | Status |
 |---|---|---|---|
-| 1 | Weekly review: keep, drop, next 3 actions | A | |
+| 1 | Weekly review: keep, drop, one action now and two queued | A | |
 | 2 | Re-share creator posts with permission | M | |
 | 3 | Plan next 30 days | A | |
 
 ## 6. Paid tests
 
+One line per test. Full detail for Meta, Google or TikTok campaigns lives in `seller-starter/ads-plan.md` (written by `paid-ads-builder`).
+
 | Platform | Route | Products (in stock) | Daily cap | Lifetime cap | State | IDs | Approved (date, quote) |
 |---|---|---|---|---|---|---|---|
-| | | | | | PAUSED / brief | | |
+| | <Shop Campaigns / Autopilot / paid-ads-builder> | | | | PAUSED / brief / merchant set up | | |
 
-## 7. Social calendar summary
+## 7. Posting rhythm
 
-Publisher: <Buffer / Postiz / Zernio / file export>. Mode: **drafts only**.
+The calendar itself lives in `seller-starter/social-plan.md` (written by `social-content-engine`, drafts by default, scheduled only after a yes per post or per listed batch).
 
-| Day | Platform | Format | Product | Hook (fact #) | Status |
-|---|---|---|---|---|---|
-| 1 | | | | | idea / draft queued / published by merchant |
+| Platform | Posts per week | Formats | On camera? | Owner |
+|---|---|---|---|---|
+| | | | <yes/no> | A drafts, M approves and publishes |
 
 ## 8. Creator tracker
+
+Kept in `seller-starter/creators.md` when there is file access (shared with `creator-collabs`, which continues it for a longer program).
 
 | Handle | Platform | Contacted (M, date) | Replied | Accepted | Draft order | Shipped | Posted (link) | Disclosure seen | Code | Orders |
 |---|---|---|---|---|---|---|---|---|---|---|

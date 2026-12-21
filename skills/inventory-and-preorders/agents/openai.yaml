@@ -1,0 +1,6 @@
+interface:
+  display_name: "Inventory and Preorders"
+  short_description: "Track stock, get low stock alerts, work out when to reorder, and handle sold-out Shopify products with back in stock signups or honest preorders, with nothing changed without your yes."
+  default_prompt: "Check my store's stock setup. Find products that can oversell or are sold out with no restock plan, help me set reorder points and a low stock alert, and tell me what to do with each sold-out product."
+policy:
+  allow_implicit_invocation: true

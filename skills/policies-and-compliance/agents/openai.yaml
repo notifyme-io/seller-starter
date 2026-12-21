@@ -1,0 +1,6 @@
+interface:
+  display_name: "Policies and Compliance"
+  short_description: "Check and fix a Shopify store's policies, cookie banner, marketing consent, accessibility basics and regulated-product warnings, Shopify's automated tools first. Not legal advice."
+  default_prompt: "Check my Shopify store's policies and compliance basics for the countries I sell to, and tell me what is missing before I publish anything."
+policy:
+  allow_implicit_invocation: true

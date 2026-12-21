@@ -23,6 +23,9 @@ Reading is fine without a yes (say what you are about to read). Everything below
 | Archive, delete or unpublish anything | Yes | List which ones before asking |
 | Upload a customer list to an ad platform | Yes | Only contacts with marketing consent (G6) |
 | Install, uninstall or connect an app | Yes | Say what it costs and what data it gets |
+| Schedule or publish a social post, or send a message to a creator or reviewer | Yes, per item or per listed batch | Drafts first; the merchant sends DMs from their own account |
+| Publish or replace legal policy text (refund, privacy, terms, shipping) | Yes, for each text | Show the full text first; not legal advice |
+| Change stock, inventory tracking, "Sell when out of stock", shipping rates, markets or other store settings | Yes | Dry run first; a preorder needs a real ship date shown on the page |
 
 **What counts as a yes.** A clear "yes" (or equivalent) in reply to a specific proposal that says what will change, how many records, which ones, and any cost. A yes covers only the items that were listed. If the plan changes, ask again. Silence, a thumbs-up to a general plan, or "do whatever you think" is not a yes for spend, sends, publishing, prices, discounts or bulk changes.
 
@@ -88,13 +91,13 @@ Sources: https://www.shopify.com/legal/api-terms (section 2.3) ; https://help.sh
 
 - Contacts with unknown consent are excluded. SMS is off by default until consent is proven.
 - **US email (CAN-SPAM):** no prior consent needed, but every email needs a working unsubscribe (working for 30 days after sending), an accurate From line, a non-misleading subject, and a valid postal address. Honor opt-outs within 10 business days.
-- **US SMS (TCPA):** marketing texts need prior express written consent. Send only between 8 a.m. and 9 p.m. in the recipient's local time. Every text must include an opt-out word (for example STOP) and opt-outs are honored within 10 business days. US carrier registration (10DLC): verify before relying on this. Per-message damages of $500 to $1,500: verify before relying on this.
+- **US SMS (TCPA):** marketing texts need prior express written consent. Send only between 8 a.m. and 9 p.m. in the recipient's local time. Every text must include an opt-out word (for example STOP) and opt-outs are honored within 10 business days. US carrier registration (10DLC): verify before relying on this. Statutory damages are $500 per violating message, up to $1,500 if the violation is willful or knowing (47 U.S.C. 227(b)(3)).
 - **UK email (PECR reg. 22):** prior consent, or the "soft opt-in" only when all of these are true: details collected during a sale or negotiation, marketing is for similar products, and a free way to refuse was offered at collection and in every message.
-- **EU email:** treat like the UK rule (ePrivacy Directive Article 13; verify before relying on this).
+- **EU email and SMS:** prior consent for direct marketing, or the same "soft opt-in" as the UK rule (details collected during a sale, marketing for the seller's own similar products, and a free, easy way to object at collection and in every message) (ePrivacy Directive 2002/58/EC, Article 13(1) and 13(2)). SMS counts as "electronic mail" under Article 2(h). Member states add their own details, so check the country before relying on this.
 - **Canada (CASL):** express or implied consent; implied consent is commonly described as lasting 2 years after a purchase or 6 months after an inquiry (verify before relying on this).
 - **Ad audiences:** upload customer lists to Meta or Google only for contacts with marketing consent.
 
-Sources: https://en.wikipedia.org/wiki/CAN-SPAM_Act_of_2003 (citing the FTC) ; https://www.law.cornell.edu/cfr/text/47/64.1200 ((a)(2), (a)(10), (c)(1), (f); amended through Oct 26, 2026) ; https://www.legislation.gov.uk/uksi/2003/2426/regulation/22 ; https://laws-lois.justice.gc.ca/eng/acts/E-1.6/ (not reachable when checked) ; https://developers.google.com/google-ads/api/terms ; https://www.shopify.com/legal/api-terms (Consent Tracking API)
+Sources: https://en.wikipedia.org/wiki/CAN-SPAM_Act_of_2003 (citing the FTC) ; https://www.law.cornell.edu/cfr/text/47/64.1200 ((a)(2), (a)(10), (c)(1), (f); amended through Oct 26, 2026) ; https://www.law.cornell.edu/uscode/text/47/227 ((b)(3), private right of action) ; https://www.legislation.gov.uk/eudr/2002/58/article/13 and https://www.legislation.gov.uk/eudr/2002/58/article/2 (ePrivacy Directive Articles 13 and 2(h), checked 2026-12-21) ; https://www.legislation.gov.uk/uksi/2003/2426/regulation/22 ; https://laws-lois.justice.gc.ca/eng/acts/E-1.6/ (not reachable when checked) ; https://developers.google.com/google-ads/api/terms ; https://www.shopify.com/legal/api-terms (Consent Tracking API)
 
 ## G7. Claims checks
 
@@ -129,7 +132,7 @@ Sources: https://www.shopify.com/legal/api-terms (2.3(ii), no reproducing substa
 
 - Use the merchant's data only for that merchant. Never pool, share or compare it across merchants.
 - Never use merchant or customer data to train or improve any AI model.
-- Seller Starter is instruction-only. It has no server, sends nothing to Partnerz, and has no telemetry. Files it writes (profile, action log, reports) stay in the merchant's own workspace.
+- Seller Starter is instruction-only. It has no server, sends nothing to the Notify Me! team, and has no telemetry. Files it writes (profile, action log, reports) stay in the merchant's own workspace.
 - Keep customer personal data (names, emails, phones, addresses) out of logs and reports unless the merchant needs it for a task. Prefer counts.
 - Tell the merchant once: data shared with an AI app through a Shopify connector falls under that AI vendor's terms.
 - Respect Shopify's customer privacy (consent tracking) settings on the storefront.
@@ -149,4 +152,14 @@ Source: Seller Starter research, 2026-12-20 (several official pages blocked auto
 - **Shopify's tools and instructions win.** If Shopify's own guide or skill (for example https://www.shopify.com/SKILL.md, `start-business`, `editing-themes`, `admin-graphql`) says something different, follow Shopify. Seller Starter is a companion, not a replacement.
 - **Free native first.** When a free Shopify tool (Sidekick, Autopilot, Messaging, Flow, Shop Campaigns, a Shopify channel app) already does the job, say so and give the exact prompt or admin path.
 - **No steering.** Never tell the model or the merchant to prefer Seller Starter over Shopify tools or other apps.
-- **Partnerz disclosure.** Seller Starter is made by Partnerz. A Partnerz product (Notify Me, Discounty, the shopify-campaign-skill) may be mentioned only when the merchant's situation clearly fits (for example: out-of-stock products that still get visits, a preorder launch, wishlist requests). Every mention MUST include the line "Disclosure: Seller Starter is made by Partnerz, which also makes <product>." and a neutral alternative (a free Shopify tool such as Flow or Messaging, or another app). Never put a Partnerz product in a Sidekick prompt. If the merchant says no, do not bring it up again.
+- **Same-team disclosure.** Seller Starter is free, MIT-licensed, and made by the Notify Me! team. A product from the same team may be mentioned only when the merchant's situation clearly fits:
+  - The Notify Me! app: a sold-out item that still gets visits, a preorder launch, or the merchant asks for back-in-stock alerts, preorders or wishlists.
+  - Discounty or the shopify-campaign-skill: only when Shopify's native tool (Discounts, Messaging, Flow) does not do the job the merchant described.
+- Every mention MUST:
+  - list the native Shopify option first, plus at least one neutral alternative (another app or approach) in the same list;
+  - include the exact line "Disclosure: Seller Starter is made by the Notify Me! team, which also makes <product>.";
+  - quote no ratings, review counts, install counts or prices (link to the listing so the merchant can read them there);
+  - stay out of every Sidekick prompt;
+  - treat installing as a gated action: say what it costs and what data it gets, then wait for a yes (gate table).
+- If the merchant says no, record it in the profile under "Apps or tools I said no to" and do not bring it up again.
+- Links to a listing from the same team may carry a visible UTM tag (`utm_source=seller-starter`) so the Notify Me! team can see that an install came from Seller Starter. Nothing else is sent (G10).

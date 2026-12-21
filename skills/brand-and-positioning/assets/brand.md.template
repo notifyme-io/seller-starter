@@ -1,0 +1,123 @@
+# Brand file: <fill: store name>
+
+<!--
+Saved as seller-starter/brand.md in the merchant's working folder (see G4 in references/guardrails.md).
+Every line comes from the merchant's answers or from the store itself. Unknown facts stay "unknown".
+Other Seller Starter skills read this file before writing copy or designing.
+-->
+
+Last updated: <fill: YYYY-MM-DD>
+Status: <fill: draft / approved by merchant on YYYY-MM-DD>
+
+## In one line
+
+<fill: short positioning form: "<Store> helps <buyer> <get outcome> by <how>, unlike <alternative>.">
+
+## Who it is for
+
+- Main buyer: <fill>
+- When they need us: <fill>
+- What they want, in their words: <fill>
+- What they use today instead: <fill>
+- What makes them hesitate: <fill>
+- Where to reach them: <fill>
+- Source: <fill: merchant answers on YYYY-MM-DD>. Unknowns: <fill>
+
+## The one problem
+
+<fill: one sentence, in the buyer's words>
+
+## Positioning statement (internal, not a slogan)
+
+<fill: For <buyer> who <problem>, <store> is the <category> that <benefit>. Unlike <alternative>, we <proof point>.>
+
+"Why buy here" check: <fill: clear / weak / missing>, because <fill: reason>.
+
+## Proof points
+
+| Proof point | Source | Where shoppers see it |
+|---|---|---|
+| <fill> | <fill: merchant / policy / product spec> | <fill: About page / product page / near price / not yet> |
+
+## Name check
+
+- Name: <fill>  Final: <fill: yes / not yet>
+- Say and spell test: <fill: pass / think again, notes>
+- Domain: <fill: owned / available per merchant / taken / not checked>
+- Social handles: <fill: platform: available / taken by (same field or unrelated) / not checked>
+- Web and marketplace search: <fill: what was found, date>
+
+| Database | Searched (name and variants) | Date | By | Found | Status of similar marks |
+|---|---|---|---|---|---|
+| <fill: e.g. USPTO Trademark Search> | <fill> | <fill> | <fill: merchant / assistant> | <fill: none / list> | <fill: live / dead / n/a> |
+
+Verdict: <fill: green / amber / red>. Not legal advice; a search that finds nothing is not a clearance.
+
+## Tagline and short description
+
+- Tagline (80 characters or fewer): <fill>  (<fill: n> characters)
+- Other options considered: <fill>
+- Tagline checks: length, specific, true, original (searched in quotes on <fill: date>), readable, voice: <fill: pass / notes>
+- Short description (150 characters or fewer): <fill>  (<fill: n> characters)
+
+## Voice guide
+
+- Voice in one line: <fill>
+- Traits (this, not that):
+  - <fill>, not <fill>
+  - <fill>, not <fill>
+  - <fill>, not <fill>
+- Person: <fill>  Contractions: <fill>  Sentence length: <fill>  Emoji: <fill>  Capitals: <fill>
+- Prices and offers: <fill>
+- Words we use: <fill>
+- Words we avoid: <fill>
+
+| Where | Sample line |
+|---|---|
+| Home page headline | <fill> |
+| Home page sub line | <fill> |
+| Product description opener | <fill> |
+| Near add to cart | <fill> |
+| Sold-out note | <fill> |
+| Welcome email subject | <fill> |
+| Support reply opener | <fill> |
+| Social bio | <fill> |
+
+## Visual handoff (for store-redesign)
+
+These are the merchant's own brand decisions (class a in store-redesign): they may be matched faithfully.
+
+- Feeling in the first three seconds: <fill: three words>
+- Logo: <fill: has one (file, made by, owned: yes / no / unsure) / needs one / text logo for now>
+- Photo style: <fill>
+- Never look like: <fill>
+
+| Name | Hex | Role | Contrast pair and result | Source |
+|---|---|---|---|---|
+| <fill: e.g. Paper> | <fill> | <fill: background> | <fill: with Ink: ratio, pass / fail> | <fill: existing packaging / suggested> |
+| <fill: e.g. Ink> | <fill> | <fill: text> | <fill> | <fill> |
+| <fill: e.g. Accent> | <fill> | <fill: accent or button> | <fill: label on it: ratio, pass / fail> | <fill> |
+
+| Role | Direction (classification) | Candidate Shopify library family and handle | Status |
+|---|---|---|---|
+| Headings | <fill> | <fill> | verify in the theme's font picker |
+| Body | <fill> | <fill> | verify in the theme's font picker |
+
+Shopify Brand assets to enter (Settings > General > Brand assets > Manage): logo <fill>, square logo <fill>, primary color <fill> with contrasting color <fill>, secondary colors <fill: or "not on Starter plan">, slogan = tagline above, short description = above. Entered by merchant: <fill: yes on YYYY-MM-DD / not yet>.
+
+## About page
+
+- Format: <fill: founder story / company voice / short block>
+- Page: <fill: title, handle>  Status: <fill: draft in chat / created hidden / published / in footer menu>
+- Facts used and sources: see the fact table in the approved draft (kept in the action log or below).
+- Still needed: <fill: list of [ask: ...] gaps>
+
+## Open questions
+
+- <fill>
+
+## Approval record
+
+| Version | Date | Approved by (merchant's words) | What changed |
+|---|---|---|---|
+| <fill: 1.0> | <fill: YYYY-MM-DD> | <fill> | <fill: first version> |

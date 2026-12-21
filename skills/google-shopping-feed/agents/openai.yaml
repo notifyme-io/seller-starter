@@ -1,0 +1,6 @@
+interface:
+  display_name: "Google Shopping Feed"
+  short_description: "Get a Shopify store's products approved on Google free listings: readiness gate, channel setup, feed fixes, shipping and returns, disapprovals, ratings readiness."
+  default_prompt: "Get my products approved on Google Shopping free listings and fix any Merchant Center errors. Ask before changing any product."
+policy:
+  allow_implicit_invocation: true

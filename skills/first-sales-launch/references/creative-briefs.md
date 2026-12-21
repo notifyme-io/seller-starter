@@ -36,7 +36,7 @@ Primary text:     <up to 2 short paragraphs>
 Headline:         <short>
 Call to action:   <Shop now / Learn more>
 Visual:           <shot list from existing photos, or what the merchant or creator should film>
-Disclosure:       <none / "#gifted" / paid partnership label>  (creators and affiliates must disclose)
+Disclosure:       <none / "Ad" upfront + platform label (paid partnership, branded content)>  (creators and affiliates must disclose; "#gifted" alone is not enough in the UK)
 Link:             <URL with UTM>
 Claims check:     passed / held for human review (reason)
 ```

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Creator Collabs"
+  short_description: "Creator and affiliate partnerships for a Shopify store: Shopify Collabs or manual codes, gifting, briefs, usage rights, disclosure checks and results per creator. Drafts only."
+  default_prompt: "Help me work with small creators. Check if my store is ready, work out what I can afford to gift and pay, find a few creators who fit, and draft the messages for me to send."
+policy:
+  allow_implicit_invocation: true

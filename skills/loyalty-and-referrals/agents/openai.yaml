@@ -1,0 +1,6 @@
+interface:
+  display_name: "Loyalty and Referrals"
+  short_description: "Find out if your Shopify store is ready for a loyalty, VIP or referral program, start with free native tools, check the reward math against your margins, and draft the launch messages, with nothing set up without your yes."
+  default_prompt: "Help me decide whether my store needs a loyalty or referral program yet. Check how many of my customers have bought more than once, tell me plainly if it is too early, suggest the simplest program that fits, show me what the rewards cost per order, and write the launch messages as drafts."
+policy:
+  allow_implicit_invocation: true

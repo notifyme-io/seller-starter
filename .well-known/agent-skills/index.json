@@ -4,58 +4,219 @@
     {
       "name": "seller-starter",
       "type": "skill-md",
-      "description": "Growth companion for new Shopify merchants who have a store (or are about to) and ask \"now what?\". Use when a merchant says \"I have no sales\", \"get my first sale\", \"my store is live, now what\", \"grow my store\", \"why is nobody buying\", \"is my store ready to launch\", \"what should I do next\" or \"help me get customers\". Works out where the store is (not launched, launched with 0 sales, or some sales), asks a few short onboarding questions, checks which free Shopify tool already does the job (Sidekick, Autopilot, Messaging, Flow, Shop Campaigns, the sales channel apps), and only then routes to a task skill - store audit, sales funnel diagnosis, offers and discounts, lifecycle emails, first-sales launch, redesign or the weekly growth review. Every write, spend, send or publish needs the merchant's explicit yes, and every action is logged. Instruction-only, no telemetry.",
+      "description": "Start here for new Shopify merchants who ask \"now what?\", from choosing what to sell to a steady weekly routine. Use when a merchant says \"I have no sales\", \"get my first sale\", \"my store is live, now what\", \"grow my store\", \"why is nobody buying\", \"is my store ready to launch\", \"what should I sell\", \"what should I do next\" or \"help me get customers\". Works out how you are connected to the store and where the store is (no store yet, not launched, launched with 0 sales, or some sales), asks a few short onboarding questions, checks which free Shopify tool already does the job (Sidekick, Autopilot, Messaging, Flow, Inbox, Shop Campaigns, the sales channel apps), and only then routes to one of 30 task skills in six stages - start right, fix the store, get found, get first sales, keep customers, improve every week. Every write, spend, send or publish needs the merchant's explicit yes, and every action is logged. Instruction-only, no telemetry.",
       "url": "https://notify-me.io/seller-starter/skills/seller-starter/SKILL.md",
-      "digest": "sha256:f8ee290d28749039f1777d58d7583e0d0c43b8665f2bc724b0e2f37e140cc065"
+      "digest": "sha256:ea5199761f1da9fd1c37112f92433f4adf074bd474d848ae97d03f1fd68833fe"
+    },
+    {
+      "name": "ai-shopping-visibility",
+      "type": "skill-md",
+      "description": "Get a Shopify store's products found and recommended by AI shopping assistants: ChatGPT, Google AI Mode and Gemini, Microsoft Copilot, Meta and Shop through Shopify's Agentic channel and Shopify Catalog, plus Perplexity and other AI search that reads the open web. Use when a merchant says \"get my products in ChatGPT\", \"show up in AI shopping\", \"why doesn't ChatGPT recommend my products\", \"AI visibility\", \"Perplexity, Gemini or Copilot shopping\", \"Agentic channel\", \"Shopify Catalog\", \"Catalog search preview\", \"listing completeness\", \"knowledge base\", \"llms.txt\" or \"agents.md\". Checks eligibility (plan, password, policies, channel terms, excluded categories, selling countries), mirrors Shopify's listing completeness checks per product (description, images, reviews, price, option names, policies), finds missing categories, barcodes and structured data, drafts knowledge base facts, and fixes what the merchant approves. Never invents GTINs, specs or reviews, and never promises that a product will be recommended.",
+      "url": "https://notify-me.io/seller-starter/skills/ai-shopping-visibility/SKILL.md",
+      "digest": "sha256:6810ccadee03eabc08fdcadfbb6c66d712f9dfe656544ded140b9479d292d7ed"
+    },
+    {
+      "name": "brand-and-positioning",
+      "type": "skill-md",
+      "description": "Brand basics for a new Shopify store, built only from the merchant's real answers. Works out who the store is for, the one problem it solves and why someone would buy here instead of Amazon, Etsy or a big brand, then writes a positioning statement, checks a store name and tagline (spelling, domain, social handles, and links to official trademark searches, not legal advice), writes a short brand voice guide, records colors, fonts and logo status as a handoff for store-redesign, and drafts an About page and founder story with no invented facts, people, numbers or claims. Saves it all to one brand file other skills reuse. Use when a merchant says \"help me with my brand\", \"who is my target customer\", \"what makes my store different\", \"write a positioning statement\", \"is this store name taken\", \"check my brand name\", \"give me a tagline or slogan\", \"what tone should my store use\", \"write my About page\", \"write our story\" or \"my store has no personality\". Creates or publishes a page only after an explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/brand-and-positioning/SKILL.md",
+      "digest": "sha256:c686322a39e98e651357d15ce34b60e91d8bf219ebc94da0ff8f5198237931c1"
+    },
+    {
+      "name": "competitor-research",
+      "type": "skill-md",
+      "description": "Structured competitor research for a Shopify store, done the way a careful shopper would and never by copying. Use when a merchant says who are my competitors, research my competitors, what do other stores charge, how do I stand out, why would anyone buy from me instead of X, what ads are my competitors running, spy on competitor ads, compare my store to X, or find a gap in my market. Agrees 3 to 7 real competitors with the merchant, reads a few public pages of each, and fills one comparison matrix (offer, price and shipping, delivery promise, returns and guarantees, payment options, reviews and complaint themes, content, trust signals) with a source link and date in every cell. Checks their ads in Meta Ad Library, TikTok Creative Center and Google Ads Transparency Center and says plainly what those tools cannot show. Turns real, evidenced gaps into a positioning angle and one offer plan, handed to the right skill. Never copies text, images, ads or designs, never scrapes catalogs, never invents numbers.",
+      "url": "https://notify-me.io/seller-starter/skills/competitor-research/SKILL.md",
+      "digest": "sha256:a17b13d0acbefdfdb62535843788ec04b75008fbdcb9578a0ab81bde55320003"
+    },
+    {
+      "name": "creator-collabs",
+      "type": "skill-md",
+      "description": "Run creator, influencer and affiliate partnerships for a small Shopify store without wasting stock or breaking disclosure rules. Use when a merchant says 'work with influencers', 'find micro influencers', 'send free products to creators', 'gifting or seeding', 'set up an affiliate program', 'creator discount codes', 'Shopify Collabs', 'how much commission should I pay', 'write a creator brief', 'can I use their video in my ads', 'do creators need to label ads' or 'which creator brought sales'. Picks the route (Shopify Collabs where eligible, or native discount codes, $0 gift draft orders and UTM links), works out the gift budget and the highest safe commission from the merchant's numbers, shortlists small creators who fit, drafts outreach the merchant sends, writes briefs with claim limits and written usage rights, applies FTC, UK ASA and CMA and platform disclosure rules and checks every post, then tracks cost and results per creator. Messages, gifts, codes, fees and payouts all wait for an explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/creator-collabs/SKILL.md",
+      "digest": "sha256:1d930f062b99f0b698f7d4a54ec622759dfa255cebe501772ea5b367901e59ea"
+    },
+    {
+      "name": "customer-support-setup",
+      "type": "skill-md",
+      "description": "Set up a new Shopify store's first customer support system, using Shopify's free tools first. Use when a merchant asks about customer service, live chat or a chat widget, Shopify Inbox or its AI agent, a contact page or contact form, an FAQ page, \"where is my order\" questions, order confirmation and shipping update emails, saved or canned replies, handling return, refund, exchange or cancellation requests, how fast to reply to customers, or whether to add an AI support or helpdesk app. Builds the FAQ only from the store's real policies and product data, writes reply templates for the top questions, sets reply-time and shipping promises the merchant can keep, plans a returns flow with Shopify's return rules and self-serve returns, and checks the order and shipping notifications with a test order. Pages are created as unpublished drafts. Nothing is published, switched on, installed or sent to a customer without the merchant's explicit yes, and refunds and returns are always processed by the merchant.",
+      "url": "https://notify-me.io/seller-starter/skills/customer-support-setup/SKILL.md",
+      "digest": "sha256:fd2822108ba3c711767524303cc20dec705a35e44e2bb30d8b915afa72091e37"
+    },
+    {
+      "name": "email-campaigns",
+      "type": "skill-md",
+      "description": "Plan, write and send one-off and recurring email campaigns for a Shopify store, starting with Shopify Messaging, then Klaviyo or Omnisend. Use when a merchant asks for a newsletter, a launch email, a new product announcement, a restock or back-in-stock announcement, a holiday or Black Friday email, a sale email, a campaign calendar, how often to email, subject lines, who to send to, a customer segment for an email, or a test send, or asks to schedule or send an email blast. Builds a cadence and a 4 to 8 week calendar around real launches, restocks and holidays, writes subject lines and content only from real store facts, picks a segment and counts it, checks consent, unsubscribe and sender setup, sends a test to the merchant only, and reviews results against the store's own past sends. Automated flows (welcome, abandoned checkout, win-back) belong to lifecycle-flows. Every campaign is built as a draft; nothing is scheduled or sent without the merchant's explicit yes to a prompt that states the audience size.",
+      "url": "https://notify-me.io/seller-starter/skills/email-campaigns/SKILL.md",
+      "digest": "sha256:628c2d0e2a039bbb04075649d120b9b6b5bcceb4864ea23894728fe3e4d42581"
     },
     {
       "name": "first-sales-launch",
       "type": "skill-md",
-      "description": "Plan and launch the first sales for a Shopify store, safely and in cost order. Use when a merchant says \"I have no sales\", \"get my first customers\", \"how do I launch my store\", \"should I run ads\", \"set up Facebook, Instagram, Meta, Google or TikTok ads\", \"what budget should I spend\", \"make a content calendar\", \"post on social for me\" or \"send free products to creators\". Runs a readiness and tracking gate before any spend (store blockers, Meta pixel and Conversions API, Google and YouTube channel, Merchant Center), then a zero-budget track (waitlist, Google free listings, communities, creator gifting with unique codes and disclosure, Shop app, AI shopping channels), then an optional paid test with break-even math and merchant-set caps. Routes paid work to Shopify Autopilot or Shop Campaigns where eligible, to official ad tools that create ads paused, or to a ready-to-paste brief. Writes creative briefs from real product data and drafts social posts only; a human publishes and sends.",
+      "description": "Plan and launch the first sales for a Shopify store, safely and in cost order. Use when a merchant says \"I have no sales\", \"get my first customers\", \"how do I launch my store\", \"where do I start marketing\", \"should I run ads yet\", \"is my store ready for ads\" or \"send a few free products to creators\". Runs a readiness and tracking gate before any spend (store blockers, Meta pixel and Conversions API, Google and YouTube channel, Merchant Center, sold-out items), then a zero-budget track (waitlist, Google free listings, communities, a quick creator seeding kit with unique codes and disclosure, Shop app, AI shopping channels, a light posting rhythm), then break-even math, merchant-set caps and at most one small first paid step through Shop Campaigns or Shopify Autopilot. Hands full Meta, Google or TikTok campaigns to paid-ads-builder, the social calendar and publisher drafts to social-content-engine, and repeatable creator programs to creator-collabs. Writes a 30-day plan; a human publishes and sends.",
       "url": "https://notify-me.io/seller-starter/skills/first-sales-launch/SKILL.md",
-      "digest": "sha256:dbb99310fc14aa0ece2fc56d47bb8ba476ea7c57f25c64fcab2fb7ecdbce5d6e"
+      "digest": "sha256:81e3f3ea2f06ae71e49126c81f8e340e5c1d364793e430a29f2ca5a8119194d9"
+    },
+    {
+      "name": "google-shopping-feed",
+      "type": "skill-md",
+      "description": "Get a Shopify store's products approved and showing on Google for free, and keep the feed healthy. Use when a merchant says \"set up Google Shopping\", \"connect Merchant Center\", \"Google & YouTube channel\", \"free listings\", \"my products are disapproved\", \"missing GTIN\", \"do I need a barcode\", \"missing brand\", \"Google product category\", \"shipping or return policy in Merchant Center\", \"misrepresentation\", \"account suspended\" or \"star ratings on Google\". Runs a readiness gate, guides setup of the free Google & YouTube channel and Merchant Center, audits product data against Google's rules (brand, GTIN check digit, identifier_exists for own-make goods, category, images, apparel fields, English options), fixes approved items one product at a time or through Shopify's channel mapping bulk editor, prepares shipping and return policy settings, triages disapprovals and account warnings, and checks product ratings readiness. Hands Performance Max to paid-ads-builder. Never invents barcodes or reviews.",
+      "url": "https://notify-me.io/seller-starter/skills/google-shopping-feed/SKILL.md",
+      "digest": "sha256:804dd5fdb1c39ec419c575e516b95a1075e0e5eb5a5ba790e6a1f430d5a4b3e4"
+    },
+    {
+      "name": "international-selling",
+      "type": "skill-md",
+      "description": "Decide whether and how a Shopify store should sell abroad, then set it up one market at a time. Use when a merchant asks \"should I sell internationally\", \"how do I sell to Canada, the UK, the EU or Australia\", \"set up Shopify Markets\", \"show prices in local currency\", \"charge duties at checkout\", \"DDP or DAP\", \"what are HS codes\", \"translate my store\", \"Translate & Adapt\", \"add a language\", \"offer iDEAL, Klarna, BLIK or other local payment methods\", \"international shipping rates\", \"do I need to register for VAT or GST abroad\", \"OSS or IOSS\" or \"Managed Markets\". Starts with a not-yet gate, picks 1 or 2 markets from real visitor and order data, then walks through Markets, currency, landed-cost margin, duties, shipping zones, languages, local payment methods and tax registration pointers. Free Shopify tools first with ready-to-paste Sidekick prompts, a dry run and an explicit yes for every change, and a log. Tax points are sourced pointers, not tax or legal advice.",
+      "url": "https://notify-me.io/seller-starter/skills/international-selling/SKILL.md",
+      "digest": "sha256:09b18d7b37421e2e9c88249899fac80b987d0ed6c4e702ef6eb242a78647e91a"
+    },
+    {
+      "name": "inventory-and-preorders",
+      "type": "skill-md",
+      "description": "Set up stock tracking and handle sold-out products on a Shopify store. Use when a merchant asks about inventory tracking, overselling, low stock alerts, when to reorder or a reorder point, out of stock or sold out products, restock or back in stock alerts, a waitlist, preorders or pre-orders, backorders, ship dates for preorders, or wishlists. Reads the catalog to find untracked products that can oversell, sold-out products with no restock path, and products selling past zero with no ship date. Recommends tracking settings per product type, builds a low stock alert in Shopify Flow as a draft, works out reorder points from the merchant's own numbers, and decides per sold-out product whether to keep the page live with a back in stock signup, take honest preorders with a stated ship date, or retire it with a redirect. Covers the US FTC Mail Order Rule and UK and EU delivery rules for preorders (not legal advice). Nothing about stock, selling policy or publishing changes without the merchant's explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/inventory-and-preorders/SKILL.md",
+      "digest": "sha256:8af5ddb61fc256c57d5136a246a05b949714adb70bcab55e4e692f03fb42d91c"
     },
     {
       "name": "lifecycle-flows",
       "type": "skill-md",
       "description": "Plan and set up automated customer emails and texts for a Shopify store, starting with the free Shopify Messaging and Shopify Flow stack. Use when a merchant asks for a welcome email, abandoned cart or abandoned checkout reminders, browse abandonment, post-purchase or thank-you emails, review requests, win-back, back-in-stock or preorder updates, email automation, email marketing setup, SMS or text marketing, or help choosing or setting up Klaviyo, Omnisend, MailerLite, Mailchimp or Brevo, or building a Shopify Flow workflow. Picks a provider, chooses a starter flow set for the store's stage, writes copy from the store's real products, checks marketing consent before anything is sent, keeps SMS off by default, and builds flows as drafts (by API where the provider allows it, otherwise with exact Sidekick prompts and click-by-click admin steps). Nothing is switched on or sent without the merchant's explicit yes.",
       "url": "https://notify-me.io/seller-starter/skills/lifecycle-flows/SKILL.md",
-      "digest": "sha256:d3f32a630e1a840b852a2b5753b8c3ce69f0454d4b8cc654d2a522d3dcbb9483"
+      "digest": "sha256:241a8b8cc61a2a5b325f5ed1d90b3fcf7053aaa70cbe9b1d3df97c80dfa5788b"
+    },
+    {
+      "name": "loyalty-and-referrals",
+      "type": "skill-md",
+      "description": "Decide whether a small Shopify store needs a loyalty, VIP or referral program yet, and set up the simplest one that pays for itself. Use when a merchant asks about a loyalty program, rewards points, a VIP program or VIP tiers, repeat customers, customer retention, refer a friend, a referral program, give $10 get $10, store credit rewards, birthday rewards, or which loyalty app to use (Smile, Rivo, BON, LoyaltyLion, Yotpo, ReferralCandy). Checks the stage and repeat-buyer data first and says plainly when it is too early, starts with free native Shopify tools (customer segments, Shopify Flow tags, segment-only discount codes, store credit issued by the merchant), compares apps from dated App Store listings, does the reward and referral margin math, designs earn and redeem rules with anti-abuse limits, writes launch messages and program terms as drafts, and hands codes to offers-and-discounts, automation to lifecycle-flows. Nothing is installed, created, sent or published without the merchant's explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/loyalty-and-referrals/SKILL.md",
+      "digest": "sha256:be83cfb143ad95c2dbafe6f1cba92ace9e2ce308e32511a91df57ebf39e4aaea"
+    },
+    {
+      "name": "niche-and-product-validation",
+      "type": "skill-md",
+      "description": "Check whether a product or niche is worth selling before a merchant builds a Shopify store around it or adds it to an existing one. Use when someone asks what should I sell, is this a good product, is there demand for X, find me a winning product, validate my niche, should I dropship, print on demand or buy wholesale, which supplier, can I make money selling X, or should I add this product to my store. Runs demand checks with free tools (Google Trends, search suggestions, marketplace bestsellers, Reddit, TikTok, the store's own data), a light competitor price check, margin math from the merchant's own costs, an honest comparison of sourcing options (own product, print on demand, dropshipping, wholesale, Shopify Collective), and one small, capped validation test with pass and fail lines set before it starts. Cites every signal with link and date. Never promises a winning product, never invents search volumes or sales figures, and never spends, orders samples or publishes without an explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/niche-and-product-validation/SKILL.md",
+      "digest": "sha256:15bcbded1a954e71df789ee9893b2d8f661a55e0911a3b467c93318a4b007ba4"
     },
     {
       "name": "offers-and-discounts",
       "type": "skill-md",
       "description": "Plan, check and create discounts and offers for a Shopify store without giving away the margin. Use when a merchant asks to create a discount, make a discount code, set up a free shipping offer, a BOGO (buy one get one), a bundle or starter kit, a launch sale, a welcome or first-order code, a gift with purchase, volume or tiered pricing, a VIP early access or win-back code, abandoned cart codes or a preorder deposit, or asks to audit or clean up the discounts they already have. Picks the offer by goal, works out the biggest safe discount from price, cost, shipping and fees, always sets an end date and narrow stacking rules, shows the exact discount summary and waits for an explicit yes, creates it with the connected Shopify tools or hands over a ready-to-paste Sidekick prompt, reads it back, logs it and plans when it comes down. Also keeps pricing honest: no fake compare-at prices, the EU lowest-price-in-30-days rule, and no fake countdowns or stock claims.",
       "url": "https://notify-me.io/seller-starter/skills/offers-and-discounts/SKILL.md",
-      "digest": "sha256:ed4913be48c8f5117438022b0d823d41fdfdb18d682a6de257520a4467b79e88"
+      "digest": "sha256:37b8114dc1adb3c55b224a8e46073c46ed58df845315b08d95eec6433f19e318"
+    },
+    {
+      "name": "paid-ads-builder",
+      "type": "skill-md",
+      "description": "Build, launch and run paid ads for a Shopify store once it is ready for traffic, with hard spend caps and a stated-amount yes for every launch and budget change. Use when a merchant says \"set up my Facebook or Instagram ads\", \"Meta Advantage+ or manual campaign?\", \"launch Performance Max\", \"Google Search ads for my store\", \"TikTok ads\", \"Shop Campaigns\", \"how much should I spend on ads\", \"my ads are not working\", \"should I kill or scale this ad\", \"test new creatives\" or \"raise my ad budget\". Checks the first-sales-launch gate, then picks one channel at a time (Shop Campaigns, Shopify Autopilot, Meta, Google via the Google & YouTube channel, TikTok), sets platform hard caps, plans the structure, targeting and a one-variable creative test, creates ads PAUSED through official MCPs only where the merchant connected them (otherwise a ready-to-paste brief), reads results calmly through learning phases and attribution gaps, and applies kill and scale rules agreed before launch. A human switches every ad live.",
+      "url": "https://notify-me.io/seller-starter/skills/paid-ads-builder/SKILL.md",
+      "digest": "sha256:dd8ad1e199bbb2c7f8c7c2e10746cec1e0591a1f8a47672e1d079b3d6bb73e1e"
+    },
+    {
+      "name": "policies-and-compliance",
+      "type": "skill-md",
+      "description": "Check and fix the legal basics of a Shopify store: refund and return, privacy, terms of service, shipping, contact and legal notice policies, the cookie banner and Customer Privacy settings, email and SMS marketing consent, accessibility basics, and warnings for regulated or age-restricted products. Use when a merchant asks about store policies, a return or refund policy, privacy policy, terms of service, shipping policy, an Impressum or legal notice, GDPR, CCPA, a cookie banner or cookie consent, Do Not Sell or Your Privacy Choices, marketing opt-in, CAN-SPAM, accessibility or WCAG, age verification, or selling supplements, cosmetics, alcohol, vapes, CBD or children's products. Starts with Shopify's free automated policies, privacy settings and Sidekick, checks what is missing for the countries the store sells to, drafts missing text from the store's real details, and writes a dated compliance check. Not legal advice. Each policy or legal text is shown in full and needs its own yes before it is published.",
+      "url": "https://notify-me.io/seller-starter/skills/policies-and-compliance/SKILL.md",
+      "digest": "sha256:183f5bbfb3f9403d68d8cda3994ba91267f898965d5c2ec17f1728bf9382ca77"
+    },
+    {
+      "name": "pricing-strategy",
+      "type": "skill-md",
+      "description": "Set and check prices for a Shopify store from real costs, before any discount or ad spend. Use when a merchant asks what to charge, how to price a product, whether a price is too low or too high, how to work out margin, markup, profit per order, landed cost or break-even, which fees to count (payment, Shopify transaction, currency, app, shipping), whether to offer free shipping or charge it, whether .99 prices or anchoring work, how to show a compare-at or was price, or when and how to raise prices. Builds a cost stack and pricing sheet from the merchant's own numbers (never invented rates), finds the price floor, break-even orders per month and break-even cost per sale, compares real market prices with sources, uses honest anchors only, applies compare-at rules by market (US former-price guides, EU 30-day lowest price, UK and California fee rules), keeps a price log, and changes a price, cost or compare-at only after an explicit yes, with read-back and an action log. Promotions go to offers-and-discounts.",
+      "url": "https://notify-me.io/seller-starter/skills/pricing-strategy/SKILL.md",
+      "digest": "sha256:d6a5bc8227714d16924741e5d0e53ea36fadbd9735193109380eb22da022d531"
+    },
+    {
+      "name": "product-page-optimizer",
+      "type": "skill-md",
+      "description": "Rewrite one Shopify product page at a time from real facts and show a before/after for every change: title, description, variant and option names, image alt text, SEO title and meta description, product category and category metafields, size chart, FAQ and a trust block near the buy button. Use when a merchant says \"improve my product page\", \"rewrite my product description\", \"fix my product titles\", \"my product page is not converting\", \"add a size chart\", \"add an FAQ to my product\", \"write alt text\", \"fix my SEO title and meta description\", \"set my product category\", \"my variants just say Default Title\" or \"make this listing better\". Builds a fact sheet first and asks the merchant for anything missing instead of filling the gap. Applies approved changes on a preview store, one item at a time on a connected store, or as ready-to-paste Sidekick prompts, then reads each change back. Never invents specs, materials, origin, results, reviews, stock levels or badges.",
+      "url": "https://notify-me.io/seller-starter/skills/product-page-optimizer/SKILL.md",
+      "digest": "sha256:0b964940d7b3809b39ccd3f6f0f498af6259fe8464a8fe9f80050cda5aa35664"
+    },
+    {
+      "name": "product-photos",
+      "type": "skill-md",
+      "description": "Plan, shoot and fix product photos for a new Shopify store, honestly. Use when a merchant says \"my product photos look bad\", \"what photos do I need\", \"how do I take product photos with my phone\", \"remove the background\", \"make a lifestyle photo with AI\", \"my images are all different sizes\", \"add alt text to my images\", \"my supplier photos look fake\" or \"Google rejected my image\" or \"use Shopify Magic on my photos\". Reads the catalog's images, checks them against Shopify, Google Merchant Center and Google Images guidance, and writes two files: a shot list per product (angles, scale, in use, variants, plus a phone setup using window light) and a ranked image fix list. Uses Shopify's free media editor and Sidekick first for background changes, AI scenes and alt text suggestions, under hard rules: the photo shows the product exactly as it ships, AI may change the setting but never the product, and AI labels and metadata stay on. Changes images or alt text only after the merchant says yes.",
+      "url": "https://notify-me.io/seller-starter/skills/product-photos/SKILL.md",
+      "digest": "sha256:380c31987472020c628189a1eb8fbdac0adfcb9599ed9352d310e09d96b4e356"
+    },
+    {
+      "name": "reviews-and-social-proof",
+      "type": "skill-md",
+      "description": "Get honest product reviews and social proof for a Shopify store and stay inside the FTC Consumer Reviews and Testimonials rule (16 CFR 465), the UK DMCC Act and EU fake-review rules. Use when a merchant says \"I have no reviews\", \"how do I get reviews\", \"how do I build trust with no reviews\", wants a reviews app (Shop product reviews, Judge.me, Loox, Okendo, Yotpo, Stamped), review request emails, photo or video reviews, star ratings on product pages, how to reply to a bad or negative review, how to remove a review, Google seller ratings, store ratings or Google Customer Reviews, testimonials, user-generated content (UGC) or permission to repost customer photos. Picks the free native option first, writes neutral review requests that go to every buyer, sets up honest display with a written moderation policy, drafts replies to bad reviews, and blocks fake, bought, AI-written and gated reviews. Nothing is installed, sent or published without the merchant's explicit yes.",
+      "url": "https://notify-me.io/seller-starter/skills/reviews-and-social-proof/SKILL.md",
+      "digest": "sha256:9c0e7bfbdc743b1ae80ccc40051a70d559665e69c015d0965689db912275589a"
+    },
+    {
+      "name": "sales-channels-expansion",
+      "type": "skill-md",
+      "description": "Decide which sales channel a Shopify store should add next, check it is ready, and connect it without overselling. Use when a merchant asks \"where else can I sell\", \"should I sell on Amazon, eBay, Walmart or Etsy\", \"connect Marketplace Connect\", \"set up the Shop app\", \"sell on Google and YouTube\", \"open a TikTok Shop\", \"set up a Facebook or Instagram shop\", \"add Pinterest\", \"sell at a market, fair or pop-up\", \"set up Shopify POS\", \"tap to pay on my phone\", \"my marketplace stock is wrong\" or \"I oversold\". Runs a readiness gate before any channel (store blockers, return policy, tracked inventory, product data, margin after channel fees, time for orders and service), picks one channel at a time from a comparison of fit, requirements, fees, where orders and refunds live and who handles tax, sets channel pricing with channel markets, and checks inventory sync risks. Free Shopify channel apps first, ready-to-paste Sidekick prompts, the merchant accepts each channel's terms, a yes for every install or write.",
+      "url": "https://notify-me.io/seller-starter/skills/sales-channels-expansion/SKILL.md",
+      "digest": "sha256:472d7077793bc259b8ffa2978f225ebaf8e3a2c7a6eb62b00626cae71578d616"
     },
     {
       "name": "sales-funnel-doctor",
       "type": "skill-md",
-      "description": "Find where a Shopify store loses shoppers between visit, add to cart, checkout and purchase, then pick ONE next fix and the number to watch. Use when a merchant says \"I get visitors but no sales\", \"people add to cart but don't buy\", \"where do I lose customers\", \"why no sales\", \"checkout abandonment\", \"conversion is low\", \"lots of traffic, zero orders\" or \"my ads get clicks but no purchases\". Reads 30 days of human sessions (ShopifyQL through a connector, the AI Toolkit, the admin editor or Sidekick, or four numbers the merchant pastes), screens out bots and poor traffic, compares the store with itself by source, device, country and landing page, walks the merchant through a phone checkout test, and names the leaking step with its likely causes. Hands the fix to store-audit, offers-and-discounts, lifecycle-flows or first-sales-launch. No industry benchmarks and no promised lift.",
+      "description": "Find where a Shopify store loses shoppers between visit, add to cart, checkout and purchase, then pick ONE next fix and the number to watch. Use when a merchant says \"I get visitors but no sales\", \"people add to cart but don't buy\", \"where do I lose customers\", \"why no sales\", \"checkout abandonment\", \"conversion is low\", \"lots of traffic, zero orders\" or \"my ads get clicks but no purchases\". Reads 30 days of human sessions (ShopifyQL, Sidekick or four numbers the merchant pastes), screens out bots and poor traffic, compares the store with itself by source, device, country and landing page, runs a phone checkout test and names the leaking step. Hands the fix to the skill that owns it: product-page-optimizer, product-photos, reviews-and-social-proof, store-speed-check, shipping-setup, pricing-strategy, policies-and-compliance, inventory-and-preorders, offers-and-discounts, lifecycle-flows, tracking-and-analytics, paid-ads-builder or first-sales-launch. No industry benchmarks and no promised lift.",
       "url": "https://notify-me.io/seller-starter/skills/sales-funnel-doctor/SKILL.md",
-      "digest": "sha256:14ac94b55d06329ce361654a389866fa660ec17a2314a8d9de1e52867058b4db"
+      "digest": "sha256:7ff0415b8aa63ccb69b3742785e124c99457aeaf538f4975918a1a372b449b73"
+    },
+    {
+      "name": "seo-starter",
+      "type": "skill-md",
+      "description": "Shopify SEO basics for a new store, with no ranking promises. Use when a merchant says \"help me with SEO\", \"get found on Google\", \"why is my store not on Google\", \"what keywords should I use\", \"write my SEO titles\", \"set up Google Search Console\", \"submit my sitemap\", \"change a product URL\", \"fix broken links\", \"should I start a blog\" or \"check my structured data\". First checks that search engines can see the store at all, then builds a keyword map from search intent and free tools (Google autocomplete, Trends, Search Console), writes product, collection, page and home SEO titles and meta descriptions from real store facts, cleans URL handles with redirects, walks the merchant through Search Console verification and sitemap submission, tightens menus and internal links, plans a small starter blog saved as unpublished drafts, and checks structured data with Google's own tests. Uses Shopify's free tools first (Sidekick, Grow SEO, Autopilot SEO edits). Every write needs a yes. No invented search volumes.",
+      "url": "https://notify-me.io/seller-starter/skills/seo-starter/SKILL.md",
+      "digest": "sha256:5390f14c1c6d8558d88f49217f6312ccc206f8a6a037e77af183d2e8b0126df6"
+    },
+    {
+      "name": "shipping-setup",
+      "type": "skill-md",
+      "description": "Plan, check and set up shipping for a Shopify store so checkout always shows a fair rate and the store does not lose money on delivery. Use when a merchant asks to set up shipping, fix shipping rates or zones, add a flat rate, offer free shipping over an amount, work out a free shipping threshold, use carrier-calculated or real-time rates, add a handling fee, set product weights or a default package, buy or print shipping labels, add local delivery or pickup in store, show delivery dates or processing time, turn on Shop Promise, or ship print on demand or dropshipping products from an app. Reads current profiles, zones and rates, asks what shipping really costs, picks a rate plan with the threshold math, flags gaps that block checkout, shows a dry run and waits for an explicit yes, applies it with the connected Shopify tools or a Sidekick prompt, reads it back, logs it and asks for a test checkout. Never buys labels or touches payments or taxes.",
+      "url": "https://notify-me.io/seller-starter/skills/shipping-setup/SKILL.md",
+      "digest": "sha256:93542a20e2b908805575ffdfbadbb7ad64f42ecfc4308f414457756c731b29b7"
+    },
+    {
+      "name": "social-content-engine",
+      "type": "skill-md",
+      "description": "Run organic social for a new Shopify store, honestly and with the merchant's approval. Use when a merchant says \"what should I post\", \"which social platform should I use\", \"make me a content calendar\", \"plan a month of posts\", \"turn my product photos into posts\", \"write captions\", \"schedule my posts\", \"connect Instagram, TikTok or Pinterest to my store\" or \"help me reply to comments\". Picks 1 or 2 platforms that fit the product and the merchant's hours, sets content pillars, turns one product shoot into many posts, writes hooks and captions grounded in real product facts (no invented reviews, results, scarcity or \"was\" prices), and builds a 4-week calendar from in-stock products. Checks the Shopify sales channel apps (Facebook & Instagram, TikTok, Pinterest). Drafts by default; schedules through the platform's own scheduler or a connected publisher (Buffer, Postiz, Zernio, Meta Business Suite) only after a yes per post or per listed batch. Never posts now or sends replies or DMs; drafts them for the human.",
+      "url": "https://notify-me.io/seller-starter/skills/social-content-engine/SKILL.md",
+      "digest": "sha256:37693d7fb0b442501d4658c31c80675597b826d708d94162b19f6a0889df6d3e"
     },
     {
       "name": "store-audit",
       "type": "skill-md",
-      "description": "Audit a Shopify store for launch readiness and trust, fix what is safe after the merchant says yes, and prove it with a before/after HTML report. Use when a merchant says \"audit my store\", \"check my store\", \"is my store ready to launch\", \"why does my store look fake or like a scam\", \"what should I fix first\", \"roast my store\", \"make my store look legit\", \"check my SEO\", \"is my store ready for Google Shopping or ChatGPT\" or \"score my store\". Runs 64 checks across trust, policies, payments, shipping, product data, images, SEO and structured data, Merchant Center and AI-channel eligibility, conversion, speed, accessibility and tracking. Names blockers first and the top 3 fixes, then applies approved fixes (product data, alt text, SEO fields, theme settings) on a preview store, one item at a time on a connected store, or as ready-to-paste Sidekick prompts. Never invents specs, reviews or claims. The score is a heuristic, not a Shopify metric.",
+      "description": "Audit a Shopify store for launch readiness and trust, fix what is safe after the merchant says yes, and prove it with a before/after HTML report. Use when a merchant says \"audit my store\", \"check my store\", \"is my store ready to launch\", \"why does my store look fake or like a scam\", \"what should I fix first\", \"roast my store\", \"make my store look legit\", \"check my SEO\", \"is my store ready for Google Shopping or ChatGPT\" or \"score my store\". Runs 64 checks across trust, policies, payments, shipping, product data, images, SEO and structured data, Merchant Center and AI-channel eligibility, conversion, speed, accessibility and tracking. Names blockers first and the top 3 fixes, applies approved quick fixes (alt text, SEO fields, categories, menus, theme settings) on a preview store, one item at a time on a connected store, or as ready-to-paste Sidekick prompts, and hands bigger fixes to the skill that owns them. Never invents specs, reviews or claims. The score is a heuristic, not a Shopify metric.",
       "url": "https://notify-me.io/seller-starter/skills/store-audit/SKILL.md",
-      "digest": "sha256:186f311f8cf03a5dcb2d84196706d3322a3a6fd3e2acedb844965935cc75a544"
+      "digest": "sha256:0938c3354211afaf4bf9b9078f6185eb42ca7e0ec26f78a59ca3d10096d6735d"
     },
     {
       "name": "store-redesign",
       "type": "skill-md",
       "description": "Turn the shops a merchant admires into an original, legally clean look for their own Shopify store. Asks which 2-3 shops they like and what they like about each, extracts only design language (color mood, type scale, spacing, section order, photo style, tone of voice), applies distance rules so nothing is copied, writes a merchant-approved DESIGN.md, maps it to theme settings (Horizon, Dawn, Base and others), then hands the build to Shopify's own tools (the editing-themes skill, Canvas or Sidekick) with before and after screenshots and no publishing without a clear yes. Use when a merchant says \"make my store look like\", \"I want my store to look like this shop\", \"redesign my store\", \"refresh my theme\", \"my store looks cheap\", \"my store looks amateur\", \"change my colors and fonts\", \"make a brand style guide\" or \"write a DESIGN.md\", or shares links to shops they like. It is not a theme editor; Shopify's tools make the edits.",
       "url": "https://notify-me.io/seller-starter/skills/store-redesign/SKILL.md",
-      "digest": "sha256:7a8e392bf0d5220bab09512845be08ea64495b65a6a294aa9b83bb2747a6d2ac"
+      "digest": "sha256:2b1fe12bb9150e8430c879c2b0e8c897d7987de614da0e3b04cd099778a0f0db"
+    },
+    {
+      "name": "store-speed-check",
+      "type": "skill-md",
+      "description": "Find out why a Shopify store is slow, fix the causes the merchant approves, and prove it with honest before/after numbers. Use when a merchant says \"my store is slow\", \"speed up my store\", \"my PageSpeed score is low\", \"fix my Core Web Vitals\", \"LCP, INP or CLS is poor\", \"do I have too many apps\", \"is this speed app worth it\", \"why did my site get slower\" or \"site speed\". Reads Shopify's own web performance reports (real-visitor LCP, INP and CLS), then PageSpeed Insights lab runs and Chrome UX Report field data when the store is public. Inventories app scripts and leftover app code, app embeds, image sizes and lazy loading, fonts, pixels and tag managers, section count and fake-speed tricks. Ranks fixes by the metric they help, evidence and effort, applies approved theme edits as pending edits or on an unpublished copy, and gives Sidekick prompts and admin paths for the rest. Re-measures the same way and calls any change smaller than the run-to-run spread noise. Never promises a score or a sales lift.",
+      "url": "https://notify-me.io/seller-starter/skills/store-speed-check/SKILL.md",
+      "digest": "sha256:6f22b85c308f12a3e2ad0a768841a561f52f9e05d01d7563a6891c57c47ded16"
+    },
+    {
+      "name": "tracking-and-analytics",
+      "type": "skill-md",
+      "description": "Measure before you spend on a Shopify store. Use when a merchant says \"is my pixel working\", \"set up tracking\", \"set up the Meta pixel\", \"Conversions API\", \"connect Google Analytics\", \"GA4\", \"TikTok pixel\", \"cookie banner\", \"consent\", \"UTM links\", \"where do my sales come from\", \"test my tracking with a test order\" or \"how did you hear about us survey\". Runs a read-only measurement check (Shopify Analytics reports, installed channel apps, customer events, consent settings, order sources), then guides the merchant through the free Facebook & Instagram, Google & YouTube and TikTok apps, the Customer Privacy cookie banner, one UTM naming rule, a test order that proves events fire in the Shopify Pixel Helper and in each ad platform, a post-purchase \"how did you hear about us\" question, and the Shopify reports to watch each week. The merchant installs and connects apps after a yes; the agent never clicks the admin. Writes seller-starter/tracking-plan.md.",
+      "url": "https://notify-me.io/seller-starter/skills/tracking-and-analytics/SKILL.md",
+      "digest": "sha256:9c663571680c621b6542ab0738661190440fbf39099fa1720db916df968d151e"
     },
     {
       "name": "weekly-growth-review",
       "type": "skill-md",
-      "description": "Weekly growth review for a Shopify store in plain language. Use when a merchant asks \"how did we do this week\", \"am I making money\", \"what is my real profit\", \"which ads actually work\", \"why does Meta show more sales than Shopify\", \"should I stop or scale this ad\", \"weekly report\" or \"what should I do next\". Produces one true profit number for the week (revenue minus product cost, shipping, payment fees and ad spend), reconciles ad platform numbers with Shopify orders, explains what changed, checks every campaign against the merchant's kill rules and budget caps, flags sold-out products that are still being advertised, flags stale rules and sources, and ends with exactly 3 next actions. Read-only by default; any pause or budget change is proposed and needs an explicit yes.",
+      "description": "Weekly growth review for a Shopify store in plain language. Use when a merchant asks \"how did we do this week\", \"weekly report\", \"weekly check-in\", \"am I making money\", \"what is my real profit\", \"is my store growing\", \"which ads actually work\", \"what is my ROAS\", \"why does Meta show more sales than Shopify\", \"should I stop or scale this ad\" or \"what should I do next\". Produces one true profit number for the week (net revenue without tax, minus product cost, shipping, payment fees and ad spend), reconciles ad platform numbers with Shopify orders, explains what changed, checks every campaign against the merchant's kill rules and budget caps, flags sold-out products that are still advertised, flags stale rules and sources, and ends with one action to do now plus two queued behind it. Read-only by default; any pause or budget change is proposed with a dry run, needs an explicit yes, and is carried out through paid-ads-builder or the admin. \"Stop everything\" always works.",
       "url": "https://notify-me.io/seller-starter/skills/weekly-growth-review/SKILL.md",
-      "digest": "sha256:994ad940e4f20ced29c1bfc4496eec7dca71c8f13af3e07615ca20385e621ae0"
+      "digest": "sha256:5ae6ff65e0835cf22f7de0d16a9e1ac1b9a50f79e6c585f2fe4edee4f15aa98d"
     }
   ]
 }
