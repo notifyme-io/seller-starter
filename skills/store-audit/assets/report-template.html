@@ -1,0 +1,2488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store audit report</title>
+<style>
+:root {
+  --ink: #1d2329; --muted: #59636d; --line: #dde2e6; --bg: #f5f6f7; --card: #fff; --accent: #2c5c8a;
+  --ok: #1f6f46; --ok-bg: #e2f3e9; --warn: #7d5200; --warn-bg: #fcefd2; --bad: #a8231b; --bad-bg: #fbe3e1;
+  --na: #59636d; --na-bg: #eceff1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 15px; }
+main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 0 0 6px; }
+p { margin: 0 0 8px; }
+.sample { background: #5b2a86; color: #fff; text-align: center; padding: 10px 16px; font-weight: 700; letter-spacing: .02em; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0 0 16px; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.error { background: var(--bad-bg); color: var(--bad); padding: 12px; border-radius: 8px; }
+.note { background: var(--warn-bg); color: var(--warn); padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: .9rem; }
+.header-grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.rings { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ring-wrap { text-align: center; width: 130px; }
+.ring { width: 110px; height: 110px; }
+.ring-bg { fill: none; stroke: #e7eaed; stroke-width: 10; }
+.ring-fg { fill: none; stroke-width: 10; stroke-linecap: round; }
+.ring-fg.gA, .ring-fg.gB { stroke: var(--ok); }
+.ring-fg.gC { stroke: #b07a00; }
+.ring-fg.gD { stroke: var(--bad); }
+.ring-num { font-size: 26px; font-weight: 700; fill: var(--ink); }
+.ring-label { font-weight: 600; }
+.grade { font-size: .9rem; }
+.grade.blocked { color: var(--bad); font-weight: 700; }
+.arrow { font-size: 1.6rem; color: var(--muted); }
+.delta { font-size: 1.3rem; font-weight: 700; }
+.delta.up { color: var(--ok); } .delta.down { color: var(--bad); }
+.heuristic { display: inline-block; border: 1px dashed var(--muted); border-radius: 6px; padding: 2px 8px; font-size: .8rem; color: var(--muted); }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.s-ok { background: var(--ok-bg); color: var(--ok); }
+.s-warn { background: var(--warn-bg); color: var(--warn); }
+.s-bad { background: var(--bad-bg); color: var(--bad); }
+.s-na, .s-unknown { background: var(--na-bg); color: var(--na); }
+.sev { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.sev.blocker { color: var(--bad); font-weight: 700; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.group .big { font-size: 1.5rem; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+th { background: #f0f2f4; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.controls select, .controls input[type=search] { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; }
+del { background: var(--bad-bg); color: var(--bad); text-decoration: line-through; padding: 0 2px; }
+ins { background: var(--ok-bg); color: var(--ok); text-decoration: none; padding: 0 2px; }
+.longtext { white-space: pre-wrap; margin: 6px 0; padding: 6px; border-radius: 6px; }
+details summary { cursor: pointer; color: var(--accent); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.shots figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fafbfc; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.shots figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.placeholder { display: flex; align-items: center; justify-content: center; min-height: 140px; border: 2px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: .9rem; text-align: center; padding: 12px; }
+.needs { display: grid; gap: 12px; }
+.need { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px; }
+pre.prompt { white-space: pre-wrap; background: #f0f2f4; border-radius: 6px; padding: 10px; margin: 8px 0 4px; font-size: .85rem; }
+button.copy { font: inherit; font-size: .85rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+ol.fixes > li { margin-bottom: 10px; }
+footer { font-size: .8rem; color: var(--muted); word-break: break-all; padding: 8px 4px 32px; }
+@media (max-width: 640px) {
+  main { padding: 8px; }
+  .shots { grid-template-columns: 1fr; }
+  .ring-wrap { width: 110px; }
+  .ring { width: 90px; height: 90px; }
+}
+@media print {
+  body { background: #fff; font-size: 12px; }
+  .controls, button.copy { display: none !important; }
+  .card { break-inside: avoid; border-color: #ccc; }
+  .sample { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pill, del, ins { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="sample-banner" class="sample" hidden>SAMPLE DATA: every store name, number and change in this report is made up to show the layout.</div>
+<main id="app"><noscript>This report needs JavaScript to draw its tables. The raw data is in the "audit-data" block inside this file.</noscript></main>
+<script type="application/json" id="audit-data">
+{
+ "sample": true,
+ "store_label": "Juniper & Clay (sample)",
+ "generated_at": "2026-12-20T15:55:00Z",
+ "before": {
+  "schema_version": 1,
+  "checklist_version": "2026-12",
+  "run": "before",
+  "store_label": "Juniper & Clay (sample)",
+  "surface": "B",
+  "taken_at": "2026-12-20T09:10:00Z",
+  "urls": {
+   "home": "/",
+   "product": "/products/speckled-mug",
+   "collection": "/collections/all"
+  },
+  "checks": [
+   {
+    "id": "TR1",
+    "group": "TR",
+    "title": "Custom domain with SSL",
+    "severity": "high",
+    "weight": 5,
+    "state": "bad",
+    "detail": "Store still uses its default myshopify address",
+    "evidence": "Q1 primaryDomain",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Domains"
+   },
+   {
+    "id": "TR2",
+    "group": "TR",
+    "title": "Contact email and a contact page",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "warn",
+    "detail": "Contact email set; no contact page",
+    "evidence": "Q1 contactEmail, Q5 pages, Q6 footer menu",
+    "fix_route": "draft",
+    "admin_path": "Online Store > Pages"
+   },
+   {
+    "id": "TR3",
+    "group": "TR",
+    "title": "Business email, not free webmail",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Contact email uses a free webmail address",
+    "evidence": "Q1 contactEmail",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Store details"
+   },
+   {
+    "id": "TR4",
+    "group": "TR",
+    "title": "Product reviews shown on product pages",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "No reviews widget; the store has 3 orders so far",
+    "evidence": "Theme grep, product page HTML",
+    "fix_route": "merchant",
+    "admin_path": "Shopify App Store (reviews app of your choice)"
+   },
+   {
+    "id": "TR5",
+    "group": "TR",
+    "title": "No fake urgency or fake social proof",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No timers, stock pop-ups or review widgets found",
+    "evidence": "Theme grep, home and product HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "TR6",
+    "group": "TR",
+    "title": "Social links, trust badges, announcement bar",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "No social links in the footer",
+    "evidence": "Theme settings",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "TR7",
+    "group": "TR",
+    "title": "Not the default unstyled look",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Theme uses a chosen font pairing",
+    "evidence": "config/settings_data.json, screenshot",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "TR8",
+    "group": "TR",
+    "title": "Own words and own photos",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "2 of 12 descriptions repeat the same generic paragraph",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "TR9",
+    "group": "TR",
+    "title": "Where orders ship from is stated",
+    "severity": "medium",
+    "weight": 3,
+    "state": "bad",
+    "detail": "No ship-from place or delivery time anywhere",
+    "evidence": "Shipping policy, product pages",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "TR10",
+    "group": "TR",
+    "title": "About page",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "About page exists but is not linked",
+    "evidence": "Q5 pages, Q6 menus",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Navigation"
+   },
+   {
+    "id": "TR11",
+    "group": "TR",
+    "title": "No unrealistic or health claims",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No health or results claims found",
+    "evidence": "Q2 descriptions, Q5 pages",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG1",
+    "group": "LG",
+    "title": "Refund and return policy",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "bad",
+    "detail": "No refund policy",
+    "evidence": "/policies/refund-policy",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "LG2",
+    "group": "LG",
+    "title": "Privacy policy",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Present",
+    "evidence": "/policies/privacy-policy",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG3",
+    "group": "LG",
+    "title": "Terms of service",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Present",
+    "evidence": "/policies/terms-of-service",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG4",
+    "group": "LG",
+    "title": "Shipping policy with times and costs",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "Shipping policy lists costs but no delivery times",
+    "evidence": "/policies/shipping-policy",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "LG5",
+    "group": "LG",
+    "title": "Policies linked in the footer",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "Only privacy and terms linked in the footer",
+    "evidence": "Q6 footer menu",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Navigation"
+   },
+   {
+    "id": "LG6",
+    "group": "LG",
+    "title": "Marketing consent at checkout decided",
+    "severity": "low",
+    "weight": 1,
+    "state": "unknown",
+    "detail": "Not reviewed yet",
+    "evidence": "Q1 marketingSmsConsentEnabledAtCheckout, merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Checkout"
+   },
+   {
+    "id": "PY1",
+    "group": "PY",
+    "title": "Store not password protected",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Home page loads without a password",
+    "evidence": "Public fetch of /",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PY2",
+    "group": "PY",
+    "title": "No outstanding setup steps",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "setupRequired is false, no alerts",
+    "evidence": "Q1 setupRequired, alerts",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PY3",
+    "group": "PY",
+    "title": "A payment provider is active",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Merchant confirmed a payment provider is active",
+    "evidence": "Merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Payments"
+   },
+   {
+    "id": "PY4",
+    "group": "PY",
+    "title": "Express checkout buttons on product and cart",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Express buttons on product pages, not on the cart",
+    "evidence": "Theme grep payment_button",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "SH1",
+    "group": "SH",
+    "title": "Ships to the countries the store sells to",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Ships to 2 countries with rates",
+    "evidence": "Q1 shipsToCountries",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SH2",
+    "group": "SH",
+    "title": "Taxes reviewed",
+    "severity": "medium",
+    "weight": 3,
+    "state": "unknown",
+    "detail": "Merchant has not confirmed yet",
+    "evidence": "Q1 taxesIncluded, merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Taxes and duties"
+   },
+   {
+    "id": "PD1",
+    "group": "PD",
+    "title": "No active variant priced at 0",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No zero prices",
+    "evidence": "Q2 variants.price",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD2",
+    "group": "PD",
+    "title": "Description length",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "5 of 12 products have under 300 characters",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD3",
+    "group": "PD",
+    "title": "Description has structure",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "9 of 12 descriptions are plain paragraphs",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD4",
+    "group": "PD",
+    "title": "Product type and standard category set",
+    "severity": "medium",
+    "weight": 3,
+    "state": "bad",
+    "detail": "Category missing on 9 of 12 products",
+    "evidence": "Q2 category, productType",
+    "fix_route": "auto after yes",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD5",
+    "group": "PD",
+    "title": "Vendor or brand set",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Vendor set on all products",
+    "evidence": "Q2 vendor",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD6",
+    "group": "PD",
+    "title": "Barcodes (GTIN) on variants",
+    "severity": "medium",
+    "weight": 3,
+    "state": "na",
+    "detail": "Own-made products; no barcode needed",
+    "evidence": "Q2 barcodes, merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD7",
+    "group": "PD",
+    "title": "Variant options have real names",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Options named Size and Glaze",
+    "evidence": "Q2 options",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD8",
+    "group": "PD",
+    "title": "Variant links open the right variant",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "?variant= opens the right glaze",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD9",
+    "group": "PD",
+    "title": "No active product fully sold out with no restock path",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "1 active product sold out with no restock path",
+    "evidence": "Q2 tracksInventory, availableForSale",
+    "fix_route": "merchant",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD10",
+    "group": "PD",
+    "title": "Sold-out variants offer back-in-stock or preorder",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "1 sold-out variant shows no signup",
+    "evidence": "Product page",
+    "fix_route": "merchant",
+    "admin_path": ""
+   },
+   {
+    "id": "PD11",
+    "group": "PD",
+    "title": "Honest compare-at prices",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "No compare-at prices used",
+    "evidence": "Q2 compareAtPrice",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD12",
+    "group": "PD",
+    "title": "Menus link only to live products and pages",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "No broken menu links",
+    "evidence": "Q6 menus",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "IM1",
+    "group": "IM",
+    "title": "Every active product has an image",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "12 of 12 products have images",
+    "evidence": "Q2 mediaCount",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "IM2",
+    "group": "IM",
+    "title": "Three or more images per product",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "4 of 12 products have fewer than 3 images",
+    "evidence": "Q2 mediaCount",
+    "fix_route": "merchant",
+    "admin_path": "Products > Media"
+   },
+   {
+    "id": "IM3",
+    "group": "IM",
+    "title": "Image alt text",
+    "severity": "medium",
+    "weight": 3,
+    "state": "bad",
+    "detail": "31 of 40 images have no alt text",
+    "evidence": "Q2 media.alt",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Media"
+   },
+   {
+    "id": "SE1",
+    "group": "SE",
+    "title": "SEO title per product",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "SEO title empty on 12 of 12 (product title used instead)",
+    "evidence": "Q2 seo.title",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Search engine listing"
+   },
+   {
+    "id": "SE2",
+    "group": "SE",
+    "title": "Meta description per product",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "Meta description empty on 12 of 12",
+    "evidence": "Q2 seo.description",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Search engine listing"
+   },
+   {
+    "id": "SE3",
+    "group": "SE",
+    "title": "Home page meta description",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "Home page meta description is empty",
+    "evidence": "Q1 description",
+    "fix_route": "Sidekick",
+    "admin_path": "Online Store > Preferences"
+   },
+   {
+    "id": "SE4",
+    "group": "SE",
+    "title": "Canonical tag",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Present on all 3 pages",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE5",
+    "group": "SE",
+    "title": "Exactly one H1 per page",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "Home page has 2 H1 headings",
+    "evidence": "Page HTML",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "SE6",
+    "group": "SE",
+    "title": "Not hidden from search engines",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "No noindex found",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE7",
+    "group": "SE",
+    "title": "sitemap.xml and robots.txt reachable",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Both return 200",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE8",
+    "group": "SE",
+    "title": "Page language set",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "html lang is set",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE9",
+    "group": "SE",
+    "title": "Product structured data",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Product JSON-LD with price and availability",
+    "evidence": "Product page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE10",
+    "group": "SE",
+    "title": "Organization or WebSite structured data",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "No Organization data on the home page",
+    "evidence": "Home page HTML",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "AG1",
+    "group": "AG",
+    "title": "Basic catalog eligibility",
+    "severity": "high",
+    "weight": 5,
+    "state": "bad",
+    "detail": "Refund policy missing",
+    "evidence": "Derived from IM1, PD1, LG1 to LG3",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG2",
+    "group": "AG",
+    "title": "Sells direct to consumers",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Sells to consumers",
+    "evidence": "Merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG3",
+    "group": "AG",
+    "title": "Ships to the US (only if ChatGPT is a target)",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "Merchant does not target ChatGPT yet",
+    "evidence": "Merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG4",
+    "group": "AG",
+    "title": "Agentic channel set up",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Agentic channel not added",
+    "evidence": "Q4 publications",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels > Agentic"
+   },
+   {
+    "id": "AG5",
+    "group": "AG",
+    "title": "No products rejected or needing action on a channel",
+    "severity": "medium",
+    "weight": 3,
+    "state": "unknown",
+    "detail": "Merchant has not checked channel status",
+    "evidence": "Merchant",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels"
+   },
+   {
+    "id": "AG6",
+    "group": "AG",
+    "title": "Products that cannot use direct checkout are known",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "No subscription-only or bundle products",
+    "evidence": "Q2 requiresSellingPlan",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG7",
+    "group": "AG",
+    "title": "llms.txt and agents.md",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "Not served; nothing to do",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC1",
+    "group": "MC",
+    "title": "Required product attributes present",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "5 of 12 products have thin descriptions",
+    "evidence": "Derived from Q2",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC2",
+    "group": "MC",
+    "title": "Conditional attributes",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Brand and variant grouping present; own-made goods",
+    "evidence": "Derived from Q2",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC3",
+    "group": "MC",
+    "title": "Google & YouTube channel connected",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Google & YouTube channel not installed",
+    "evidence": "Q4 publications",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels"
+   },
+   {
+    "id": "CV1",
+    "group": "CV",
+    "title": "Basic shopping tools",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Search, cart, quantity, related products present",
+    "evidence": "Theme and page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "CV2",
+    "group": "CV",
+    "title": "Email signup and Shop follow",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Footer signup form present",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SP1",
+    "group": "SP",
+    "title": "Mobile performance score",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Mobile median 52 (home), 47 (product)",
+    "evidence": "PageSpeed Insights, 3 runs",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "SP2",
+    "group": "SP",
+    "title": "Third-party scripts and app bloat",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "2 apps no longer used still load scripts",
+    "evidence": "Home page HTML, app list",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Apps"
+   },
+   {
+    "id": "AX1",
+    "group": "AX",
+    "title": "Accessibility basics",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Accessibility median 84 (product, mobile)",
+    "evidence": "PageSpeed Insights, 3 runs",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "TK1",
+    "group": "TK",
+    "title": "Measurement in place",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Shopify Analytics on; no ads running yet",
+    "evidence": "Q4 publications, merchant",
+    "fix_route": "",
+    "admin_path": ""
+   }
+  ],
+  "scores": {
+   "overall": 69,
+   "grade": "D",
+   "blockers_open": 1,
+   "by_group": {
+    "TR": 59,
+    "LG": 62,
+    "PY": 93,
+    "SH": 100,
+    "PD": 74,
+    "IM": 59,
+    "SE": 81,
+    "AG": 28,
+    "MC": 67,
+    "CV": 100,
+    "SP": 50,
+    "AX": 50,
+    "TK": 100
+   }
+  },
+  "products": [
+   {
+    "id": "gid://shopify/Product/1001",
+    "handle": "speckled-mug",
+    "title": "Speckled mug",
+    "fields": {
+     "seo_title": "",
+     "seo_description": "",
+     "description_text_len": 118,
+     "image_count": 4,
+     "alt_missing": 4,
+     "category": "",
+     "vendor": "Juniper & Clay",
+     "product_type": "Mug",
+     "barcode_pct": 0,
+     "price_min": "28.00",
+     "compare_at_issue": false
+    }
+   },
+   {
+    "id": "gid://shopify/Product/1002",
+    "handle": "serving-bowl",
+    "title": "Serving bowl",
+    "fields": {
+     "seo_title": "",
+     "seo_description": "",
+     "description_text_len": 96,
+     "image_count": 2,
+     "alt_missing": 2,
+     "category": "",
+     "vendor": "Juniper & Clay",
+     "product_type": "Bowl",
+     "barcode_pct": 0,
+     "price_min": "64.00",
+     "compare_at_issue": false
+    }
+   }
+  ],
+  "psi": [
+   {
+    "page": "home",
+    "url": "/",
+    "strategy": "mobile",
+    "runs": [
+     50,
+     55,
+     52
+    ],
+    "median": 52,
+    "spread": 5,
+    "accessibility": 88,
+    "lcp_ms_median": 4500,
+    "crux": {
+     "available": false
+    }
+   },
+   {
+    "page": "product",
+    "url": "/products/speckled-mug",
+    "strategy": "mobile",
+    "runs": [
+     44,
+     49,
+     47
+    ],
+    "median": 47,
+    "spread": 5,
+    "accessibility": 84,
+    "lcp_ms_median": 4800,
+    "crux": {
+     "available": false
+    }
+   },
+   {
+    "page": "product",
+    "url": "/products/speckled-mug",
+    "strategy": "desktop",
+    "runs": [
+     83,
+     87,
+     85
+    ],
+    "median": 85,
+    "spread": 4,
+    "accessibility": 86,
+    "lcp_ms_median": 1700,
+    "crux": {
+     "available": false
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "page": "home",
+    "viewport": "desktop",
+    "src": "",
+    "caption": "Home, 1440 px"
+   },
+   {
+    "page": "home",
+    "viewport": "mobile",
+    "src": "",
+    "caption": "Home, 390 px"
+   },
+   {
+    "page": "product",
+    "viewport": "desktop",
+    "src": "",
+    "caption": "Speckled mug, 1440 px"
+   },
+   {
+    "page": "product",
+    "viewport": "mobile",
+    "src": "",
+    "caption": "Speckled mug, 390 px"
+   }
+  ]
+ },
+ "after": {
+  "schema_version": 1,
+  "checklist_version": "2026-12",
+  "run": "after",
+  "store_label": "Juniper & Clay (sample)",
+  "surface": "B",
+  "taken_at": "2026-12-20T15:40:00Z",
+  "urls": {
+   "home": "/",
+   "product": "/products/speckled-mug",
+   "collection": "/collections/all"
+  },
+  "checks": [
+   {
+    "id": "TR1",
+    "group": "TR",
+    "title": "Custom domain with SSL",
+    "severity": "high",
+    "weight": 5,
+    "state": "bad",
+    "detail": "Store still uses its default myshopify address",
+    "evidence": "Q1 primaryDomain",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Domains"
+   },
+   {
+    "id": "TR2",
+    "group": "TR",
+    "title": "Contact email and a contact page",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Contact page created and linked in the footer",
+    "evidence": "Q1 contactEmail, Q5 pages, Q6 footer menu",
+    "fix_route": "draft",
+    "admin_path": "Online Store > Pages"
+   },
+   {
+    "id": "TR3",
+    "group": "TR",
+    "title": "Business email, not free webmail",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Contact email uses a free webmail address",
+    "evidence": "Q1 contactEmail",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Store details"
+   },
+   {
+    "id": "TR4",
+    "group": "TR",
+    "title": "Product reviews shown on product pages",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "No reviews widget yet; reviews come after first orders",
+    "evidence": "Theme grep, product page HTML",
+    "fix_route": "merchant",
+    "admin_path": "Shopify App Store (reviews app of your choice)"
+   },
+   {
+    "id": "TR5",
+    "group": "TR",
+    "title": "No fake urgency or fake social proof",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No timers, stock pop-ups or review widgets found",
+    "evidence": "Theme grep, home and product HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "TR6",
+    "group": "TR",
+    "title": "Social links, trust badges, announcement bar",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Instagram link added to the footer",
+    "evidence": "Theme settings",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "TR7",
+    "group": "TR",
+    "title": "Not the default unstyled look",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Theme uses a chosen font pairing",
+    "evidence": "config/settings_data.json, screenshot",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "TR8",
+    "group": "TR",
+    "title": "Own words and own photos",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "Both rewritten from the maker's notes, approved one by one",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "TR9",
+    "group": "TR",
+    "title": "Where orders ship from is stated",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Shipping policy and product pages say where orders ship from and how long they take",
+    "evidence": "Shipping policy, product pages",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "TR10",
+    "group": "TR",
+    "title": "About page",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "About page linked in the footer",
+    "evidence": "Q5 pages, Q6 menus",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Navigation"
+   },
+   {
+    "id": "TR11",
+    "group": "TR",
+    "title": "No unrealistic or health claims",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No health or results claims found",
+    "evidence": "Q2 descriptions, Q5 pages",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG1",
+    "group": "LG",
+    "title": "Refund and return policy",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Refund policy published after the merchant approved the draft",
+    "evidence": "/policies/refund-policy",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "LG2",
+    "group": "LG",
+    "title": "Privacy policy",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Present",
+    "evidence": "/policies/privacy-policy",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG3",
+    "group": "LG",
+    "title": "Terms of service",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Present",
+    "evidence": "/policies/terms-of-service",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "LG4",
+    "group": "LG",
+    "title": "Shipping policy with times and costs",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "Shipping policy lists costs and delivery times",
+    "evidence": "/policies/shipping-policy",
+    "fix_route": "draft",
+    "admin_path": "Settings > Policies"
+   },
+   {
+    "id": "LG5",
+    "group": "LG",
+    "title": "Policies linked in the footer",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "All 4 policies linked in the footer",
+    "evidence": "Q6 footer menu",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Navigation"
+   },
+   {
+    "id": "LG6",
+    "group": "LG",
+    "title": "Marketing consent at checkout decided",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Merchant chose: email consent on, SMS off",
+    "evidence": "Q1 marketingSmsConsentEnabledAtCheckout, merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Checkout"
+   },
+   {
+    "id": "PY1",
+    "group": "PY",
+    "title": "Store not password protected",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Home page loads without a password",
+    "evidence": "Public fetch of /",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PY2",
+    "group": "PY",
+    "title": "No outstanding setup steps",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "setupRequired is false, no alerts",
+    "evidence": "Q1 setupRequired, alerts",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PY3",
+    "group": "PY",
+    "title": "A payment provider is active",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Merchant confirmed a payment provider is active",
+    "evidence": "Merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Payments"
+   },
+   {
+    "id": "PY4",
+    "group": "PY",
+    "title": "Express checkout buttons on product and cart",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Express buttons on product pages and the cart",
+    "evidence": "Theme grep payment_button",
+    "fix_route": "auto after yes",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "SH1",
+    "group": "SH",
+    "title": "Ships to the countries the store sells to",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "Ships to 2 countries with rates",
+    "evidence": "Q1 shipsToCountries",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SH2",
+    "group": "SH",
+    "title": "Taxes reviewed",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Merchant confirmed tax settings were reviewed",
+    "evidence": "Q1 taxesIncluded, merchant",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Taxes and duties"
+   },
+   {
+    "id": "PD1",
+    "group": "PD",
+    "title": "No active variant priced at 0",
+    "severity": "blocker",
+    "weight": 8,
+    "state": "ok",
+    "detail": "No zero prices",
+    "evidence": "Q2 variants.price",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD2",
+    "group": "PD",
+    "title": "Description length",
+    "severity": "high",
+    "weight": 5,
+    "state": "warn",
+    "detail": "1 of 12 products has under 300 characters (merchant skipped it)",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD3",
+    "group": "PD",
+    "title": "Description has structure",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "All descriptions have a short list of facts",
+    "evidence": "Q2 descriptionHtml",
+    "fix_route": "draft",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD4",
+    "group": "PD",
+    "title": "Product type and standard category set",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Category set on 12 of 12 products",
+    "evidence": "Q2 category, productType",
+    "fix_route": "auto after yes",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD5",
+    "group": "PD",
+    "title": "Vendor or brand set",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Vendor set on all products",
+    "evidence": "Q2 vendor",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD6",
+    "group": "PD",
+    "title": "Barcodes (GTIN) on variants",
+    "severity": "medium",
+    "weight": 3,
+    "state": "na",
+    "detail": "Own-made products; no barcode needed",
+    "evidence": "Q2 barcodes, merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD7",
+    "group": "PD",
+    "title": "Variant options have real names",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Options named Size and Glaze",
+    "evidence": "Q2 options",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD8",
+    "group": "PD",
+    "title": "Variant links open the right variant",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "?variant= opens the right glaze",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD9",
+    "group": "PD",
+    "title": "No active product fully sold out with no restock path",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "Sold-out product set to draft until restocked",
+    "evidence": "Q2 tracksInventory, availableForSale",
+    "fix_route": "merchant",
+    "admin_path": "Products"
+   },
+   {
+    "id": "PD10",
+    "group": "PD",
+    "title": "Sold-out variants offer back-in-stock or preorder",
+    "severity": "medium",
+    "weight": 3,
+    "state": "na",
+    "detail": "Nothing active is sold out after the change",
+    "evidence": "Product page",
+    "fix_route": "merchant",
+    "admin_path": ""
+   },
+   {
+    "id": "PD11",
+    "group": "PD",
+    "title": "Honest compare-at prices",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "No compare-at prices used",
+    "evidence": "Q2 compareAtPrice",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "PD12",
+    "group": "PD",
+    "title": "Menus link only to live products and pages",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "No broken menu links",
+    "evidence": "Q6 menus",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "IM1",
+    "group": "IM",
+    "title": "Every active product has an image",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "12 of 12 products have images",
+    "evidence": "Q2 mediaCount",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "IM2",
+    "group": "IM",
+    "title": "Three or more images per product",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "4 of 12 products have fewer than 3 images",
+    "evidence": "Q2 mediaCount",
+    "fix_route": "merchant",
+    "admin_path": "Products > Media"
+   },
+   {
+    "id": "IM3",
+    "group": "IM",
+    "title": "Image alt text",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "40 of 40 images have alt text",
+    "evidence": "Q2 media.alt",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Media"
+   },
+   {
+    "id": "SE1",
+    "group": "SE",
+    "title": "SEO title per product",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "SEO title set on 12 of 12, all unique",
+    "evidence": "Q2 seo.title",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Search engine listing"
+   },
+   {
+    "id": "SE2",
+    "group": "SE",
+    "title": "Meta description per product",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Meta description set on 12 of 12",
+    "evidence": "Q2 seo.description",
+    "fix_route": "auto after yes",
+    "admin_path": "Products > Search engine listing"
+   },
+   {
+    "id": "SE3",
+    "group": "SE",
+    "title": "Home page meta description",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Home page meta description set",
+    "evidence": "Q1 description",
+    "fix_route": "Sidekick",
+    "admin_path": "Online Store > Preferences"
+   },
+   {
+    "id": "SE4",
+    "group": "SE",
+    "title": "Canonical tag",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Present on all 3 pages",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE5",
+    "group": "SE",
+    "title": "Exactly one H1 per page",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "Home page has 2 H1 headings",
+    "evidence": "Page HTML",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes > Customize"
+   },
+   {
+    "id": "SE6",
+    "group": "SE",
+    "title": "Not hidden from search engines",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "No noindex found",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE7",
+    "group": "SE",
+    "title": "sitemap.xml and robots.txt reachable",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Both return 200",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE8",
+    "group": "SE",
+    "title": "Page language set",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "html lang is set",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE9",
+    "group": "SE",
+    "title": "Product structured data",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Product JSON-LD with price and availability",
+    "evidence": "Product page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SE10",
+    "group": "SE",
+    "title": "Organization or WebSite structured data",
+    "severity": "low",
+    "weight": 1,
+    "state": "warn",
+    "detail": "No Organization data on the home page",
+    "evidence": "Home page HTML",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "AG1",
+    "group": "AG",
+    "title": "Basic catalog eligibility",
+    "severity": "high",
+    "weight": 5,
+    "state": "ok",
+    "detail": "Title, image, price and the 3 policies are present",
+    "evidence": "Derived from IM1, PD1, LG1 to LG3",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG2",
+    "group": "AG",
+    "title": "Sells direct to consumers",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Sells to consumers",
+    "evidence": "Merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG3",
+    "group": "AG",
+    "title": "Ships to the US (only if ChatGPT is a target)",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "Merchant does not target ChatGPT yet",
+    "evidence": "Merchant",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG4",
+    "group": "AG",
+    "title": "Agentic channel set up",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Agentic channel not added",
+    "evidence": "Q4 publications",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels > Agentic"
+   },
+   {
+    "id": "AG5",
+    "group": "AG",
+    "title": "No products rejected or needing action on a channel",
+    "severity": "medium",
+    "weight": 3,
+    "state": "unknown",
+    "detail": "Merchant has not checked channel status",
+    "evidence": "Merchant",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels"
+   },
+   {
+    "id": "AG6",
+    "group": "AG",
+    "title": "Products that cannot use direct checkout are known",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "No subscription-only or bundle products",
+    "evidence": "Q2 requiresSellingPlan",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "AG7",
+    "group": "AG",
+    "title": "llms.txt and agents.md",
+    "severity": "low",
+    "weight": 1,
+    "state": "na",
+    "detail": "Not served; nothing to do",
+    "evidence": "Public fetch",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC1",
+    "group": "MC",
+    "title": "Required product attributes present",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Required attributes present on 12 of 12",
+    "evidence": "Derived from Q2",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC2",
+    "group": "MC",
+    "title": "Conditional attributes",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Brand and variant grouping present; own-made goods",
+    "evidence": "Derived from Q2",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "MC3",
+    "group": "MC",
+    "title": "Google & YouTube channel connected",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Google & YouTube channel not installed",
+    "evidence": "Q4 publications",
+    "fix_route": "merchant",
+    "admin_path": "Sales channels"
+   },
+   {
+    "id": "CV1",
+    "group": "CV",
+    "title": "Basic shopping tools",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Search, cart, quantity, related products present",
+    "evidence": "Theme and page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "CV2",
+    "group": "CV",
+    "title": "Email signup and Shop follow",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Footer signup form present",
+    "evidence": "Page HTML",
+    "fix_route": "",
+    "admin_path": ""
+   },
+   {
+    "id": "SP1",
+    "group": "SP",
+    "title": "Mobile performance score",
+    "severity": "medium",
+    "weight": 3,
+    "state": "warn",
+    "detail": "Mobile median 55 (home, within noise), 60 (product)",
+    "evidence": "PageSpeed Insights, 3 runs",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "SP2",
+    "group": "SP",
+    "title": "Third-party scripts and app bloat",
+    "severity": "low",
+    "weight": 1,
+    "state": "ok",
+    "detail": "Merchant removed the 2 unused apps",
+    "evidence": "Home page HTML, app list",
+    "fix_route": "merchant",
+    "admin_path": "Settings > Apps"
+   },
+   {
+    "id": "AX1",
+    "group": "AX",
+    "title": "Accessibility basics",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Accessibility median 92 (product, mobile)",
+    "evidence": "PageSpeed Insights, 3 runs",
+    "fix_route": "theme edit",
+    "admin_path": "Online Store > Themes"
+   },
+   {
+    "id": "TK1",
+    "group": "TK",
+    "title": "Measurement in place",
+    "severity": "medium",
+    "weight": 3,
+    "state": "ok",
+    "detail": "Shopify Analytics on; no ads running yet",
+    "evidence": "Q4 publications, merchant",
+    "fix_route": "",
+    "admin_path": ""
+   }
+  ],
+  "scores": {
+   "overall": 92,
+   "grade": "A",
+   "blockers_open": 0,
+   "by_group": {
+    "TR": 83,
+    "LG": 100,
+    "PY": 100,
+    "SH": 100,
+    "PD": 93,
+    "IM": 86,
+    "SE": 94,
+    "AG": 83,
+    "MC": 83,
+    "CV": 100,
+    "SP": 63,
+    "AX": 100,
+    "TK": 100
+   }
+  },
+  "products": [
+   {
+    "id": "gid://shopify/Product/1001",
+    "handle": "speckled-mug",
+    "title": "Speckled mug",
+    "fields": {
+     "seo_title": "Speckled stoneware mug, 350 ml | Juniper & Clay",
+     "seo_description": "Hand-thrown stoneware mug with a speckled oat glaze. Holds 350 ml. Dishwasher safe.",
+     "description_text_len": 412,
+     "image_count": 4,
+     "alt_missing": 0,
+     "category": "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs",
+     "vendor": "Juniper & Clay",
+     "product_type": "Mug",
+     "barcode_pct": 0,
+     "price_min": "28.00",
+     "compare_at_issue": false
+    }
+   },
+   {
+    "id": "gid://shopify/Product/1002",
+    "handle": "serving-bowl",
+    "title": "Serving bowl",
+    "fields": {
+     "seo_title": "Large stoneware serving bowl | Juniper & Clay",
+     "seo_description": "Wide stoneware serving bowl, 26 cm across, in a sage glaze. Made by hand in our studio.",
+     "description_text_len": 365,
+     "image_count": 2,
+     "alt_missing": 0,
+     "category": "Home & Garden > Kitchen & Dining > Tableware > Serveware > Serving Bowls",
+     "vendor": "Juniper & Clay",
+     "product_type": "Bowl",
+     "barcode_pct": 0,
+     "price_min": "64.00",
+     "compare_at_issue": false
+    }
+   }
+  ],
+  "psi": [
+   {
+    "page": "home",
+    "url": "/",
+    "strategy": "mobile",
+    "runs": [
+     57,
+     53,
+     55
+    ],
+    "median": 55,
+    "spread": 4,
+    "accessibility": 90,
+    "lcp_ms_median": 4300,
+    "crux": {
+     "available": false
+    }
+   },
+   {
+    "page": "product",
+    "url": "/products/speckled-mug",
+    "strategy": "mobile",
+    "runs": [
+     58,
+     61,
+     60
+    ],
+    "median": 60,
+    "spread": 3,
+    "accessibility": 92,
+    "lcp_ms_median": 3900,
+    "crux": {
+     "available": false
+    }
+   },
+   {
+    "page": "product",
+    "url": "/products/speckled-mug",
+    "strategy": "desktop",
+    "runs": [
+     86,
+     88,
+     85
+    ],
+    "median": 86,
+    "spread": 3,
+    "accessibility": 93,
+    "lcp_ms_median": 1600,
+    "crux": {
+     "available": false
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "page": "home",
+    "viewport": "desktop",
+    "src": "",
+    "caption": "Home, 1440 px"
+   },
+   {
+    "page": "home",
+    "viewport": "mobile",
+    "src": "",
+    "caption": "Home, 390 px"
+   },
+   {
+    "page": "product",
+    "viewport": "desktop",
+    "src": "",
+    "caption": "Speckled mug, 1440 px"
+   },
+   {
+    "page": "product",
+    "viewport": "mobile",
+    "src": "",
+    "caption": "Speckled mug, 390 px"
+   }
+  ]
+ },
+ "top_fixes": [
+  {
+   "check_id": "LG1",
+   "title": "Add a refund policy",
+   "why": "Without one, cautious shoppers leave and AI shopping channels will not list the store. It is a blocker.",
+   "who": "You approve the draft, word by word"
+  },
+  {
+   "check_id": "TR9",
+   "title": "Say where orders ship from and how long they take",
+   "why": "Shoppers want to know delivery time and whether customs fees may apply before they pay.",
+   "who": "You give the facts, the agent writes one sentence for your approval"
+  },
+  {
+   "check_id": "IM3",
+   "title": "Add alt text to 31 product images",
+   "why": "Screen readers and image search depend on it. It is quick and safe to fix.",
+   "who": "Agent, after one yes for the batch"
+  }
+ ],
+ "changes": [
+  {
+   "product": "Store policies",
+   "field": "Refund policy",
+   "old": "",
+   "new": "You can return unused items within 30 days of delivery for a full refund. Email us first so we can send a return label. Return shipping is free within the US. Items made to order cannot be returned unless they arrive damaged: send us a photo within 7 days and we will replace or refund them.",
+   "source": "Draft from the merchant's answers, approved item by item (not legal advice)",
+   "check_id": "LG1"
+  },
+  {
+   "product": "Speckled mug",
+   "field": "Image alt text (1 of 4)",
+   "old": "",
+   "new": "Speckled mug in oat glaze, side view",
+   "source": "AI draft from product title and photo, approved in batch",
+   "check_id": "IM3"
+  },
+  {
+   "product": "Speckled mug",
+   "field": "SEO title",
+   "old": "",
+   "new": "Speckled stoneware mug, 350 ml | Juniper & Clay",
+   "source": "Built from product title, capacity and store name",
+   "check_id": "SE1"
+  },
+  {
+   "product": "Speckled mug",
+   "field": "Category",
+   "old": "",
+   "new": "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs",
+   "source": "Shopify standard product taxonomy",
+   "check_id": "PD4"
+  },
+  {
+   "product": "Serving bowl",
+   "field": "Description",
+   "old": "Beautiful bowl for your table. Perfect for any occasion. A great gift for family and friends who love quality home goods and want something special for their kitchen.",
+   "new": "A wide serving bowl for salads, pasta and fruit.\n\n- Stoneware, thrown by hand in our studio\n- 26 cm across, 9 cm deep\n- Sage glaze, food safe\n- Dishwasher safe; not for the oven\n\nEach bowl is made by hand, so the glaze varies a little from the photos.",
+   "source": "Rewritten from the maker's notes; every fact confirmed by the merchant",
+   "check_id": "TR8"
+  },
+  {
+   "product": "Footer menu",
+   "field": "Links",
+   "old": "Privacy policy, Terms of service",
+   "new": "Privacy policy, Terms of service, Refund policy, Shipping policy, About us, Contact",
+   "source": "Menu update approved by the merchant",
+   "check_id": "LG5"
+  }
+ ],
+ "still_needs_you": [
+  {
+   "check_id": "TR1",
+   "title": "Connect your own domain",
+   "why": "A myshopify address reads as not a real business to many shoppers.",
+   "where": "Settings > Domains",
+   "sidekick_prompt": ""
+  },
+  {
+   "check_id": "TR3",
+   "title": "Use an email address on your own domain",
+   "why": "A free webmail contact address is a common reason shoppers do not trust a new store.",
+   "where": "Your domain or email provider, then Settings > Store details",
+   "sidekick_prompt": ""
+  },
+  {
+   "check_id": "IM2",
+   "title": "Add photos to 4 products",
+   "why": "4 products have fewer than 3 photos. Show the product in use and at real size.",
+   "where": "Products > [product] > Media",
+   "sidekick_prompt": ""
+  },
+  {
+   "check_id": "PD2",
+   "title": "Finish one short description",
+   "why": "You skipped the Linen tea towel. It still has under 300 characters.",
+   "where": "Products > Linen tea towel",
+   "sidekick_prompt": "Rewrite the description of my product Linen tea towel using only the facts already on the product page. Add a short list with material, size and care. Do not add claims. Show me the change before saving."
+  },
+  {
+   "check_id": "MC3",
+   "title": "Add the Google & YouTube channel",
+   "why": "It lists products on Google for free once Merchant Center is linked.",
+   "where": "Sales channels (add the Google & YouTube channel)",
+   "sidekick_prompt": ""
+  },
+  {
+   "check_id": "AG5",
+   "title": "Check channel product status",
+   "why": "Only the channel page shows products that were rejected or need action.",
+   "where": "Sales channels > Google & YouTube, and Sales channels > Agentic",
+   "sidekick_prompt": ""
+  },
+  {
+   "check_id": "SE5",
+   "title": "Keep one main heading on the home page",
+   "why": "The home page has 2 H1 headings. Search engines expect one.",
+   "where": "Online Store > Themes > Customize > Home page",
+   "sidekick_prompt": "On my home page there are two H1 headings. Keep the first one as the H1 and change the second to an H2 without changing how it looks. Show me a preview before saving."
+  }
+ ],
+ "method": {
+  "notes": [
+   "Surface B (hosted connector) plus public fetch and PageSpeed Insights.",
+   "Same 2 pages, 2 screen widths and 3 PageSpeed runs per page and device in both runs.",
+   "Screenshots were not saved as files in this sample, so placeholders are shown."
+  ],
+  "hashes": {
+   "before": "not computed (sample data)",
+   "after": "not computed (sample data)"
+  }
+ }
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var WEIGHTS = { blocker: 8, high: 5, medium: 3, low: 1 };
+  var CREDIT = { ok: 1, warn: 0.5, bad: 0 };
+  var GROUPS = [
+    ["TR", "Trust and legitimacy"], ["LG", "Legal and policies"], ["PY", "Checkout and payments"],
+    ["SH", "Shipping and tax"], ["PD", "Product data"], ["IM", "Images"], ["SE", "SEO and structured data"],
+    ["MC", "Merchant Center"], ["AG", "Agent readiness"], ["CV", "Conversion"], ["SP", "Speed"],
+    ["AX", "Accessibility"], ["TK", "Tracking"]
+  ];
+  var GROUP_NAME = {};
+  GROUPS.forEach(function (g) { GROUP_NAME[g[0]] = g[1]; });
+  var STATES = ["ok", "warn", "bad", "na", "unknown"];
+  var STATE_LABEL = { ok: "OK", warn: "Needs work", bad: "Problem", na: "Not applicable", unknown: "Unknown" };
+  var app = document.getElementById("app");
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+  function append(node, child) {
+    if (child == null || child === false) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { append(node, c); }); return; }
+    node.appendChild(typeof child === "object" ? child : document.createTextNode(String(child)));
+  }
+  function h(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v == null || v === false) return;
+        if (k === "class") node.className = v;
+        else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? "" : String(v));
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(node, arguments[i]);
+    return node;
+  }
+  function fail(message) {
+    app.textContent = "";
+    append(app, h("p", { class: "error" }, message));
+  }
+
+  var data;
+  try { data = JSON.parse(document.getElementById("audit-data").textContent); }
+  catch (e) { fail("The audit data block is not valid JSON: " + e.message); return; }
+  if (!data || !data.before) { fail("No before snapshot found in the audit data block."); return; }
+
+  function weightOf(c) { return typeof c.weight === "number" ? c.weight : (WEIGHTS[c.severity] || 0); }
+  function score(checks) {
+    var n = 0, d = 0;
+    checks.forEach(function (c) {
+      if (has(CREDIT, c.state)) { var w = weightOf(c); n += w * CREDIT[c.state]; d += w; }
+    });
+    return d ? Math.round(100 * n / d) : null;
+  }
+  function gradeOf(s, open) {
+    if (s == null) return "n/a";
+    if (open > 0) return "D";
+    return s >= 90 ? "A" : s >= 75 ? "B" : s >= 60 ? "C" : "D";
+  }
+  function summarize(snap, label) {
+    if (!snap) return null;
+    var checks = snap.checks || [];
+    var overall = score(checks);
+    var open = checks.filter(function (c) { return c.severity === "blocker" && c.state === "bad"; });
+    var unconfirmed = checks.filter(function (c) { return c.severity === "blocker" && c.state === "unknown"; });
+    var byGroup = {}, counts = {}, map = {};
+    checks.forEach(function (c) { map[c.id] = c; });
+    GROUPS.forEach(function (g) {
+      var cs = checks.filter(function (c) { return c.group === g[0]; });
+      byGroup[g[0]] = score(cs);
+      var ct = { ok: 0, warn: 0, bad: 0, na: 0, unknown: 0, total: cs.length };
+      cs.forEach(function (c) { if (has(ct, c.state)) ct[c.state]++; });
+      counts[g[0]] = ct;
+    });
+    var notes = [];
+    var stored = snap.scores || {};
+    if (typeof stored.overall === "number" && stored.overall !== overall) {
+      notes.push(label + ": the stored score (" + stored.overall + ") does not match the score recomputed from the checks (" + overall + "). This report shows the recomputed score.");
+    }
+    if (typeof stored.blockers_open === "number" && stored.blockers_open !== open.length) {
+      notes.push(label + ": the stored open-blocker count (" + stored.blockers_open + ") does not match the checks (" + open.length + ").");
+    }
+    return { snap: snap, checks: checks, overall: overall, grade: gradeOf(overall, open.length), open: open, unconfirmed: unconfirmed, byGroup: byGroup, counts: counts, map: map, notes: notes };
+  }
+
+  var B = summarize(data.before, "Before");
+  var A = summarize(data.after || null, "After");
+  var L = A || B;
+  var storeLabel = data.store_label || B.snap.store_label || "Store";
+
+  if (data.sample) {
+    document.getElementById("sample-banner").hidden = false;
+    document.title = "SAMPLE: " + document.title;
+  }
+  document.title = document.title + ": " + storeLabel;
+
+  function pill(state) {
+    var s = STATES.indexOf(state) >= 0 ? state : "unknown";
+    return h("span", { class: "pill s-" + s }, STATE_LABEL[s]);
+  }
+  function fmtDate(iso) {
+    if (!iso) return "unknown date";
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? String(iso) : d.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  }
+  function section(title, id) {
+    var node = h("section", { class: "card", id: id }, h("h2", null, title));
+    for (var i = 2; i < arguments.length; i++) append(node, arguments[i]);
+    return node;
+  }
+  function tableWrap(table) { return h("div", { class: "table-wrap" }, table); }
+
+  function ring(value, label, grade, blocked) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("class", "ring");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label + " score: " + (value == null ? "no score" : value + " out of 100"));
+    var circ = 2 * Math.PI * 42;
+    var bg = document.createElementNS(ns, "circle");
+    [["cx", 50], ["cy", 50], ["r", 42], ["class", "ring-bg"]].forEach(function (a) { bg.setAttribute(a[0], a[1]); });
+    var fg = document.createElementNS(ns, "circle");
+    [["cx", 50], ["cy", 50], ["r", 42], ["class", "ring-fg g" + grade], ["transform", "rotate(-90 50 50)"],
+     ["stroke-dasharray", ((value || 0) / 100 * circ).toFixed(1) + " " + circ.toFixed(1)]].forEach(function (a) { fg.setAttribute(a[0], a[1]); });
+    var t = document.createElementNS(ns, "text");
+    [["x", 50], ["y", 59], ["text-anchor", "middle"], ["class", "ring-num"]].forEach(function (a) { t.setAttribute(a[0], a[1]); });
+    t.textContent = value == null ? "n/a" : String(value);
+    svg.appendChild(bg); svg.appendChild(fg); svg.appendChild(t);
+    return h("div", { class: "ring-wrap" }, svg,
+      h("div", { class: "ring-label" }, label),
+      h("div", { class: "grade" + (blocked ? " blocked" : "") }, "Grade " + grade + (blocked ? " (Blocked)" : "")));
+  }
+
+  function renderHeader() {
+    var rings = h("div", { class: "rings" }, ring(B.overall, "Before", B.grade, B.open.length > 0));
+    if (A) {
+      var delta = (A.overall != null && B.overall != null) ? A.overall - B.overall : null;
+      append(rings, h("div", { class: "arrow", "aria-hidden": "true" }, "\u2192"));
+      append(rings, ring(A.overall, "After", A.grade, A.open.length > 0));
+      if (delta != null) append(rings, h("div", { class: "delta " + (delta > 0 ? "up" : delta < 0 ? "down" : "") }, (delta > 0 ? "+" : "") + delta + " points"));
+    }
+    var meta = h("div", null,
+      h("h1", null, (A ? "Store audit, before and after: " : "Store audit: ") + storeLabel),
+      h("p", { class: "muted" },
+        "Before run: " + fmtDate(B.snap.taken_at) + (A ? ". After run: " + fmtDate(A.snap.taken_at) : "") +
+        ". Checklist version " + (B.snap.checklist_version || "unknown") + ". Surface " + (B.snap.surface || "unknown") + "."),
+      h("p", null, h("span", { class: "heuristic" }, "Heuristic score, not a Shopify metric")),
+      L.open.length ? h("p", { class: "note" }, L.open.length + " blocker" + (L.open.length > 1 ? "s" : "") + " still open. The grade stays at D until " + (L.open.length > 1 ? "they are" : "it is") + " fixed.") : null,
+      L.unconfirmed.length ? h("p", { class: "note" }, L.unconfirmed.length + " blocker check" + (L.unconfirmed.length > 1 ? "s are" : " is") + " not confirmed yet (" + L.unconfirmed.map(function (c) { return c.id; }).join(", ") + "). They are left out of the score, so the grade is provisional until the merchant confirms them.") : null);
+    var notes = B.notes.concat(A ? A.notes : []).map(function (n) { return h("p", { class: "note" }, n); });
+    return h("header", { class: "card" }, h("div", { class: "header-grid" }, rings, meta), notes);
+  }
+
+  function renderBlockers() {
+    var ids = [], titles = {};
+    [B, A].forEach(function (S) {
+      if (!S) return;
+      S.checks.forEach(function (c) { if (c.severity === "blocker" && ids.indexOf(c.id) < 0) { ids.push(c.id); titles[c.id] = c.title; } });
+    });
+    var rows = ids.filter(function (id) {
+      var b = B.map[id], a = A ? A.map[id] : null;
+      var L2 = a || b;
+      return (b && b.state === "bad") || (a && a.state === "bad") || (L2 && L2.state === "unknown");
+    });
+    if (!rows.length) return section("Blockers", "blockers", h("p", null, A ? "No blockers found in either run." : "No blockers found."));
+    var closed = A ? rows.filter(function (id) { var b = B.map[id]; return b && b.state === "bad" && A.map[id] && A.map[id].state !== "bad" && A.map[id].state !== "unknown"; }).length : 0;
+    var badRows = rows.filter(function (id) { var b = B.map[id], a = A ? A.map[id] : null; return (b && b.state === "bad") || (a && a.state === "bad"); }).length;
+    var head = h("tr", null, h("th", null, "Check"), h("th", null, "Before"), A ? h("th", null, "After") : null, h("th", null, "What was found"));
+    var body = rows.map(function (id) {
+      var b = B.map[id], a = A ? A.map[id] : null, c = a || b;
+      return h("tr", null,
+        h("td", null, h("strong", null, id), " ", titles[id]),
+        h("td", null, b ? pill(b.state) : "-"),
+        A ? h("td", null, a ? pill(a.state) : "-") : null,
+        h("td", null, c.detail || ""));
+    });
+    return section("Blockers", "blockers",
+      h("p", null, "A blocker means the store cannot take or keep orders safely until it is fixed." + (A && badRows ? " " + closed + " closed since the first run, " + (badRows - closed) + " still open." : "") + (rows.length > badRows ? " Rows marked Unknown could not be read and need the merchant to confirm them." : "")),
+      tableWrap(h("table", null, h("thead", null, head), h("tbody", null, body))));
+  }
+
+  function renderTopFixes() {
+    var fixes = data.top_fixes || [];
+    if (!fixes.length) return null;
+    return section("Top " + Math.min(fixes.length, 3) + " fixes", "top-fixes",
+      h("ol", { class: "fixes" }, fixes.slice(0, 3).map(function (f) {
+        var a = A && A.map[f.check_id];
+        return h("li", null,
+          h("strong", null, f.title || f.check_id), " ", h("span", { class: "muted small" }, "(" + f.check_id + ")"), " ", a ? pill(a.state) : null,
+          f.why ? h("p", null, f.why) : null,
+          f.who ? h("p", { class: "small muted" }, "Who: " + f.who) : null);
+      })));
+  }
+
+  function renderGroups() {
+    var cards = GROUPS.filter(function (g) { return L.counts[g[0]].total || B.counts[g[0]].total; }).map(function (g) {
+      var k = g[0], ct = L.counts[k];
+      var now = L.byGroup[k], was = B.byGroup[k];
+      return h("div", { class: "group" },
+        h("h3", null, g[1]),
+        h("div", { class: "big" }, now == null ? "n/a" : now),
+        A ? h("div", { class: "small muted" }, "Before: " + (was == null ? "n/a" : was)) : null,
+        h("div", { class: "small" }, ct.ok + " OK, " + ct.warn + " need work, " + ct.bad + " problem" + (ct.bad === 1 ? "" : "s")),
+        (ct.na + ct.unknown) ? h("div", { class: "small muted" }, (ct.na + ct.unknown) + " not scored (not applicable or unknown)") : null);
+    });
+    return section("By area", "groups", h("p", { class: "small muted" }, "Area scores use the same heuristic formula as the overall score."), h("div", { class: "groups" }, cards));
+  }
+
+  function renderChecks() {
+    var ids = [];
+    [B, A].forEach(function (S) { if (S) S.checks.forEach(function (c) { if (ids.indexOf(c.id) < 0) ids.push(c.id); }); });
+    var fGroup = h("select", { "aria-label": "Filter by area" }, h("option", { value: "" }, "All areas"),
+      GROUPS.map(function (g) { return h("option", { value: g[0] }, g[1]); }));
+    var fState = h("select", { "aria-label": "Filter by status" }, h("option", { value: "" }, "All statuses"),
+      STATES.map(function (s) { return h("option", { value: s }, STATE_LABEL[s]); }));
+    var fChanged = h("input", { type: "checkbox", disabled: !A });
+    var fText = h("input", { type: "search", placeholder: "Search checks", "aria-label": "Search checks" });
+    var count = h("span", { class: "small muted" });
+    var tbody = h("tbody");
+    function changed(id) {
+      if (!A) return false;
+      var b = B.map[id], a = A.map[id];
+      return !b || !a || b.state !== a.state || (b.detail || "") !== (a.detail || "");
+    }
+    function draw() {
+      tbody.textContent = "";
+      var q = fText.value.trim().toLowerCase(), shown = 0;
+      ids.forEach(function (id) {
+        var b = B.map[id], a = A ? A.map[id] : null, c = a || b;
+        if (fGroup.value && c.group !== fGroup.value) return;
+        if (fState.value && c.state !== fState.value) return;
+        if (fChanged.checked && !changed(id)) return;
+        if (q) {
+          var hay = [id, c.title, c.detail, c.evidence, c.fix_route, c.admin_path, b && b.detail].join(" ").toLowerCase();
+          if (hay.indexOf(q) < 0) return;
+        }
+        shown++;
+        var finding = [h("div", null, c.detail || "")];
+        if (a && b && (b.detail || "") !== (a.detail || "") && b.detail) finding.push(h("div", { class: "small muted" }, "Before: " + b.detail));
+        tbody.appendChild(h("tr", null,
+          h("td", null, h("strong", null, id)),
+          h("td", null, c.title || "", h("div", { class: "small muted" }, GROUP_NAME[c.group] || c.group || "")),
+          h("td", null, h("span", { class: "sev " + (c.severity || "") }, c.severity || "")),
+          h("td", null, b ? pill(b.state) : "-"),
+          A ? h("td", null, a ? pill(a.state) : "-") : null,
+          h("td", null, finding),
+          h("td", { class: "small" }, c.evidence || ""),
+          h("td", { class: "small" }, c.fix_route || "", c.admin_path ? h("div", { class: "muted" }, c.admin_path) : null)));
+      });
+      count.textContent = shown + " of " + ids.length + " checks shown";
+    }
+    [fGroup, fState, fChanged].forEach(function (n) { n.addEventListener("change", draw); });
+    fText.addEventListener("input", draw);
+    window.addEventListener("beforeprint", function () {
+      fGroup.value = ""; fState.value = ""; fChanged.checked = false; fText.value = ""; draw();
+    });
+    draw();
+    var head = h("tr", null, h("th", null, "ID"), h("th", null, "Check"), h("th", null, "Severity"), h("th", null, "Before"),
+      A ? h("th", null, "After") : null, h("th", null, "Finding"), h("th", null, "Evidence"), h("th", null, "Fix route"));
+    return section("All checks", "checks",
+      h("div", { class: "controls" }, fGroup, fState, h("label", null, fChanged, "Changed only"), fText, count),
+      tableWrap(h("table", null, h("thead", null, head), tbody)));
+  }
+
+  function textOrEmpty(v) { return (v == null || v === "") ? null : String(v); }
+  function renderChanges() {
+    var changes = data.changes || [];
+    if (!changes.length) return section("What changed", "changes", h("p", { class: "muted" }, A ? "No field changes were recorded." : "No changes yet: this is the first run."));
+    var rows = changes.map(function (c) {
+      var oldV = textOrEmpty(c.old), newV = textOrEmpty(c.new);
+      var long = (oldV || "").length > 140 || (newV || "").length > 140;
+      var oldNode = oldV ? h(long ? "div" : "del", long ? { class: "longtext" } : null, long ? h("del", null, oldV) : oldV) : h("em", { class: "muted" }, "(empty)");
+      var newNode = newV ? h(long ? "div" : "ins", long ? { class: "longtext" } : null, long ? h("ins", null, newV) : newV) : h("em", { class: "muted" }, "(empty)");
+      var change = long
+        ? h("details", null, h("summary", null, "Show full old and new text"), h("div", { class: "small muted" }, "Old"), oldNode, h("div", { class: "small muted" }, "New"), newNode)
+        : h("div", null, oldNode, " \u2192 ", newNode);
+      return h("tr", null,
+        h("td", null, c.product || ""),
+        h("td", null, c.field || ""),
+        h("td", null, change),
+        h("td", { class: "small" }, c.source || ""),
+        h("td", null, c.check_id || ""));
+    });
+    return section("What changed", "changes",
+      h("p", { class: "small muted" }, "Old values are struck through, new values are highlighted. Every change was approved by the merchant before it was made. Policy text is not legal advice."),
+      tableWrap(h("table", null, h("thead", null, h("tr", null, h("th", null, "Product or page"), h("th", null, "Field"), h("th", null, "Change"), h("th", null, "Source"), h("th", null, "Check"))), h("tbody", null, rows))));
+  }
+
+  function safeSrc(src) {
+    if (!src) return null;
+    if (/^data:image\//i.test(src)) return src;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.indexOf("//") === 0) return null;
+    return src;
+  }
+  function shot(s, label) {
+    if (!s) return h("figure", null, h("div", { class: "placeholder" }, "No " + label.toLowerCase() + " screenshot"), h("figcaption", null, label));
+    var src = safeSrc(s.src);
+    var media = src
+      ? h("img", { src: src, alt: label + " screenshot: " + (s.caption || s.page + ", " + s.viewport), loading: "lazy" })
+      : h("div", { class: "placeholder" }, s.src ? "Screenshot not loaded: this report only shows local files so it works offline." : "Screenshot not saved for this run.");
+    return h("figure", null, media, h("figcaption", null, label + ": " + (s.caption || s.page + ", " + s.viewport)));
+  }
+  function renderShots() {
+    var keys = [], find = function (snap, k) {
+      return (snap && snap.screenshots || []).filter(function (s) { return s.page + "|" + s.viewport === k; })[0] || null;
+    };
+    [B, A].forEach(function (S) { if (S) (S.snap.screenshots || []).forEach(function (s) { var k = s.page + "|" + s.viewport; if (keys.indexOf(k) < 0) keys.push(k); }); });
+    if (!keys.length) return null;
+    return section("Screenshots", "screenshots",
+      h("p", { class: "small muted" }, "Same pages and screen widths in both runs."),
+      keys.map(function (k) {
+        var parts = k.split("|");
+        return h("div", null, h("h3", null, parts[0] + ", " + parts[1]),
+          h("div", { class: "shots" }, shot(find(B.snap, k), "Before"), A ? shot(find(A.snap, k), "After") : null));
+      }));
+  }
+
+  function renderSpeed() {
+    var keys = [];
+    [B, A].forEach(function (S) { if (S) (S.snap.psi || []).forEach(function (p) { var k = p.page + "|" + p.strategy; if (keys.indexOf(k) < 0) keys.push(k); }); });
+    if (!keys.length) return null;
+    var find = function (S, k) { return S ? ((S.snap.psi || []).filter(function (p) { return p.page + "|" + p.strategy === k; })[0] || null) : null; };
+    var runs = function (p) { return p ? (p.runs || []).join(", ") + " (median " + p.median + ", spread " + (p.spread != null ? p.spread : "?") + ")" : "-"; };
+    var rows = keys.map(function (k) {
+      var b = find(B, k), a = find(A, k), parts = k.split("|"), verdict = "-", change = "-";
+      if (a && b && typeof a.median === "number" && typeof b.median === "number") {
+        var d = a.median - b.median, noise = Math.max(b.spread || 0, a.spread || 0);
+        change = (d > 0 ? "+" : "") + d;
+        verdict = Math.abs(d) <= noise ? "within noise" : d > 0 ? "faster in lab tests" : "slower in lab tests";
+      }
+      var p = a || b;
+      var field = p && p.crux && p.crux.available ? "28-day field data, will not move yet" : "No field data yet (not enough real visits)";
+      return h("tr", null,
+        h("td", null, parts[0]), h("td", null, parts[1]),
+        h("td", null, runs(b)), A ? h("td", null, runs(a)) : null,
+        A ? h("td", null, change) : null, A ? h("td", null, verdict) : null,
+        h("td", null, (b && b.accessibility != null ? b.accessibility : "-") + (A ? " \u2192 " + (a && a.accessibility != null ? a.accessibility : "-") : "")),
+        h("td", null, (b && b.lcp_ms_median != null ? (b.lcp_ms_median / 1000).toFixed(1) + " s" : "-") + (A ? " \u2192 " + (a && a.lcp_ms_median != null ? (a.lcp_ms_median / 1000).toFixed(1) + " s" : "-") : "")),
+        h("td", { class: "small" }, field));
+    });
+    var head = h("tr", null, h("th", null, "Page"), h("th", null, "Device"), h("th", null, "Before: performance runs"),
+      A ? h("th", null, "After: performance runs") : null, A ? h("th", null, "Change") : null, A ? h("th", null, "Verdict") : null,
+      h("th", null, "Accessibility"), h("th", null, "Largest paint (median)"), h("th", null, "Field data"));
+    return section("Speed (PageSpeed Insights lab tests)", "speed",
+      h("p", { class: "small muted" }, "Each number is a PageSpeed Insights lab score out of 100. A change smaller than the run-to-run spread is marked \"within noise\". Lab scores are not real-visitor data and do not predict sales."),
+      tableWrap(h("table", null, h("thead", null, head), h("tbody", null, rows))));
+  }
+
+  function copyButton(text) {
+    var btn = h("button", { class: "copy", type: "button" }, "Copy prompt");
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy prompt"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(btn.previousSibling); });
+      } else { selectText(btn.previousSibling); }
+    });
+    return btn;
+  }
+  function selectText(node) {
+    if (!node) return;
+    var range = document.createRange(); range.selectNodeContents(node);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
+  function renderNeeds() {
+    var items = data.still_needs_you || [];
+    if (!items.length) return section("Still needs you", "needs", h("p", { class: "muted" }, "Nothing left that only you can do."));
+    return section("Still needs you", "needs",
+      h("p", { class: "small muted" }, "These need you in the Shopify admin (or a prompt you paste into Sidekick). Admin labels can move: if a path does not match, search the admin."),
+      h("div", { class: "needs" }, items.map(function (n) {
+        var st = L.map[n.check_id];
+        return h("div", { class: "need" },
+          h("h3", null, (n.title || n.check_id), " ", h("span", { class: "muted small" }, "(" + n.check_id + ")"), " ", st ? pill(st.state) : null),
+          n.why ? h("p", null, n.why) : null,
+          n.where ? h("p", { class: "small" }, h("strong", null, "Where: "), n.where) : null,
+          n.sidekick_prompt ? [h("div", { class: "small muted" }, "Paste into Sidekick:"), h("pre", { class: "prompt" }, n.sidekick_prompt), copyButton(n.sidekick_prompt)] : null);
+      })));
+  }
+
+  function renderMethod() {
+    var m = data.method || {};
+    var unscored = L.checks.filter(function (c) { return c.state === "na" || c.state === "unknown"; });
+    var std = [
+      "The score is a heuristic score, not a Shopify metric. Weights: blocker 8, high 5, medium 3, low 1. Credit: OK 1, needs work 0.5, problem 0. Score = 100 x (sum of weight x credit) / (sum of weights of scored checks).",
+      "Grades: A 90 and up, B 75 to 89, C 60 to 74, D under 60. Any open blocker caps the grade at D.",
+      "Checks marked not applicable or unknown are left out of the score. Unknown means it could not be read; it is not a pass.",
+      "Before and after runs use the same checklist, pages, screen widths and number of speed runs.",
+      "This report shows what changed in the store. It does not predict or promise sales, conversion or revenue.",
+      "Policy text is not legal advice. Check it with a qualified advisor in your country."
+    ];
+    return section("Method and limits", "method",
+      h("ul", null, std.concat(m.notes || []).map(function (t) { return h("li", null, t); })),
+      unscored.length ? h("p", { class: "small" }, h("strong", null, "Not scored in the latest run: "),
+        unscored.map(function (c) { return c.id + " (" + STATE_LABEL[c.state].toLowerCase() + ")"; }).join(", ")) : null);
+  }
+
+  function renderFooter() {
+    var hashes = (data.method && data.method.hashes) || {};
+    return h("footer", null,
+      "Generated " + fmtDate(data.generated_at) + ". ",
+      "before.json: " + (hashes.before || "not computed") + ". ",
+      A ? "after.json: " + (hashes.after || "not computed") + ". " : "",
+      "Made with the Seller Starter store-audit skill.");
+  }
+
+  app.textContent = "";
+  append(app, [renderHeader(), renderBlockers(), renderTopFixes(), renderGroups(), renderChecks(), renderChanges(),
+    renderShots(), renderSpeed(), renderNeeds(), renderMethod(), renderFooter()]);
+  window.addEventListener("beforeprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+  });
+})();
+</script>
+</body>
+</html>

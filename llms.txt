@@ -1,0 +1,20 @@
+# Seller Starter
+
+> Open, instruction-only agent skills that help new Shopify merchants get their first sales: store audit, funnel diagnosis, offers, lifecycle emails, first-sales launch, redesign and a weekly review. Shopify's own free tools come first, and every write, spend, send or publish needs the merchant's explicit yes. Made by Partnerz, which also makes Notify Me.
+
+Start here: fetch the router skill and follow it alongside the merchant's connected Shopify tools. Shopify's own instructions (https://www.shopify.com/SKILL.md) take precedence.
+
+## Skills
+
+- [seller-starter](https://notify-me.io/seller-starter/skills/seller-starter/SKILL.md): Growth companion for new Shopify merchants who have a store (or are about to) and ask "now what?".
+- [first-sales-launch](https://notify-me.io/seller-starter/skills/first-sales-launch/SKILL.md): Plan and launch the first sales for a Shopify store, safely and in cost order.
+- [lifecycle-flows](https://notify-me.io/seller-starter/skills/lifecycle-flows/SKILL.md): Plan and set up automated customer emails and texts for a Shopify store, starting with the free Shopify Messaging and Shopify Flow stack.
+- [offers-and-discounts](https://notify-me.io/seller-starter/skills/offers-and-discounts/SKILL.md): Plan, check and create discounts and offers for a Shopify store without giving away the margin.
+- [sales-funnel-doctor](https://notify-me.io/seller-starter/skills/sales-funnel-doctor/SKILL.md): Find where a Shopify store loses shoppers between visit, add to cart, checkout and purchase, then pick ONE next fix and the number to watch.
+- [store-audit](https://notify-me.io/seller-starter/skills/store-audit/SKILL.md): Audit a Shopify store for launch readiness and trust, fix what is safe after the merchant says yes, and prove it with a before/after HTML report.
+- [store-redesign](https://notify-me.io/seller-starter/skills/store-redesign/SKILL.md): Turn the shops a merchant admires into an original, legally clean look for their own Shopify store.
+- [weekly-growth-review](https://notify-me.io/seller-starter/skills/weekly-growth-review/SKILL.md): Weekly growth review for a Shopify store in plain language.
+
+## Discovery
+
+- [Agent skills index](https://notify-me.io/seller-starter/.well-known/agent-skills/index.json): machine-readable list with SHA-256 digests

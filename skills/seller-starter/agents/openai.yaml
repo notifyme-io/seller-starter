@@ -1,0 +1,6 @@
+interface:
+  display_name: "Seller Starter"
+  short_description: "Growth companion for new Shopify stores: what to fix first and how to get first sales, with your approval at every step"
+  default_prompt: "My Shopify store is set up. Help me work out what to do next to get my first sales."
+policy:
+  allow_implicit_invocation: true

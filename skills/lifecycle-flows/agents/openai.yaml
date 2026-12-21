@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lifecycle Flows"
+  short_description: "Plan and set up welcome, abandoned cart, post-purchase and win-back emails for a Shopify store, with consent checks and nothing turned on without your yes."
+  default_prompt: "Help me set up my store's automated emails. Check what I already have, recommend the starter flows for my stage, write them from my real products, and build them as drafts. Keep SMS off for now."
+policy:
+  allow_implicit_invocation: true

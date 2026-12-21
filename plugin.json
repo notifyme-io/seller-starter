@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "seller-starter",
+  "displayName": "Seller Starter",
+  "version": "0.1.0",
+  "description": "Growth companion skills for new Shopify merchants: store audit, funnel diagnosis, offers, lifecycle emails, first-sales launch, redesign and a weekly review. Shopify's free tools first; every write, spend, send or publish needs the merchant's yes. Instruction-only, no telemetry.",
+  "author": {
+    "name": "Partnerz"
+  },
+  "homepage": "https://notify-me.io/seller-starter",
+  "repository": "https://github.com/notifyme-io/seller-starter",
+  "license": "MIT",
+  "keywords": ["shopify", "ecommerce", "first-sale", "store-audit", "discounts", "email-marketing", "agent-skills"]
+}

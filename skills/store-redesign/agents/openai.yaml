@@ -1,0 +1,6 @@
+interface:
+  display_name: "Store Redesign"
+  short_description: "Redesign a Shopify store from 2-3 shops you like: take the feel, not the property, write an approved DESIGN.md, and map it to your theme settings."
+  default_prompt: "Help me redesign my Shopify store based on 2-3 shops I like, without copying them."
+policy:
+  allow_implicit_invocation: true

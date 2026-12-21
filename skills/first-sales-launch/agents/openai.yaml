@@ -1,0 +1,6 @@
+interface:
+  display_name: "First Sales Launch"
+  short_description: "A safe 30-day plan to get a Shopify store's first customers: readiness gate, free channels first, capped paid tests, drafts only."
+  default_prompt: "Help me get my first sales. Check if my store is ready, start with free channels, and only suggest ads with a budget cap I set."
+policy:
+  allow_implicit_invocation: true

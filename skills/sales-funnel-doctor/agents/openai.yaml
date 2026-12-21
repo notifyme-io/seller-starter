@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sales Funnel Doctor"
+  short_description: "Find where a Shopify store loses shoppers between visit, cart, checkout and purchase, screen out bad traffic, and get one next fix with the number to watch."
+  default_prompt: "I get visitors but no sales. Look at my last 30 days, show me where shoppers drop out, and tell me the one thing to fix first."
+policy:
+  allow_implicit_invocation: true

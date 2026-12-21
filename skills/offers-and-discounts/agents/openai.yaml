@@ -1,0 +1,6 @@
+interface:
+  display_name: "Offers and Discounts"
+  short_description: "Pick the right discount for a Shopify store's goal, check it still makes money, set an end date and stacking rules, and create it only after your yes."
+  default_prompt: "Help me plan an offer for my store. Ask what it is for, check how big a discount my margins allow, suggest one offer with an end date, show me the exact summary, and create it only after I say yes. Also check my existing discounts for ones with no end date or that stack too much."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Store Audit"
+  short_description: "Check a Shopify store for launch blockers, trust gaps, product data, SEO and AI-channel readiness, fix what you approve, and get a before/after report."
+  default_prompt: "Audit my store. Tell me the blockers and the top 3 things to fix first, then fix what I approve and show me the before and after."
+policy:
+  allow_implicit_invocation: true

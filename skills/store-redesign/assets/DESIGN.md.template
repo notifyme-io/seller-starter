@@ -1,0 +1,129 @@
+# DESIGN.md: <fill: store name>
+
+<!--
+How to use this template:
+- Replace every <fill: ...> with real values for the chosen direction. Delete rows that do not apply.
+- If the theme already ships its own DESIGN.md (for example Base, with "design-tokens:generated" markers
+  and a "Brand direction" section), do not replace it. Merge these sections into its authored parts,
+  leave the generated block between its markers alone, and keep the theme's protected sections intact.
+- Keep values real: hex colors, Shopify font library handles, numbers in px or ratios.
+- Never paste a reference shop's logo, photos, text, icons, code or font files here.
+-->
+
+## Brand overview
+
+<fill: 2-4 sentences. What the store sells, who buys it, the price level, and how the merchant wants shoppers to feel.>
+
+## Design thesis
+
+<fill: one sentence that every decision below follows, e.g. "Calm, editorial and tactile: lots of space, warm neutrals and one confident accent.">
+
+## Colors
+
+| Name | Hex | Token | Role | Contrast pair and result |
+|---|---|---|---|---|
+| <fill: e.g. Paper> | <fill: #FFFFFF> | <fill: surface> | <fill: page background> | <fill: with Ink: 17.9:1, passes AA text> |
+| <fill: e.g. Ink> | <fill: #171717> | <fill: on_surface> | <fill: body text and headings> | <fill: with Paper: same as above> |
+| <fill: e.g. Mist> | <fill: #F5F5F5> | <fill: surface_2> | <fill: alternate section background> | <fill: with Ink: ratio, result> |
+| <fill: e.g. Moss> | <fill: hex> | <fill: accent> | <fill: links, highlights, sale badges> | <fill: with Paper: ratio, result> |
+| <fill: e.g. Button> | <fill: hex> | <fill: interactive> | <fill: primary button fill> | <fill: label color on it: ratio, result> |
+
+Contrast targets (WCAG 2.2): body text 4.5:1 or more, large text (24px, or 18.66px bold) and UI parts 3:1 or more. Formula and examples: `references/extraction.md` section 6.
+
+## Typography
+
+| Role | Family | Library handle | Weights | Sizes and ratio | Line height | Letter spacing | Case | Fallback (same classification) |
+|---|---|---|---|---|---|---|---|---|
+| Headings | <fill: family> | <fill: e.g. inter_n4> | <fill: e.g. 400, 600> | <fill: e.g. H1 48 / H2 38 / H3 30, ratio 1.25> | <fill: e.g. 1.1> | <fill: e.g. -0.01em> | <fill: none / uppercase> | <fill: family> |
+| Body | <fill: family> | <fill: handle> | <fill: weights> | <fill: e.g. 16px base> | <fill: e.g. 1.6> | <fill: 0> | <fill: none> | <fill: family> |
+| Accent or subheading | <fill: family or "none"> | <fill: handle> | <fill: weights> | <fill: sizes> | <fill: value> | <fill: value> | <fill: case> | <fill: family> |
+
+Handle status: <fill: which handles are confirmed in the Shopify font library and which still need checking.>
+
+## Spacing and composition
+
+- Base unit: <fill: e.g. 8px>
+- Section padding: <fill: e.g. 64px desktop, 40px mobile>
+- Max content width: <fill: e.g. 1200px, or theme option "normal">
+- Corner radius: <fill: buttons / cards / inputs, e.g. 4px / 8px / 4px, or sharp / rounded / pill>
+- Borders: <fill: e.g. 1px, Ink at 12% opacity, cards only>
+- Shadows: <fill: e.g. none, or one soft shadow on hover>
+- Density: <fill: airy / balanced / compact>
+
+## Components
+
+- Primary button: <fill: fill color, label color, radius, padding, hover state>
+- Secondary button: <fill: outline or text style, colors, hover state>
+- Product card: <fill: image ratio, text alignment, price style, hover effect, badge position>
+- Collection card: <fill: image ratio, title placement, overlay or not>
+- Header: <fill: logo position, menu style, sticky or not, background>
+- Footer: <fill: columns, background, newsletter block or not>
+- Inputs: <fill: border, radius, focus state>
+- Badges: <fill: sale and sold-out colors, shape, text case>
+
+## Imagery
+
+<fill: photo style (studio, lifestyle, flat lay), lighting, background, crop ratio, people or no people, illustration use. All images must be the merchant's own or properly licensed.>
+
+## Voice
+
+<fill: 3-5 words that describe the tone, plus one short example line written fresh for this store. Never reuse a reference shop's sentences.>
+
+## Dos and Don'ts
+
+Do:
+- <fill>
+- <fill>
+- <fill>
+
+Don't:
+- <fill>
+- <fill>
+- <fill>
+
+## Motion philosophy
+
+<fill: e.g. "Quiet. Short fades and gentle hover lifts only. No autoplay carousels. Respect reduced-motion settings.">
+
+## Theme settings map
+
+Theme: <fill: theme name and version, e.g. Base 1.0.0>. Keys from `references/theme-mapping.md`.
+
+| Token | Theme setting key | Value | Status |
+|---|---|---|---|
+| <fill: surface> | <fill: e.g. color_palette.surface> | <fill: #FFFFFF> | <fill: confirmed / verify> |
+| <fill: on_surface> | <fill: key> | <fill: value> | <fill: confirmed / verify> |
+| <fill: accent> | <fill: key> | <fill: value> | <fill: confirmed / verify> |
+| <fill: heading font> | <fill: e.g. type_heading_font> | <fill: handle> | <fill: confirmed / verify> |
+| <fill: body font> | <fill: e.g. type_primary_font> | <fill: handle> | <fill: confirmed / verify> |
+| <fill: button radius> | <fill: e.g. border_radius_buttons> | <fill: value> | <fill: confirmed / verify> |
+| <fill: token> | <fill: key> | <fill: value> | <fill: confirmed / verify> |
+
+Not mapped (no theme setting; needs a code change or stays as guidance): <fill: list, or "none">
+
+## Sources of inspiration
+
+One block per reference. Class: (a) merchant's own asset, (b) third-party shop, (c) named style.
+
+### <fill: reference name or URL>
+
+- Class: <fill: a / b / c>
+- Same product category as this store: <fill: yes / no>
+- Taken (one signature element at most for class b): <fill: e.g. "generous whitespace rhythm">
+- Deliberately not taken: <fill: e.g. "their green accent, their serif heading font, their hero layout, all photos and text">
+- Too-close check: <fill: number of matching signals and pass / fail, per extraction.md section 6>
+- Ownership confirmed (class a only): <fill: yes, by whom, date>
+
+### <fill: next reference>
+
+- Class: <fill>
+- Same product category as this store: <fill>
+- Taken: <fill>
+- Deliberately not taken: <fill>
+- Too-close check: <fill>
+
+## Approval record
+
+| Version | Date | Approved by | What changed |
+|---|---|---|---|
+| <fill: 1.0> | <fill: YYYY-MM-DD> | <fill: merchant name> | <fill: first approved direction> |
